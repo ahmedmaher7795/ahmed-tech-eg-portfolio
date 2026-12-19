@@ -1,0 +1,23 @@
+---
+import { technologies } from '../../data/technologies';
+import type { Locale } from '../../data/homepage';
+import TechnologyMark from '../ui/TechnologyMark.astro';
+
+const { locale } = Astro.props as { locale: Locale };
+const label = locale === 'ar' ? 'تقنيات ومنصات' : 'Technologies and platforms';
+---
+<section class="technology-marquee" aria-label={label}>
+  <div class="container technology-marquee-inner">
+    <p class="technology-marquee-label">{locale === 'ar' ? 'أعمل باستخدام' : 'Working with'}</p>
+    <div class="technology-window" tabindex="0" role="region" aria-label={label}>
+      <div class="technology-track">
+        <ul class="technology-list" aria-label={label}>
+          {technologies.map((technology) => <li><TechnologyMark mark={technology.mark} /><span>{technology.name}</span></li>)}
+        </ul>
+        <ul class="technology-list" aria-hidden="true">
+          {technologies.map((technology) => <li><TechnologyMark mark={technology.mark} /><span>{technology.name}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import SiteHeader from '../../components/layout/SiteHeader.astro';
+import SiteFooter from '../../components/layout/SiteFooter.astro';
+import Hero from '../../components/sections/Hero.astro';
+import TechnologyMarquee from '../../components/sections/TechnologyMarquee.astro';
+import SelectedWork from '../../components/sections/SelectedWork.astro';
+import Services from '../../components/sections/Services.astro';
+import Process from '../../components/sections/Process.astro';
+import About from '../../components/sections/About.astro';
+import ContactCTA from '../../components/sections/ContactCTA.astro';
+import { homeCopy } from '../../data/homepage';
+const locale = 'ar';
+const copy = homeCopy[locale];
+---
+<SiteLayout title={copy.metaTitle} description={copy.metaDescription} locale={locale} path="/">
+  <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
+  <SiteHeader locale={locale} />
+  <main id="main-content"><Hero locale={locale} /><TechnologyMarquee locale={locale} /><SelectedWork locale={locale} /><Services locale={locale} /><Process locale={locale} /><About locale={locale} /><ContactCTA locale={locale} /></main>
+  <SiteFooter locale={locale} />
+</SiteLayout>

@@ -1,0 +1,164 @@
+---
+import type { GetStaticPaths } from 'astro';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import SiteHeader from '../../../components/layout/SiteHeader.astro';
+import SiteFooter from '../../../components/layout/SiteFooter.astro';
+import Process from '../../../components/sections/Process.astro';
+import ProjectCard from '../../../components/ui/ProjectCard.astro';
+import ServiceIcon from '../../../components/ui/ServiceIcon.astro';
+import TechnologyMark from '../../../components/ui/TechnologyMark.astro';
+import { services, servicesPageCopy, relatedProjectsFor } from '../../../data/services';
+import type { Locale } from '../../../data/homepage';
+import '../../../styles/project-showcase.css';
+import '../../../styles/services-page.css';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  (['en', 'ar'] as Locale[]).map((locale) => ({ params: { locale } }));
+
+const locale = Astro.params.locale as Locale;
+const copy = servicesPageCopy[locale];
+const coreServices = services.filter((service) => service.tier === 'core');
+const supportingServices = services.filter((service) => service.tier === 'supporting');
+const pageServices = services.map((service) => ({
+  ...service,
+  related: relatedProjectsFor(service, locale),
+}));
+const orbitTechnologies = [
+  { name: 'WordPress', mark: 'wordpress', color: '#21759b' },
+  { name: 'Duda', mark: 'website', color: '#60a5fa' },
+  { name: 'Webflow', mark: 'webflow', color: '#146ef5' },
+  { name: 'Squarespace', mark: 'squarespace', color: '#ffffff' },
+  { name: 'HTML5', mark: 'html', color: '#e34f26' },
+  { name: 'CSS3', mark: 'css', color: '#1572b6' },
+  { name: 'JavaScript', mark: 'javascript', color: '#f7df1e' },
+  { name: 'Elementor', mark: 'elementor', color: '#92003b' },
+  { name: 'SEO', mark: 'seo', color: '#83b0ff' },
+];
+---
+
+<SiteLayout title={copy.metaTitle} description={copy.metaDescription} locale={locale} path="/services/">
+  <a class="skip-link" href="#main-content">{locale === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
+  <SiteHeader locale={locale} activePath="/services/" />
+  <main id="main-content" class="services-page">
+    <section class="services-page-hero" aria-labelledby="services-page-title">
+      <div class="container services-page-hero-inner">
+        <div class="services-page-hero-copy" data-reveal>
+          <p class="eyebrow">{copy.eyebrow}</p>
+          <h1 id="services-page-title">{copy.title}</h1>
+          <p class="services-page-hero-intro">{copy.intro}</p>
+          <div class="services-page-hero-actions">
+            <a class="button button-primary" href={`/${locale}/contact/`}>{copy.primaryCta}<span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#service-categories">{copy.secondaryCta}<span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="services-page-portrait-stage" data-technology-orbit>
+          <figure class="services-page-portrait" data-reveal>
+            <span class="services-page-portrait-backplate" aria-hidden="true"></span>
+            <img src="/images/optimized/profile/Ahmed%20Tech%20Portfolio%20Portrait.webp" width="1119" height="1285" alt={locale === 'ar' ? 'صورة أحمد ماهر الشخصية مع الإبقاء على عبارة WEB DEVELOPER المدمجة في التصميم' : 'Ahmed Maher portrait; the original artwork includes the words WEB DEVELOPER'} fetchpriority="high" decoding="async" />
+          </figure>
+          <ul class="services-capability-labels" aria-label={locale === 'ar' ? 'التقنيات ومجالات العمل' : 'Technologies and capabilities'}>
+            {orbitTechnologies.map((technology, index) => (
+              <li tabindex="0" data-orbit-chip data-orbit-index={index} style={`--brand-color:${technology.color}`}>
+                {technology.mark === 'website' ? <ServiceIcon icon="website" /> : <TechnologyMark mark={technology.mark} />}
+                <span>{technology.name}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services-overview-section" id="service-categories" aria-labelledby="services-overview-title">
+      <div class="container">
+        <header class="section-intro" data-reveal>
+          <p class="eyebrow">{copy.overviewEyebrow}</p>
+          <h2 id="services-overview-title">{copy.overviewTitle}</h2>
+          <p class="section-lede">{copy.overviewIntro}</p>
+        </header>
+        <div class="service-category-group" aria-label={locale === 'ar' ? 'الخدمات الأساسية' : 'Core services'}>
+          {coreServices.map((service, index) => (
+            <a class={`service-overview-card service-overview-card--${service.id}`} href={`#service-detail-${service.id}`} data-service-link={service.id} data-reveal>
+              <span class="service-overview-meta"><ServiceIcon icon={service.icon} /><span>{String(index + 1).padStart(2, '0')}</span></span>
+              <h3>{service.title[locale]}</h3>
+              <p>{service.summary[locale]}</p>
+              <span class="service-overview-action">{copy.openDetails}<span aria-hidden="true">↗</span></span>
+            </a>
+          ))}
+        </div>
+        <div class="service-supporting-overview">
+          <div class="service-supporting-heading"><p class="eyebrow">{locale === 'ar' ? 'دعم إضافي' : 'Additional Support'}</p><p>{locale === 'ar' ? 'خدمات مساندة تكمل احتياجات الموقع والأعمال.' : 'Supporting services for the technical and creative work around your website.'}</p></div>
+          <div class="service-supporting-list">
+            {supportingServices.map((service, index) => (
+              <a class={`service-supporting-card service-supporting-card--${service.id}`} href={`#service-detail-${service.id}`} data-service-link={service.id} data-reveal>
+                <ServiceIcon icon={service.icon} /><span class="service-supporting-number">0{index + 1}</span>
+                <h3>{service.title[locale]}</h3><p>{service.summary[locale]}</p>
+                <span class="service-overview-action">{copy.openDetails}<span aria-hidden="true">↗</span></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section service-details-section" aria-labelledby="service-details-title">
+      <div class="container">
+        <header class="section-intro" data-reveal>
+          <p class="eyebrow">{copy.detailsEyebrow}</p>
+          <h2 id="service-details-title">{copy.detailsTitle}</h2>
+        </header>
+        {pageServices.map((service, index) => (
+          <section id={`service-detail-${service.id}`} class={`service-detail service-detail--${service.tier}`} data-service-card={service.id} aria-labelledby={`service-title-${service.id}`} data-reveal>
+            <div class="service-detail-heading">
+              <span class="service-detail-index">{String(index + 1).padStart(2, '0')}</span>
+              <div><p class="service-tier-label">{service.tier === 'core' ? (locale === 'ar' ? 'خدمة أساسية' : 'Core service') : (locale === 'ar' ? 'خدمة مساندة' : 'Supporting service')}</p><h3 id={`service-title-${service.id}`}>{service.title[locale]}</h3></div>
+              <ServiceIcon icon={service.icon} />
+            </div>
+            <div class="service-detail-content">
+              <p class="service-detail-lede">{service.summary[locale]}</p>
+              <p class="service-detail-description">{service.detail[locale]}</p>
+              <div class="service-detail-columns">
+                <div><h4>{service.deliverablesTitle[locale]}</h4><ul>{service.deliverables[locale].map((item) => <li>{item}</li>)}</ul></div>
+                <div><h4>{copy.platforms}</h4><ul class="service-platform-list">{service.platforms.map((platform) => <li>{platform}</li>)}</ul>{service.note && <p class="service-skill-note">{service.note[locale]}</p>}</div>
+              </div>
+              {service.related.length > 0 && <div class="service-related"><h4>{copy.related}</h4><div class="service-related-grid">{service.related.map((project, projectIndex) => <ProjectCard project={project} index={projectIndex} />)}</div></div>}
+            </div>
+          </section>
+        ))}
+      </div>
+    </section>
+
+    <section class="section service-selector-section" aria-labelledby="service-selector-title">
+      <div class="container service-selector-layout">
+        <div class="service-selector-copy" data-reveal>
+          <p class="eyebrow">{copy.selectorEyebrow}</p><h2 id="service-selector-title">{copy.selectorTitle}</h2><p>{copy.selectorIntro}</p>
+        </div>
+        <div class="service-selector-panel" data-service-selector>
+          <fieldset>
+            <legend class="visually-hidden">{copy.selectorTitle}</legend>
+            <div class="service-need-options">
+              {copy.needs.map((need) => <button type="button" class="service-need-option" data-service-need={need.serviceId} aria-pressed="false">{need.label}<span aria-hidden="true">↗</span></button>)}
+            </div>
+          </fieldset>
+          <div class="service-selector-result" aria-live="polite" aria-atomic="true">
+            <p data-selector-prompt>{copy.selectorPrompt}</p>
+            <p data-selector-result hidden><span>{copy.selectorResult}</span> <strong data-selector-title></strong></p>
+            <a class="button button-primary" href={`/${locale}/contact/`}>{copy.contactCta}<span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <Process locale={locale} />
+
+    <section class="section services-final-cta" aria-labelledby="services-final-title">
+      <div class="container services-final-cta-inner" data-reveal>
+        <div><p class="eyebrow">{copy.finalEyebrow}</p><h2 id="services-final-title">{copy.finalTitle}</h2><p>{copy.finalBody}</p></div>
+        <a class="button button-primary" href={`/${locale}/contact/`}>{copy.finalCta}<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <SiteFooter locale={locale} />
+  <script>
+    import '../../../scripts/services-interactions';
+  </script>
+</SiteLayout>

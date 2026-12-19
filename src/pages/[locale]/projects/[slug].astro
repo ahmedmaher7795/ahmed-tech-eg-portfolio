@@ -1,0 +1,121 @@
+---
+import { getCollection } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import SiteHeader from '../../../components/layout/SiteHeader.astro';
+import SiteFooter from '../../../components/layout/SiteFooter.astro';
+import { portfolioProjects, getPortfolioProject, projectImageUrl } from '../../../data/projects';
+import type { Locale } from '../../../data/homepage';
+import '../../../styles/project-showcase.css';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const sourceEntries = await getCollection('projects');
+  const sourceIds = new Set(sourceEntries.map((entry) => entry.id));
+  const missing = portfolioProjects.filter((project) => !sourceIds.has(project.sourceId));
+  if (missing.length) {
+    throw new Error(`Missing source Markdown for project routes: ${missing.map((project) => project.sourceId).join(', ')}`);
+  }
+
+  return (['en', 'ar'] as Locale[]).flatMap((locale) => portfolioProjects.map((project) => ({
+    params: { locale, slug: project.slug },
+    props: { slug: project.slug },
+  })));
+};
+
+const locale = Astro.params.locale as Locale;
+const project = getPortfolioProject(Astro.params.slug ?? '');
+if (!project) throw new Error(`Unknown project slug: ${Astro.params.slug}`);
+const copy = project.copy[locale];
+const projectIndex = portfolioProjects.findIndex((item) => item.slug === project.slug);
+const previous = portfolioProjects[projectIndex - 1];
+const next = portfolioProjects[projectIndex + 1];
+const contactLabel = locale === 'ar' ? 'تواصل معي' : 'Get in Touch';
+const overviewLabel = locale === 'ar' ? 'نظرة عامة' : 'Overview';
+const challengeLabel = locale === 'ar' ? 'التحدي' : 'The Challenge';
+const approachLabel = locale === 'ar' ? 'النهج' : 'Approach';
+const galleryLabel = locale === 'ar' ? 'صور من المشروع' : 'Project Screenshots';
+const scopeLabel = locale === 'ar' ? 'نطاق العمل' : copy.scopeTitle;
+const technologyLabel = locale === 'ar' ? 'التقنيات' : 'Technologies';
+const previousLabel = locale === 'ar' ? 'المشروع السابق' : 'Previous project';
+const nextLabel = locale === 'ar' ? 'المشروع التالي' : 'Next project';
+const projectsLabel = locale === 'ar' ? 'استعرض كل المشاريع' : 'View All Projects';
+const ctaTitle = locale === 'ar' ? 'هل تعمل على مشروع مشابه؟' : 'Working on a similar project?';
+const ctaBody = locale === 'ar' ? 'أخبرني عن احتياجات مشروعك لنتحدث عن الخطوة التالية.' : 'Tell me what your project needs and we can discuss a useful next step.';
+const imageLabel = locale === 'ar' ? 'لقطة شاشة لموقع المشروع' : 'Project website screenshot';
+---
+
+<SiteLayout title={`${copy.title} | AHMED.TECH.EG`} description={copy.summary} locale={locale} path={`/projects/${project.slug}/`}>
+  <a class="skip-link" href="#main-content">{locale === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
+  <SiteHeader locale={locale} activePath={`/projects/${project.slug}/`} />
+  <main id="main-content" class="case-study-page">
+    <section class="section case-intro" aria-labelledby="case-title">
+      <div class="container case-hero">
+        <div class="case-hero-copy" data-reveal>
+          <p class="eyebrow">{locale === 'ar' ? 'دراسة حالة' : 'Case Study'}</p>
+          <span class="case-category">{copy.category}</span>
+          <h1 id="case-title">{copy.title}</h1>
+          <p class="case-hero-summary">{copy.summary}</p>
+          <div class="case-meta" aria-label={locale === 'ar' ? 'نوع المشروع والمنصة' : 'Project type and platform'}>
+            <span>{copy.technologies[0]}</span>
+          </div>
+        </div>
+        <figure class="case-hero-visual" data-reveal>
+          <img src={projectImageUrl(project, project.heroImage)} alt={`${copy.title} — ${imageLabel}`} loading="eager" decoding="async" fetchpriority="high" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-label={overviewLabel}>
+      <div class="container case-body">
+        <div class="case-narrative">
+          <section class="case-panel" aria-labelledby="case-overview">
+            <h2 id="case-overview">{overviewLabel}</h2>
+            <p>{copy.summary}</p>
+          </section>
+          <section class="case-panel" aria-labelledby="case-challenge">
+            <h2 id="case-challenge">{challengeLabel}</h2>
+            <p>{copy.challenge}</p>
+          </section>
+          <section class="case-panel" aria-labelledby="case-approach">
+            <h2 id="case-approach">{approachLabel}</h2>
+            <p>{copy.approach}</p>
+          </section>
+        </div>
+        <aside class="case-aside">
+          <section class="case-panel" aria-labelledby="case-scope">
+            <h2 id="case-scope">{scopeLabel}</h2>
+            <ul>{copy.scope.map((item) => <li>{item}</li>)}</ul>
+          </section>
+          <section class="case-panel" aria-labelledby="case-technologies">
+            <h2 id="case-technologies">{technologyLabel}</h2>
+            <ul class="case-tech-list">{copy.technologies.map((technology) => <li>{technology}</li>)}</ul>
+          </section>
+          {copy.note && <p class="case-panel case-note">{copy.note}</p>}
+        </aside>
+      </div>
+    </section>
+
+    {project.gallery.length > 0 && <section class="section" aria-labelledby="case-gallery-title">
+      <div class="container">
+        <div class="section-intro"><p class="eyebrow">{locale === 'ar' ? 'الواجهة' : 'Visuals'}</p><h2 id="case-gallery-title">{galleryLabel}</h2></div>
+        <div class="case-gallery">
+          {project.gallery.map((item) => <figure><img src={projectImageUrl(project, item.file)} alt={item.alt[locale]} loading="lazy" decoding="async" /></figure>)}
+        </div>
+      </div>
+    </section>}
+
+    <section class="section case-endmatter" aria-label={locale === 'ar' ? 'التنقل بين المشاريع' : 'Project navigation'}>
+      <div class="container case-endmatter-inner">
+        <nav class="case-navigation">
+          {previous && <a href={`/${locale}/projects/${previous.slug}/`}><small>{previousLabel}</small><strong>{previous.copy[locale].title}</strong></a>}
+          <a class="case-next" href={next ? `/${locale}/projects/${next.slug}/` : `/${locale}/projects/`}><small>{next ? nextLabel : projectsLabel}</small><strong>{next ? next.copy[locale].title : projectsLabel}</strong></a>
+        </nav>
+        <div class="case-contact">
+        <div><h2 id="case-contact-title">{ctaTitle}</h2><p>{ctaBody}</p></div>
+        <a class="button button-primary" href={`/${locale}/contact/`}>{contactLabel}<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter locale={locale} />
+</SiteLayout>

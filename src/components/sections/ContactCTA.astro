@@ -1,0 +1,10 @@
+---
+import type { Locale } from '../../data/homepage';
+import { homeCopy } from '../../data/homepage';
+const { locale } = Astro.props as { locale: Locale };
+const copy = homeCopy[locale].contact;
+---
+<section class="contact-cta-section" data-reveal><div class="container contact-cta-inner">
+  <div class="contact-cta-copy"><p class="eyebrow">{locale === 'ar' ? 'الخطوة التالية' : 'The next step'}</p><h2>{copy.title}</h2><p>{copy.body}</p></div>
+  <a class="button button-primary" href={`/${locale}/contact/`}>{copy.cta}<span aria-hidden="true"> ↗</span></a>
+</div></section>

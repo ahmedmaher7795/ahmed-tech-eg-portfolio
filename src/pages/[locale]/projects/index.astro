@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import SiteHeader from '../../../components/layout/SiteHeader.astro';
+import SiteFooter from '../../../components/layout/SiteFooter.astro';
+import ProjectCard from '../../../components/ui/ProjectCard.astro';
+import { portfolioProjects, projectImageUrl } from '../../../data/projects';
+import type { Locale } from '../../../data/homepage';
+import '../../../styles/project-showcase.css';
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const sourceEntries = await getCollection('projects');
+  const sourceIds = new Set(sourceEntries.map((entry) => entry.id));
+  const missing = portfolioProjects.filter((project) => !sourceIds.has(project.sourceId));
+  if (missing.length) {
+    throw new Error(`Missing source Markdown for project index: ${missing.map((project) => project.sourceId).join(', ')}`);
+  }
+
+  return (['en', 'ar'] as Locale[]).map((locale) => ({ params: { locale } }));
+};
+
+const locale = Astro.params.locale as Locale;
+const copy = locale === 'ar'
+  ? {
+      eyebrow: 'معرض المشاريع',
+      title: 'مشاريع تصنع فرقًا. وتجارب تدفع الأعمال للنمو.',
+      intro: 'استكشف مجموعة من المشاريع والحلول الرقمية التي تجمع بين التصميم المدروس، والتطوير العملي، والتركيز على أهداف الأعمال.',
+      heroCta: 'ابدأ مشروعك',
+      cta: 'تواصل معي',
+      ctaTitle: 'هل لديك مشروع في ذهنك؟',
+      ctaBody: 'أخبرني عن احتياجات مشروعك لنتحدث عن الخطوة التالية.',
+      view: 'استعرض دراسة الحالة',
+      alt: 'صورة من مشروع',
+    }
+  : {
+      eyebrow: 'PROJECT PORTFOLIO',
+      title: 'Work built with purpose. Designed to drive growth.',
+      intro: 'Explore selected projects, real-world website solutions, and digital experiences crafted to help businesses move forward.',
+      heroCta: 'Start a Project',
+      cta: 'Get in Touch',
+      ctaTitle: 'Have a project in mind?',
+      ctaBody: 'Tell me what your project needs and we can discuss a useful next step.',
+      view: 'View Case Study',
+      alt: 'Project screenshot',
+    };
+
+const cards = portfolioProjects.map((project, index) => {
+  const projectCopy = project.copy[locale];
+  return {
+    href: `/${locale}/projects/${project.slug}/`,
+    image: projectImageUrl(project, project.cardImage),
+    alt: `${projectCopy.title} — ${copy.alt}`,
+    type: projectCopy.category,
+    title: projectCopy.title,
+    description: projectCopy.summary,
+    caseStudyLabel: copy.view,
+    index,
+  };
+});
+---
+
+<SiteLayout title={`${copy.title} | AHMED.TECH.EG`} description={copy.intro} locale={locale} path="/projects/">
+  <a class="skip-link" href="#main-content">{locale === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
+  <SiteHeader locale={locale} activePath="/projects/" />
+  <main id="main-content" class="projects-index-page">
+    <section class="projects-page-hero" aria-labelledby="projects-index-title">
+      <div class="container projects-page-hero-inner">
+        <header class="projects-page-hero-copy" data-reveal>
+          <p class="eyebrow">{copy.eyebrow}</p>
+          <h1 id="projects-index-title">{copy.title}</h1>
+          <p class="projects-page-hero-description">{copy.intro}</p>
+          <a class="button button-primary" href={`/${locale}/contact/`}>{copy.heroCta}<span aria-hidden="true">↗</span></a>
+        </header>
+        <figure class="projects-page-portrait" data-reveal>
+          <img src="/hero/projects-page-hero.jpg" width="1733" height="1745" alt={locale === 'ar' ? 'صورة شخصية لأحمد' : 'Portrait of Ahmed'} fetchpriority="high" />
+          <span class="projects-page-portrait-glow" aria-hidden="true"></span>
+        </figure>
+      </div>
+    </section>
+    <section class="section projects-index-section" aria-label={locale === 'ar' ? 'المشاريع' : 'Projects'}>
+      <div class="container">
+        <div class="project-grid project-directory-grid">
+          {cards.map((project) => <ProjectCard project={project} index={project.index} />)}
+        </div>
+      </div>
+    </section>
+    <section class="section projects-index-cta" aria-labelledby="projects-index-cta-title">
+      <div class="container case-contact">
+        <div><h2 id="projects-index-cta-title">{copy.ctaTitle}</h2><p>{copy.ctaBody}</p></div>
+        <a class="button button-primary" href={`/${locale}/contact/`}>{copy.cta}<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <SiteFooter locale={locale} />
+</SiteLayout>

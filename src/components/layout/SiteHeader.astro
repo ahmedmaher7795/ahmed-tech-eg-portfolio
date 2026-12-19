@@ -1,0 +1,43 @@
+---
+import type { Locale } from '../../data/homepage';
+import { homeCopy } from '../../data/homepage';
+import { site } from '../../data/site';
+
+const { locale, activePath = '/' } = Astro.props as { locale: Locale; activePath?: string };
+const copy = homeCopy[locale].nav;
+const switchPath = `/${locale === 'en' ? 'ar' : 'en'}${activePath}`;
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand-lockup" href={`/${locale}/`} aria-label={`${site.brand} - ${copy.home}`}>
+      <img src="/brand/icon-only.png" width="160" height="160" alt="" />
+      <span>{site.brand}</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label={locale === 'ar' ? 'فتح القائمة' : 'Open navigation'} data-open-label={locale === 'ar' ? 'فتح القائمة' : 'Open navigation'} data-close-label={locale === 'ar' ? 'إغلاق القائمة' : 'Close navigation'}><span></span><span></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label={locale === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}>
+      <div class="nav-links">
+        <a href={`/${locale}/`} aria-current={activePath === '/' ? 'page' : undefined}>{copy.home}</a><a href={`/${locale}/projects/`} aria-current={activePath.startsWith('/projects/') ? 'page' : undefined}>{copy.work}</a><a href={`/${locale}/services/`} aria-current={activePath.startsWith('/services/') ? 'page' : undefined}>{copy.services}</a><a href={`/${locale}/about/`} aria-current={activePath.startsWith('/about/') ? 'page' : undefined}>{copy.about}</a>
+      </div>
+      <div class="header-actions">
+        <a class="language-switch" href={switchPath} lang={locale === 'ar' ? 'en' : 'ar'}>{copy.language}</a>
+        <a class="nav-contact" href={`/${locale}/contact/`} aria-current={activePath === '/contact/' ? 'page' : undefined}>{copy.contact}</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<script>
+  const menuButton = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const navigation = document.querySelector<HTMLElement>('#primary-nav');
+  if (menuButton && navigation) {
+    const closeMenu = () => { menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', menuButton.dataset.openLabel ?? 'Open navigation'); navigation.classList.remove('is-open'); };
+    menuButton.addEventListener('click', () => {
+      const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? (menuButton.dataset.openLabel ?? 'Open navigation') : (menuButton.dataset.closeLabel ?? 'Close navigation'));
+      navigation.classList.toggle('is-open', !isOpen);
+    });
+    navigation.addEventListener('click', (event) => { if ((event.target as HTMLElement).closest('a')) closeMenu(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { closeMenu(); menuButton.focus(); } });
+    window.matchMedia('(min-width: 48rem)').addEventListener('change', closeMenu);
+  }
+</script>

@@ -1,0 +1,303 @@
+---
+import type { GetStaticPaths } from 'astro';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import SiteHeader from '../../../components/layout/SiteHeader.astro';
+import SiteFooter from '../../../components/layout/SiteFooter.astro';
+import ProjectCard from '../../../components/ui/ProjectCard.astro';
+import TechnologyMark from '../../../components/ui/TechnologyMark.astro';
+import { portfolioProjects, projectImageUrl } from '../../../data/projects';
+import type { Locale } from '../../../data/homepage';
+import '../../../styles/project-showcase.css';
+import '../../../styles/about-page.css';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  (['en', 'ar'] as Locale[]).map((locale) => ({ params: { locale } }));
+
+const locale = Astro.params.locale as Locale;
+const copy = locale === 'ar'
+  ? {
+      title: 'أحمد ماهر | متخصص مواقع يربط التقنية بأهداف الأعمال',
+      description: 'تعرّف إلى أحمد ماهر ونهجه في تخطيط المواقع وتطويرها وإدارتها، وخبرته العملية في ووردبريس وDuda والأعمال الرقمية.',
+      navAbout: 'نبذة عني',
+      eyebrow: 'نبذة مهنية',
+      headlineLines: [
+        [{ text: 'لا أكتفي ببناء' }],
+        [{ text: 'المواقع. أصمم ' }, { text: 'تجارب رقمية', emphasis: true }],
+        [{ text: 'تؤدي دورها.' }],
+      ],
+      intro: 'أنا أحمد ماهر، متخصص مواقع أجمع بين التطوير العملي، وفهم احتياجات الأعمال، والاهتمام بالأداء وتجربة المستخدم. أعمل على تحويل المتطلبات إلى مواقع واضحة وسهلة الاستخدام وقابلة للإدارة.',
+      identity: 'متخصص مواقع',
+      profile: 'لينكدإن',
+      manifestoEyebrow: 'فلسفتي في العمل',
+      manifestoLead: 'الموقع الجيد لا يكتفي بالمظهر.',
+      manifestoEmphasis: 'عليه أن يوضح الفكرة، ويسهّل الاستخدام، ويعمل بثبات، ويدعم هدفًا حقيقيًا للعمل.',
+      journeyEyebrow: 'مساري المهني',
+      journeyTitle: 'خبرة تتشكل من التنفيذ والتحسين المستمر.',
+      journeyIntro: 'تطور عملي من تنفيذ المواقع إلى الاهتمام بكامل التجربة: بنيتها، ومحتواها، وأدائها، وطريقة إدارتها.',
+      journey: [
+        { label: 'التنفيذ وبناء المواقع', title: 'من المتطلبات إلى موقع متكامل', body: 'بدأ تركيزي من تخطيط المواقع وتنفيذها، خصوصًا على WordPress، مع بناء صفحات ومكونات مخصصة وتجارب متجاوبة.' },
+        { label: 'العمل مع العملاء والوكالات', title: 'مساهمة عملية ضمن فريق عن بُعد', body: 'عملت عن بُعد مع وكالة رقمية مقرها الولايات المتحدة، وأسهمت في مواقع عملاء على Duda من خلال تطوير الصفحات وإدارة المحتوى وتحسين SEO والتحديثات المستمرة.' },
+        { label: 'توسيع نطاق الخبرة', title: 'من التطوير إلى تشغيل الموقع وتحسينه', body: 'أواصل توسيع خبرتي في إدارة المواقع وتحسينها وSEO، وأستكشف منصات وأدوات مساندة مثل Webflow وSquarespace والأتمتة.' },
+      ],
+      principlesEyebrow: 'كيف أعمل',
+      principlesTitle: 'أربعة مبادئ توجه كل قرار.',
+      principles: [
+        { number: '01', title: 'تفكير يراعي الأعمال', body: 'أبدأ بفهم الهدف والجمهور والرسالة، ثم أبني هيكلًا يساعد الموقع على توصيل المعلومات وتوجيه الزائر بوضوح.' },
+        { number: '02', title: 'تنفيذ تقني عملي', body: 'أحوّل التصميم والمتطلبات إلى صفحات متجاوبة ووظائف مناسبة، مع اختيار نهج يمكن إدارته ومراجعته.' },
+        { number: '03', title: 'وعي بالأداء وSEO', body: 'أراعي بنية المحتوى والبيانات الوصفية والصور والروابط وتجربة الهاتف ضمن تنفيذ الموقع وتحسينه.' },
+        { number: '04', title: 'مسؤولية وموثوقية', body: 'أتعامل مع نطاق العمل بوضوح، وأتابع المراجعات والفحوصات والتسليم وفق المتطلبات المتفق عليها.' },
+      ],
+      skillsEyebrow: 'الخبرة والتقنيات',
+      skillsTitle: 'أدوات تناسب طبيعة العمل.',
+      primaryLabel: 'المنصات الأساسية',
+      supportingLabel: 'منصات مساندة',
+      supportingNote: 'مستوى مبتدئ',
+      technicalLabel: 'المهارات التقنية',
+      complementaryLabel: 'مهارات مكملة',
+      technical: ['HTML', 'CSS', 'JavaScript', 'التصميم المتجاوب'],
+      complementary: ['SEO داخل الموقع', 'أداء المواقع', 'إدارة المواقع', 'n8n', 'Zapier'],
+      workEyebrow: 'أعمال مختارة',
+      workTitle: 'نماذج من العمل الفعلي والتجريبي.',
+      workIntro: 'ثلاثة مشاريع توضح اختلاف طبيعة العمل بين مشروع عميل مستقل، ونموذج تقني، وموقع تعريفي لعميلة.',
+      role: ['مشروع عميل — تنفيذ مستقل', 'نموذج تجريبي لقالب WordPress', 'موقع عميلة — تنفيذ مستقل'],
+      caseStudy: 'اقرأ دراسة الحالة',
+      closingEyebrow: 'الخطوة التالية',
+      closingTitle: 'العمل الجيد يبدأ بفهم الهدف.',
+      closingBody: 'إذا كنت تخطط لموقع جديد أو تريد تطوير موقعك الحالي، أخبرني عن احتياجك لنناقش الخطوة المناسبة.',
+      cta: 'ناقش مشروعك',
+      portraitAlt: 'صورة أحمد ماهر الشخصية ضمن تكوين بصري تحريري',
+      linkedin: 'عرض ملف أحمد ماهر على LinkedIn',
+      github: 'عرض مشاريع أحمد ماهر على GitHub',
+      principlesAria: 'مبادئ العمل',
+      skillsAria: 'المنصات والمهارات',
+    }
+  : {
+      title: 'Ahmed Maher | Web Specialist with a Business-Focused Approach',
+      description: 'Meet Ahmed Maher and his practical approach to planning, building, and managing websites, with experience across WordPress, Duda, and digital operations.',
+      navAbout: 'About',
+      eyebrow: 'A little about me',
+      headlineLines: [
+        [{ text: "I Don't Just Build" }],
+        [{ text: 'Websites. I Build' }],
+        [{ text: 'Digital Experiences', emphasis: true }],
+        [{ text: 'That Work.' }],
+      ],
+      intro: 'I’m Ahmed Maher, a Web Specialist combining practical development, business-aware thinking, and attention to performance and usability. I turn project requirements into clear, useful websites that are easier to manage.',
+      identity: 'Web Specialist',
+      profile: 'LinkedIn',
+      manifestoEyebrow: 'A principle I work by',
+      manifestoLead: 'A website should do more than look good.',
+      manifestoEmphasis: 'It should communicate clearly, feel useful to navigate, perform reliably, and support a real business goal.',
+      journeyEyebrow: 'Professional journey',
+      journeyTitle: 'Built through hands-on work and steady learning.',
+      journeyIntro: 'My work has grown from building websites to considering the full experience: its structure, content, performance, and ongoing care.',
+      journey: [
+        { label: 'Building websites', title: 'From requirements to a working site', body: 'I began with planning and implementing websites, particularly with WordPress, creating responsive pages and custom components for defined project needs.' },
+        { label: 'Client and agency work', title: 'Practical contribution in a remote team', body: 'I have worked remotely with a U.S.-based digital agency, contributing to Duda client websites through page development, content management, on-page SEO, and ongoing updates.' },
+        { label: 'Broadening the practice', title: 'From development to operations and improvement', body: 'I continue to build experience in website management, optimization, and SEO, while expanding my familiarity with supporting platforms such as Webflow and Squarespace and workflow automation.' },
+      ],
+      principlesEyebrow: 'How I work',
+      principlesTitle: 'Four principles behind the decisions.',
+      principles: [
+        { number: '01', title: 'Business-oriented thinking', body: 'I start with the goal, audience, and message, then shape a site structure that makes information clear and helps visitors find the next step.' },
+        { number: '02', title: 'Practical technical execution', body: 'I translate design and requirements into responsive pages and useful functionality, using an approach that can be reviewed and managed.' },
+        { number: '03', title: 'Performance and SEO awareness', body: 'I consider content structure, metadata, images, links, and mobile usability as part of building and improving a website.' },
+        { number: '04', title: 'Ownership and reliability', body: 'I clarify the scope, follow through on reviews and final checks, and prepare work for handover against the agreed requirements.' },
+      ],
+      skillsEyebrow: 'Experience & technology',
+      skillsTitle: 'Tools chosen for the work at hand.',
+      primaryLabel: 'Primary platforms',
+      supportingLabel: 'Supporting platforms',
+      supportingNote: 'Junior-level capabilities',
+      technicalLabel: 'Technical skills',
+      complementaryLabel: 'Complementary skills',
+      technical: ['HTML', 'CSS', 'JavaScript', 'Responsive Design'],
+      complementary: ['On-Page SEO', 'Website Performance', 'Website Management', 'n8n', 'Zapier'],
+      workEyebrow: 'Selected work',
+      workTitle: 'A few examples of client work and a technical demo.',
+      workIntro: 'Three projects show different kinds of work: an independently delivered client website, a theme demo, and a client portfolio.',
+      role: ['Client project · Independently delivered', 'Custom WordPress theme demo', 'Client portfolio · Independently delivered'],
+      caseStudy: 'Read case study',
+      closingEyebrow: 'The next step',
+      closingTitle: 'Good Work Starts With Understanding the Goal.',
+      closingBody: 'Planning a new website or looking to improve an existing one? Tell me what you need and we can discuss a useful next step.',
+      cta: 'Discuss Your Project',
+      portraitAlt: 'Editorial portrait of Ahmed Maher',
+      linkedin: 'View Ahmed Maher on LinkedIn',
+      github: 'View Ahmed Maher projects on GitHub',
+      principlesAria: 'Working principles',
+      skillsAria: 'Platforms and skills',
+    };
+
+const projectOrder = ['logisty-logistics-customs-website', 'smilecare-dental-clinic', 'yara-refaat-seo-portfolio'];
+const projects = projectOrder.map((slug, index) => {
+  const project = portfolioProjects.find((item) => item.slug === slug);
+  if (!project) throw new Error(`Missing About page project: ${slug}`);
+  const projectCopy = project.copy[locale];
+  return {
+    href: `/${locale}/projects/${project.slug}/`,
+    image: projectImageUrl(project, project.cardImage),
+    alt: `${projectCopy.title} — ${copy.workEyebrow}`,
+    type: copy.role[index],
+    title: projectCopy.title,
+    description: projectCopy.summary,
+    role: index === 0 ? (locale === 'ar' ? 'تخطيط واستضافة وهوية وتصميم وتطوير ومحتوى وSEO وصفحات خدمات ونموذج تواصل.' : 'Hosting setup, brand identity, design, development, content, SEO, service pages, and contact form.') : undefined,
+    caseStudyLabel: copy.caseStudy,
+  };
+});
+
+const primaryPlatforms = [
+  { name: 'WordPress', mark: 'wordpress' },
+  { name: 'Duda', mark: null },
+];
+const supportingPlatforms = [
+  { name: 'Webflow', mark: 'webflow' },
+  { name: 'Squarespace', mark: 'squarespace' },
+];
+const projectRefs = portfolioProjects.filter((project) => projectOrder.includes(project.slug));
+if (projectRefs.length !== 3) throw new Error('About page requires exactly three selected projects.');
+---
+
+<SiteLayout title={copy.title} description={copy.description} locale={locale} path="/about/">
+  <a class="skip-link" href="#main-content">{locale === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
+  <SiteHeader locale={locale} activePath="/about/" />
+  <main id="main-content" class="about-page">
+    <section class="about-page-hero" aria-labelledby="about-page-title">
+      <div class="container about-page-hero-inner">
+        <div class="about-page-hero-copy">
+          <p class="eyebrow" data-reveal>{copy.eyebrow}</p>
+          <p class="about-page-index" data-reveal>{locale === 'ar' ? 'ملف مهني' : 'PROFILE / 01'}</p>
+          <h1 id="about-page-title" aria-label={copy.headlineLines.flat().map((part) => part.text.trim()).join(' ')}>
+            {copy.headlineLines.map((line, index) => (
+              <span class="about-headline-line" style={`--line-index:${index}`} data-reveal>
+                <span>{line.map((part) => part.emphasis ? <em>{part.text}</em> : part.text)}</span>
+              </span>
+            ))}
+          </h1>
+          <p class="about-page-intro" data-reveal>{copy.intro}</p>
+          <div class="about-page-identity" data-reveal><span>{copy.identity}</span><span>AHMED.TECH.EG</span></div>
+          <nav class="about-page-social" data-reveal aria-label={locale === 'ar' ? 'الملفات المهنية' : 'Professional profiles'}>
+            <a href="https://www.linkedin.com/in/ahmed-maher7/" target="_blank" rel="noopener noreferrer" aria-label={copy.linkedin}>{copy.profile}<span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/ahmedmaher7795" target="_blank" rel="noopener noreferrer" aria-label={copy.github}>GitHub<span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+        <figure class="about-page-portrait" data-reveal>
+          <span class="about-page-portrait-index" aria-hidden="true">AH / 01</span>
+          <a href="#about-skill-primary" class="about-page-portrait-tag about-page-portrait-tag--wordpress"><TechnologyMark mark="wordpress" /><span>WordPress</span></a>
+          <a href="#about-skill-primary" class="about-page-portrait-tag about-page-portrait-tag--duda">Duda</a>
+          <a href="#about-skill-complementary" class="about-page-portrait-tag about-page-portrait-tag--performance">{locale === 'ar' ? 'أداء المواقع' : 'Website Performance'}</a>
+          <a href="#about-skill-complementary" class="about-page-portrait-tag about-page-portrait-tag--seo"><TechnologyMark mark="seo" /><span>{locale === 'ar' ? 'SEO وتحسين المواقع' : 'SEO & Optimization'}</span></a>
+          <span class="about-page-portrait-sweep" aria-hidden="true"></span>
+          <img src="/images/optimized/profile/ahmed-about-portrait.webp" width="1119" height="1285" alt={copy.portraitAlt} fetchpriority="high" decoding="async" />
+          <figcaption><span>AHMED MAHER</span><span>{copy.identity}</span></figcaption>
+        </figure>
+      </div>
+      <span class="about-page-hero-mark" aria-hidden="true">A.</span>
+    </section>
+
+    <section class="about-manifesto" aria-labelledby="about-manifesto-title">
+      <div class="container about-manifesto-inner" data-reveal>
+        <p class="eyebrow">{copy.manifestoEyebrow}</p>
+        <h2 id="about-manifesto-title"><span>{copy.manifestoLead}</span> <em>{copy.manifestoEmphasis}</em></h2>
+        <span class="about-manifesto-rule" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="section about-journey" aria-labelledby="about-journey-title">
+      <div class="container">
+        <header class="about-section-heading" data-reveal>
+          <p class="eyebrow">{copy.journeyEyebrow}</p><h2 id="about-journey-title">{copy.journeyTitle}</h2><p>{copy.journeyIntro}</p>
+        </header>
+        <ol class="about-journey-list" data-journey-track>
+          {copy.journey.map((item, index) => (
+            <li class="about-journey-item" data-reveal data-journey-step>
+              <span class="about-journey-number">0{index + 1}</span>
+              <div class="about-journey-content"><p>{item.label}</p><h3>{item.title}</h3><span>{item.body}</span></div>
+              <span class="about-journey-line" aria-hidden="true"></span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section about-principles" aria-labelledby="about-principles-title">
+      <div class="container">
+        <header class="about-section-heading" data-reveal>
+          <p class="eyebrow">{copy.principlesEyebrow}</p><h2 id="about-principles-title">{copy.principlesTitle}</h2>
+        </header>
+        <div class="about-principles-grid" aria-label={copy.principlesAria}>
+          {copy.principles.map((item, index) => (
+            <article class={`about-principle-card about-principle-card--${index + 1}`} data-reveal>
+              <span class="about-principle-number">{item.number}</span>
+              <span class={`about-principle-glyph about-principle-glyph--${index + 1}`} aria-hidden="true">
+                {index === 0 && <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16" /><circle cx="24" cy="24" r="7" /><path d="M24 3v7m0 28v7M3 24h7m28 0h7" /></svg>}
+                {index === 1 && <svg viewBox="0 0 48 48"><path d="m17 15-9 9 9 9m14-18 9 9-9 9M28 11l-8 26" /></svg>}
+                {index === 2 && <svg viewBox="0 0 48 48"><path d="M7 36h34M11 31l9-10 7 6 11-14" /><path d="M31 13h7v7" /></svg>}
+                {index === 3 && <svg viewBox="0 0 48 48"><path d="M24 5 39 11v11c0 10-6 16-15 21C15 38 9 32 9 22V11z" /><path d="m17 24 5 5 10-11" /></svg>}
+              </span>
+              <span className="about-principle-accent" aria-hidden="true"></span>
+              <h3>{item.title}</h3><p>{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-skills" aria-labelledby="about-skills-title">
+      <div class="container about-skills-layout">
+        <header class="about-section-heading" data-reveal>
+          <p class="eyebrow">{copy.skillsEyebrow}</p><h2 id="about-skills-title">{copy.skillsTitle}</h2>
+        </header>
+        <div class="about-skills-groups" aria-label={copy.skillsAria}>
+          <section id="about-skill-primary" class="about-skill-group about-skill-group--primary" data-reveal>
+            <h3>{copy.primaryLabel}</h3>
+            <ul>{primaryPlatforms.map((platform) => <li>{platform.mark && <TechnologyMark mark={platform.mark} />}<span>{platform.name}</span></li>)}</ul>
+          </section>
+          <section class="about-skill-group about-skill-group--supporting" data-reveal>
+            <div class="about-skill-heading"><h3>{copy.supportingLabel}</h3><span>{copy.supportingNote}</span></div>
+            <ul>{supportingPlatforms.map((platform) => <li><TechnologyMark mark={platform.mark} /><span>{platform.name}</span></li>)}</ul>
+          </section>
+          <section class="about-skill-group about-skill-group--technical" data-reveal>
+            <h3>{copy.technicalLabel}</h3>
+            <ul>
+              {copy.technical.map((skill) => {
+                const mark = skill === 'HTML' ? 'html' : skill === 'CSS' ? 'css' : skill === 'JavaScript' ? 'javascript' : null;
+                return <li>{mark && <TechnologyMark mark={mark} />}<span>{skill}</span></li>;
+              })}
+            </ul>
+          </section>
+          <section id="about-skill-complementary" class="about-skill-group about-skill-group--complementary" data-reveal>
+            <h3>{copy.complementaryLabel}</h3>
+            <ul>{copy.complementary.map((skill) => <li>{skill}</li>)}</ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-work" aria-labelledby="about-work-title">
+      <div class="container">
+        <header class="about-section-heading about-work-heading" data-reveal>
+          <div><p class="eyebrow">{copy.workEyebrow}</p><h2 id="about-work-title">{copy.workTitle}</h2></div><p>{copy.workIntro}</p>
+        </header>
+        <div class="project-grid about-work-grid">
+          {projects.map((project, index) => (
+            <div class={`about-work-card about-work-card--${index + 1}`}>
+              <ProjectCard project={project} index={index} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="about-closing" aria-labelledby="about-closing-title">
+      <div class="container about-closing-inner" data-reveal>
+        <div><p class="eyebrow">{copy.closingEyebrow}</p><h2 id="about-closing-title">{copy.closingTitle}</h2><p>{copy.closingBody}</p></div>
+        <a class="button button-primary" href={`/${locale}/contact/`}>{copy.cta}<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <SiteFooter locale={locale} />
+  <script>
+    import '../../../scripts/about-interactions';
+  </script>
+</SiteLayout>

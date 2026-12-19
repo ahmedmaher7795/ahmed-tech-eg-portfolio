@@ -1,0 +1,22 @@
+---
+import type { Locale } from '../../data/homepage';
+import { homeCopy } from '../../data/homepage';
+import SectionIntro from '../ui/SectionIntro.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+import { portfolioProjects } from '../../data/projects';
+import '../../styles/project-showcase.css';
+const { locale } = Astro.props as { locale: Locale };
+const copy = homeCopy[locale].work;
+const featuredProjects = portfolioProjects.filter((project) => project.featured);
+const projectCards = copy.projects.map((project, index) => ({
+  ...project,
+  href: `/${locale}/projects/${featuredProjects[index].slug}/`,
+  caseStudyLabel: locale === 'ar' ? 'اقرأ دراسة الحالة' : 'Read case study',
+}));
+---
+<section class="section work-section" id="work" aria-labelledby="work-title">
+  <div class="container"><SectionIntro eyebrow={copy.eyebrow} title={copy.title} body={copy.intro} titleId="work-title" />
+    <div class="project-grid project-grid--featured">{projectCards.map((project, index) => <ProjectCard project={project} index={index} />)}</div>
+    <div class="project-grid-footer"><a class="button button-secondary" href={`/${locale}/projects/`}>{locale === 'ar' ? 'استعرض كل المشاريع' : 'View All Projects'}<span aria-hidden="true">↗</span></a></div>
+  </div>
+</section>

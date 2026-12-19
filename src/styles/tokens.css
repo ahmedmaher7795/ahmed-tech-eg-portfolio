@@ -1,0 +1,154 @@
+:root {
+  color-scheme: dark;
+
+  /* Approved palette */
+  --color-background-primary: #080d18;
+  --color-background-secondary: #0d1524;
+  --color-surface-primary: #101a2c;
+  --color-surface-elevated: #162238;
+  --color-primary-blue: #2563eb;
+  --color-electric-blue: #60a5fa;
+  --color-orange: #f97316;
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #94a3b8;
+  --color-border: rgb(148 163 184 / 16%);
+
+  /* Compatibility aliases retained for existing component styles. */
+  --color-background: var(--color-background-primary);
+  --color-background-strong: var(--color-background-primary);
+  --color-surface: var(--color-surface-primary);
+  --color-surface-raised: var(--color-surface-elevated);
+  --color-text: var(--color-text-primary);
+  --color-text-muted: var(--color-text-secondary);
+  --color-blue: var(--color-primary-blue);
+  --color-blue-bright: var(--color-electric-blue);
+  --color-focus: var(--color-electric-blue);
+
+  /* Local fonts and approved desktop type roles. */
+  --font-heading: 'Manrope', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+  --font-arabic: 'Noto Sans Arabic', 'Segoe UI', sans-serif;
+  --font-size-hero: 4.5rem;
+  --font-size-section: 3.25rem;
+  --font-size-subsection: 2rem;
+  --font-size-card: 1.375rem;
+  --font-size-body: 1.0625rem;
+  --font-size-eyebrow: 0.75rem;
+  --font-weight-body: 400;
+  --font-weight-emphasis: 600;
+  --font-weight-heading: 700;
+
+  /* Preserve the existing line-height behavior as semantic roles. */
+  --line-height-heading: 1.14;
+  --line-height-hero: 0.99;
+  --line-height-subsection: 1.35;
+  --line-height-card: 1.25;
+  --line-height-body: 1.7;
+  --line-height-body-compact: 1.65;
+  --line-height-arabic-heading: 1.3;
+  --line-height-arabic-hero: 1.24;
+  --font-size-hero-ar: 4.5rem;
+
+  /* Approved 4px spacing scale. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-30: 7.5rem;
+
+  /* Layout dimensions */
+  --container-max: 80rem;
+  --container-padding-desktop: 3rem;
+  --container-padding-tablet: 2rem;
+  --container-padding-mobile: 1.25rem;
+  --grid-columns-desktop: 12;
+  --grid-columns-tablet: 8;
+  --grid-columns-mobile: 4;
+  --grid-columns: var(--grid-columns-desktop);
+  --grid-gap-desktop: 1.5rem;
+  --grid-gap-tablet: 1.25rem;
+  --grid-gap-mobile: 1rem;
+  --grid-gap: var(--grid-gap-desktop);
+  --section-heading-width-desktop: 75%;
+  --section-heading-width-tablet: 87.5%;
+  --section-heading-width-mobile: 100%;
+  --section-space-block: clamp(4.5rem, 8vw, 7.5rem);
+  --section-intro-space-after: clamp(2rem, 4vw, 3.4rem);
+
+  /* Breakpoints are approved CSS-pixel values converted to rem. */
+  --breakpoint-tablet: 48rem;
+  --breakpoint-desktop: 64rem;
+
+  /* Approved borders and shape roles. */
+  --border-width: 1px;
+  --radius-sm: 0.5rem;
+  --radius-card: 1rem;
+  --radius-panel: 1.5rem;
+  --radius-md: var(--radius-card);
+  --radius-lg: var(--radius-panel);
+  --radius-pill: 999px;
+  --shadow-subtle: 0 8px 24px rgb(0 0 0 / 18%);
+
+  /* Compatibility aliases for prior layout token references. */
+  --content-width: var(--container-max);
+  --page-gutter: var(--container-padding-desktop);
+  --section-heading-width: var(--section-heading-width-desktop);
+  /* Motion policy tokens; no new motion is enabled by this foundation. */
+  --motion-duration-interaction: 300ms;
+  --motion-duration-reveal: 500ms;
+  --motion-easing-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:lang(ar) {
+  --font-heading: var(--font-arabic);
+  --font-body: var(--font-arabic);
+  --font-size-hero: var(--font-size-hero-ar);
+  --line-height-heading: var(--line-height-arabic-heading);
+  --line-height-hero: var(--line-height-arabic-hero);
+}
+
+@media (max-width: 63.999rem) {
+  :root {
+    --page-gutter: var(--container-padding-tablet);
+    --section-heading-width: var(--section-heading-width-tablet);
+    --grid-gap: var(--grid-gap-tablet);
+    --grid-columns: var(--grid-columns-tablet);
+    --font-size-hero: clamp(3rem, 7vw, 4rem);
+    --font-size-section: clamp(2rem, 4.4vw, 2.75rem);
+    --font-size-subsection: clamp(1.75rem, 3vw, 2rem);
+    --font-size-card: clamp(1.25rem, 2vw, 1.375rem);
+    --font-size-body: clamp(1rem, 1.5vw, 1.0625rem);
+  }
+}
+
+@media (max-width: 63.999rem) {
+  :lang(ar) {
+    --font-size-hero-ar: clamp(2.75rem, 6vw, 3.75rem);
+  }
+}
+
+@media (max-width: 47.999rem) {
+  :root {
+    --page-gutter: var(--container-padding-mobile);
+    --section-heading-width: var(--section-heading-width-mobile);
+    --grid-gap: var(--grid-gap-mobile);
+    --grid-columns: var(--grid-columns-mobile);
+    --font-size-hero: clamp(2.5rem, 10vw, 3rem);
+    --font-size-section: clamp(1.75rem, 6vw, 2rem);
+    --font-size-subsection: clamp(1.5rem, 5vw, 1.75rem);
+    --font-size-card: clamp(1.25rem, 4.5vw, 1.375rem);
+    --font-size-body: 1rem;
+  }
+
+  :lang(ar) {
+    --font-size-hero-ar: clamp(2.5rem, 9vw, 2.875rem);
+  }
+}

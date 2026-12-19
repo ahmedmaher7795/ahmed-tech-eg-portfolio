@@ -1,0 +1,12 @@
+---
+import type { Locale } from '../../data/homepage';
+import { homeCopy } from '../../data/homepage';
+import SectionIntro from '../ui/SectionIntro.astro';
+const { locale } = Astro.props as { locale: Locale };
+const copy = homeCopy[locale].process;
+---
+<section class="section process-section" aria-labelledby="process-title">
+  <div class="container"><SectionIntro eyebrow={copy.eyebrow} title={copy.title} titleId="process-title" />
+    <ol class="process-list">{copy.steps.map((step, index) => <li class="process-step" data-process-step data-reveal><span class="process-number">0{index + 1}</span><div><h3>{step.title}</h3><p>{step.description}</p></div></li>)}</ol>
+  </div>
+</section>

@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+import '../styles/interactive-experience.css';
+import InteractiveBackground from '../components/ui/InteractiveBackground.astro';
+import BackToTop from '../components/ui/BackToTop.astro';
+import type { Locale } from '../data/homepage';
+import { site } from '../data/site';
+
+interface Props { title: string; description: string; locale: Locale; path: string; ogImage?: string }
+const { title, description, locale, path, ogImage = '/brand/social-profile.png' } = Astro.props;
+const direction = locale === 'ar' ? 'rtl' : 'ltr';
+const absolute = (route: string) => site.url ? new URL(route, `${site.url}/`).href : undefined;
+const canonical = absolute(`/${locale}${path}`);
+const englishAlternate = absolute(`/en${path}`);
+const arabicAlternate = absolute(`/ar${path}`);
+const socialImage = absolute(ogImage);
+const fontPreload = locale === 'ar' ? '/fonts/noto-sans-arabic/NotoSansArabic-Variable.ttf' : '/fonts/inter/Inter-Variable.woff2';
+---
+<!doctype html>
+<html lang={locale} dir={direction}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080D18" />
+    <meta name="description" content={description} />
+    <meta name="robots" content={site.url ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={locale === 'ar' ? 'ar' : 'en_US'} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {socialImage && <meta name="twitter:image" content={socialImage} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {englishAlternate && <link rel="alternate" hreflang="en" href={englishAlternate} />}
+    {arabicAlternate && <link rel="alternate" hreflang="ar" href={arabicAlternate} />}
+    {englishAlternate && <link rel="alternate" hreflang="x-default" href={englishAlternate} />}
+    <link rel="icon" type="image/png" sizes="64x64" href="/brand/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/site-icon.png" />
+    <link rel="preload" href={fontPreload} as="font" type={locale === 'en' ? 'font/woff2' : 'font/ttf'} crossorigin />
+    {locale === 'en' && <link rel="preload" href="/fonts/manrope/Manrope-Variable.ttf" as="font" type="font/ttf" crossorigin />}
+    <title>{title}</title>
+  </head>
+  <body>
+    <InteractiveBackground />
+    <slot />
+    <BackToTop locale={locale} />
+    <script>
+      import '../scripts/interactive-background';
+      import '../scripts/scroll-interactions';
+    </script>
+  </body>
+</html>

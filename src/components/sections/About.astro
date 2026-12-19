@@ -1,0 +1,17 @@
+---
+import type { Locale } from '../../data/homepage';
+import { homeCopy } from '../../data/homepage';
+import { site } from '../../data/site';
+import SectionIntro from '../ui/SectionIntro.astro';
+const { locale } = Astro.props as { locale: Locale };
+const copy = homeCopy[locale].about;
+---
+<section class="section about-section" id="about" aria-labelledby="about-title">
+  <div class="container about-grid" data-reveal>
+    <figure class="about-portrait"><img src="/images/optimized/profile/Ahmed%20Tech%20Portfolio%20Portrait.webp" alt={copy.portraitAlt} width="1119" height="1285" loading="lazy" decoding="async" /></figure>
+    <div class="about-copy"><SectionIntro eyebrow={copy.eyebrow} title={copy.title} titleId="about-title" />
+      <p class="about-body">{copy.body}</p><p class="availability"><span class="status-dot"></span>{copy.availability}</p>
+      <p class="about-signature">{site.owner}<span>{site.brand}</span></p>
+    </div>
+  </div>
+</section>

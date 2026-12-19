@@ -1,0 +1,149 @@
+---
+import type { GetStaticPaths } from 'astro';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import SiteHeader from '../../../components/layout/SiteHeader.astro';
+import SiteFooter from '../../../components/layout/SiteFooter.astro';
+import type { Locale } from '../../../data/homepage';
+import { site } from '../../../data/site';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  (['en', 'ar'] as Locale[]).map((locale) => ({ params: { locale } }));
+
+const locale = Astro.params.locale as Locale;
+const copy = locale === 'ar'
+  ? {
+      title: 'إشعار الخصوصية | AHMED.TECH.EG',
+      description: 'معلومات حول البيانات التي يرسلها الزائر عبر نموذج التواصل وكيفية معالجتها والاحتفاظ بها.',
+      skip: 'انتقل إلى المحتوى',
+      eyebrow: 'معلومات الموقع',
+      heading: 'إشعار الخصوصية',
+      effectiveLabel: 'تاريخ السريان',
+      effectiveDate: '١٩ ديسمبر ٢٠٢٦',
+      intro: 'يوضح هذا الإشعار كيفية التعامل مع المعلومات التي يرسلها الزائر عبر نموذج التواصل في موقع AHMED.TECH.EG، والخدمات المستخدمة لمعالجة الاستفسارات. وهو وصف للممارسات الحالية وليس استشارة قانونية.',
+      sections: [
+        { id: 'information', title: 'المعلومات التي يرسلها الزائر', paragraphs: ['يجمع نموذج التواصل الاسم والبريد الإلكتروني والرسالة التي يكتبها الزائر عن مشروعه. وقد يتضمن الإرسال أيضًا حقلًا مخفيًا لمكافحة الرسائل الآلية ورمز تحقق من hCaptcha عندما يظهر عنصر التحقق. يُرجى عدم إرسال كلمات مرور أو بيانات مالية أو معلومات شخصية حساسة عبر النموذج.'] },
+        { id: 'purpose', title: 'كيف تُستخدم المعلومات', paragraphs: ['تُستخدم المعلومات لفهم الاستفسار والرد عليه ومناقشة احتياجات المشروع والتواصل بشأن الخطوات التالية. لا يُستخدم النموذج لإرسال رسائل تسويقية آلية، كما أن الرد الآلي من Web3Forms غير مفعّل وفق الإعدادات الحالية.'] },
+        { id: 'provider', title: 'معالجة الاستفسارات وإرسالها', paragraphs: ['يعتمد نموذج الموقع على Web3Forms لمعالجة الإرسال وإيصال إشعار بالبريد الإلكتروني إلى عنوان التواصل الخاص بالمحفظة. إعدادات Web3Forms المعروفة لهذا النموذج تتضمن تفعيل Advanced Spam Filter بمستوى Basic، وتعطيل إدراج عنوان IP للزائر في رسائل الإشعار. تعطيل إدراج العنوان في البريد لا يؤكد أن المزود لا يعالج بيانات تقنية مثل عنوان الشبكة لأغراض الخدمة أو الأمان؛ يرجى الرجوع إلى سياسات Web3Forms.'], note: 'يوجد اختلاف يحتاج إلى تأكيد قبل الإطلاق: كود الموقع يعرض عنصر hCaptcha عند تهيئة مفتاح النموذج ويتطلب رمز استجابة للتحقق قبل الإرسال، بينما لوحة Web3Forms المبلّغ عنها لهذا النموذج تشير إلى أن حماية CAPTCHA غير مفعّلة. لذلك لا نفترض أن معالجة CAPTCHA غير موجودة أو أن السلوك قد حُسم.' },
+        { id: 'retention', title: 'مدة الاحتفاظ ونسخ البريد', paragraphs: ['إعداد الاحتفاظ في Web3Forms للطلبات الجديدة هو ثلاثة أشهر، ويظل ذلك خاضعًا لسياسات المزود وطريقة معالجته الفعلية. وقد تبقى نسخة إشعار الطلب في صندوق البريد المستلِم إلى أن تُحذف بشكل مستقل؛ إعداد الاحتفاظ لدى Web3Forms لا يحذف نسخ البريد تلقائيًا.'] },
+        { id: 'sharing', title: 'مشاركة المعلومات', paragraphs: ['لا تُباع المعلومات الشخصية. تُعالج المعلومات بالقدر اللازم عبر Web3Forms لإرسال الاستفسار، وقد تُكشف عند الحاجة للاستجابة لطلب قانوني صحيح أو لمعالجة إساءة الاستخدام أو حماية الحقوق والسلامة. وتخضع معالجة مزود الخدمة لسياساته وشروطه.'] },
+        { id: 'cookies', title: 'ملفات تعريف الارتباط والتحليلات والبيانات التقنية', paragraphs: ['لم يُظهر فحص كود الموقع الحالي وجود أدوات تحليلات أو إعلانات أو تخزين لملفات تعريف ارتباط لأغراض التتبع. عند تفعيل النموذج، قد تُحمّل موارد Web3Forms وأداة التحقق التابعة لها؛ لم يُتحقق بشكل مستقل مما قد تجمعه هذه الموارد من بيانات تقنية أو ملفات تعريف ارتباط. وقد تعالج خدمة الاستضافة أو شبكة التوصيل، بما فيها Cloudflare عند النشر، بيانات الطلبات الفنية اللازمة لتقديم الخدمة وتأمينها. يجب تأكيد السلوك الفعلي بعد النشر ومراجعة إعدادات وسياسات هذه الخدمات.'] },
+        { id: 'security', title: 'أمن المعلومات', paragraphs: ['تُتخذ تدابير إدارية وتقنية معقولة للحد من الوصول غير المصرح به وحماية المعلومات أثناء التعامل معها. لا يمكن ضمان أمن مطلق لأي إرسال عبر الإنترنت أو لأي خدمة خارجية.'] },
+        { id: 'requests', title: 'طلبات الوصول أو التصحيح أو الحذف', paragraphs: ['للاستفسار عن المعلومات المرسلة أو طلب الوصول إليها أو تصحيحها أو حذفها، راسل عنوان البريد أدناه. ستُراجع الطلبات وفق المتطلبات المنطبقة والقيود العملية لسياسات Web3Forms، وقد يلزم حذف أي نسخة بريدية من صندوق البريد بشكل منفصل. لا يمكن ضمان الحذف من أنظمة المزود خارج ما تسمح به إعداداته وسياساته.'] },
+        { id: 'contact', title: 'أسئلة الخصوصية', paragraphs: ['لطرح سؤال حول هذا الإشعار أو معالجة استفسار أرسلته، تواصل عبر البريد الإلكتروني:'] },
+      ],
+      closing: 'نراجع هذا الإشعار عند تغيّر طريقة عمل الموقع أو خدماته. وقد تتطلب إعدادات CAPTCHA والاستضافة مراجعة بعد النشر.',
+    }
+  : {
+      title: 'Privacy Notice | AHMED.TECH.EG',
+      description: 'Learn what information the portfolio contact form collects, how inquiries are processed, and how long records may be retained.',
+      skip: 'Skip to content',
+      eyebrow: 'Site information',
+      heading: 'Privacy Notice',
+      effectiveLabel: 'Effective date',
+      effectiveDate: '19 December 2026',
+      intro: 'This notice explains how AHMED.TECH.EG handles information visitors submit through the contact form and which services process those inquiries. It describes current practices and is not legal advice.',
+      sections: [
+        { id: 'information', title: 'Information visitors submit', paragraphs: ['The contact form collects the visitor’s name, email address, and message about their project. A submission may also include a hidden anti-spam field and an hCaptcha response token when the challenge is displayed. Please do not submit passwords, financial details, or sensitive personal information through the form.'] },
+        { id: 'purpose', title: 'How information is used', paragraphs: ['The information is used to understand and reply to an inquiry, discuss project needs, and communicate about possible next steps. The form is not used for automated marketing messages. Web3Forms Auto Responder is disabled in the current settings.'] },
+        { id: 'provider', title: 'Inquiry processing and delivery', paragraphs: ['The website form uses Web3Forms to process submissions and deliver an email notification to the portfolio contact address. The known Web3Forms settings for this form have Advanced Spam Filter enabled at Basic protection level, and visitor IP inclusion in notification emails disabled. That email setting does not establish whether the provider processes technical data such as network addresses for service or security purposes; please consult Web3Forms’ policies.'], note: 'There is a configuration discrepancy to confirm before launch: the website code renders an hCaptcha control when the form key is configured and requires a response token before submission, while the reported Web3Forms dashboard setting says CAPTCHA Protection is None. CAPTCHA processing and behavior should not be assumed settled until this is reconciled.' },
+        { id: 'retention', title: 'Retention and email copies', paragraphs: ['Web3Forms is configured to retain new submissions for three months, subject to its applicable policies and actual processing behavior. Email notifications may remain in the recipient’s mailbox until independently deleted; the Web3Forms retention setting does not automatically delete email copies.'] },
+        { id: 'sharing', title: 'Sharing information', paragraphs: ['Personal information is not sold. Information is processed by Web3Forms as needed to deliver an inquiry and may be disclosed when reasonably necessary to respond to a valid legal request, address abuse, or protect rights and safety. The provider’s own terms and policies govern its processing.'] },
+        { id: 'cookies', title: 'Cookies, analytics, and technical data', paragraphs: ['A review of the current website source found no analytics or advertising trackers and no cookie storage for tracking. When the form is active, Web3Forms resources and its verification tool may load; their handling of technical data or cookies has not been independently verified. The hosting or delivery service, including Cloudflare when deployed, may process technical request data needed to provide and secure the service. Actual behavior should be confirmed after deployment and the relevant service settings and policies reviewed.'] },
+        { id: 'security', title: 'Information security', paragraphs: ['Reasonable administrative and technical safeguards are used to reduce unauthorized access and protect information while it is handled. No internet transmission or third-party service can be guaranteed completely secure.'] },
+        { id: 'requests', title: 'Access, correction, or deletion requests', paragraphs: ['To ask about information you submitted or request access, correction, or deletion, email the address below. Requests will be considered subject to applicable requirements and the practical limits of Web3Forms’ policies. Any email copy may need to be deleted separately from the recipient’s mailbox. Deletion from the provider’s systems cannot be guaranteed beyond what its settings and policies allow.'] },
+        { id: 'contact', title: 'Privacy questions', paragraphs: ['For questions about this notice or the handling of an inquiry you submitted, contact:'] },
+      ],
+      closing: 'This notice will be reviewed if the website or its services change. CAPTCHA and hosting behavior may require another review after deployment.',
+    };
+---
+
+<SiteLayout title={copy.title} description={copy.description} locale={locale} path="/privacy/">
+  <a class="skip-link" href="#main-content">{copy.skip}</a>
+  <SiteHeader locale={locale} activePath="/privacy/" />
+  <main id="main-content" class="privacy-page">
+    <section class="section privacy-section">
+      <article class="container privacy-document" aria-labelledby="privacy-title">
+        <header class="privacy-intro">
+          <p class="eyebrow">{copy.eyebrow}</p>
+          <h1 id="privacy-title">{copy.heading}</h1>
+          <p class="privacy-effective"><span>{copy.effectiveLabel}:</span> <time datetime="2026-12-19">{copy.effectiveDate}</time></p>
+          <p class="privacy-lede">{copy.intro}</p>
+        </header>
+        <div class="privacy-sections">
+          {copy.sections.map((section) => (
+            <section class="privacy-section-block" aria-labelledby={`privacy-${section.id}`}>
+              <h2 id={`privacy-${section.id}`}>{section.title}</h2>
+              {section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+              {'note' in section && section.note && <p class="privacy-note">{section.note}</p>}
+              {section.id === 'contact' && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}
+            </section>
+          ))}
+        </div>
+        <p class="privacy-closing">{copy.closing}</p>
+      </article>
+    </section>
+  </main>
+  <SiteFooter locale={locale} />
+</SiteLayout>
+
+<style>
+  .privacy-document {
+    max-width: min(var(--container-max), 58rem);
+    padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  }
+  .privacy-intro {
+    padding-block-end: clamp(2rem, 4vw, 3.5rem);
+    border-block-end: 1px solid var(--color-border);
+  }
+  .privacy-intro h1 {
+    max-width: 18ch;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: -.055em;
+    line-height: 1.08;
+  }
+  :lang(ar) .privacy-intro h1 { letter-spacing: 0; line-height: var(--line-height-arabic-heading); }
+  .privacy-effective {
+    margin-block-start: 1.25rem;
+    color: var(--color-text-secondary);
+    font-size: .9rem;
+  }
+  .privacy-effective span { color: var(--color-text-primary); }
+  .privacy-lede {
+    max-width: 65ch;
+    margin-block-start: 1.5rem;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-body);
+  }
+  .privacy-sections { display: grid; }
+  .privacy-section-block {
+    padding-block: clamp(1.5rem, 3.5vw, 2.4rem);
+    border-block-end: 1px solid var(--color-border);
+  }
+  .privacy-section-block h2 {
+    margin-block-end: .8rem;
+    color: var(--color-text-primary);
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+    line-height: var(--line-height-subsection);
+  }
+  .privacy-section-block p,
+  .privacy-closing {
+    max-width: 72ch;
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+  }
+  .privacy-section-block p + p { margin-block-start: .8rem; }
+  .privacy-section-block a {
+    color: var(--color-electric-blue);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .privacy-note {
+    margin-block-start: 1rem;
+    padding: 1rem 1.1rem;
+    border-inline-start: 2px solid var(--color-electric-blue);
+    border-radius: var(--radius-sm);
+    color: #d8e4f7 !important;
+    background: color-mix(in srgb, var(--color-surface-primary) 72%, transparent);
+  }
+  .privacy-closing { margin-block-start: 1.5rem; font-size: .9rem; }
+</style>

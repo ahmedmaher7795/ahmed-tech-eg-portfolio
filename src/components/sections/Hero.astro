@@ -1,0 +1,32 @@
+---
+import type { Locale } from '../../data/homepage';
+import { homeCopy } from '../../data/homepage';
+import { site } from '../../data/site';
+const { locale } = Astro.props as { locale: Locale };
+const copy = homeCopy[locale].hero;
+const slogan = site.slogan[locale];
+const sloganWords = slogan.split(' ');
+const sloganFirstLine = sloganWords.slice(0, 2).join(' ');
+const sloganSecondLine = sloganWords.slice(2).join(' ');
+---
+<section class="hero-section hero-section--creative" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="hero-kicker" data-reveal data-hero-sequence="1"><span class="status-dot" aria-hidden="true"></span><span>{copy.availability}</span></p>
+      <p class="eyebrow" data-reveal data-hero-sequence="2">{site.brand}</p>
+      <h1 id="hero-title" aria-label={slogan} data-reveal data-hero-sequence="3">
+        <span>{sloganFirstLine}</span>
+        <span class="hero-title-accent">{sloganSecondLine}</span>
+      </h1>
+      <p class="hero-description" data-reveal data-hero-sequence="4">{copy.body}</p>
+      <div class="hero-actions" data-reveal data-hero-sequence="5">
+        <a class="button button-primary" href={site.whatsapp} target="_blank" rel="noopener noreferrer">{copy.primary}<span class="visually-hidden"> (opens WhatsApp in a new tab)</span><span aria-hidden="true">↗</span></a>
+        <a class="button button-secondary" href={`/${locale}/#work`}>{copy.secondary}<span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <figure class="hero-portrait" data-reveal data-hero-sequence="4">
+      <span class="hero-portrait-backplate" aria-hidden="true"></span>
+      <img src="/images/optimized/profile/Ahmed%20Tech%20Portfolio%20Portrait.webp" alt={copy.portraitAlt} width="1119" height="1285" loading="eager" fetchpriority="high" decoding="async" />
+    </figure>
+  </div><div class="hero-orbit" aria-hidden="true"></div>
+</section>

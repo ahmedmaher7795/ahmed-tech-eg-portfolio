@@ -1,0 +1,23 @@
+---
+interface Props { mark: string }
+
+const { mark } = Astro.props as Props;
+const iconPaths = {
+  wordpress: '/icons/technologies/wordpress.svg',
+  webflow: '/icons/technologies/webflow.svg',
+  squarespace: '/icons/technologies/squarespace.svg',
+  html: '/icons/technologies/html5.svg',
+  css: '/icons/technologies/css.svg',
+  javascript: '/icons/technologies/javascript.svg',
+  elementor: '/icons/technologies/elementor.svg',
+};
+
+const iconPath = iconPaths[mark];
+---
+{iconPath && <img class={`technology-icon technology-icon--${mark}`} src={iconPath} alt="" aria-hidden="true" decoding="async" />}
+{mark === 'seo' && (
+  <svg class="technology-icon technology-icon--seo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="2" />
+    <path d="m16 16 4.7 4.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+  </svg>
+)}

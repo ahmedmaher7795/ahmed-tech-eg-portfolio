@@ -1,0 +1,42 @@
+---
+import type { Locale } from '../../data/homepage';
+import { homeCopy } from '../../data/homepage';
+import { site } from '../../data/site';
+
+const { locale } = Astro.props as { locale: Locale };
+const copy = homeCopy[locale].footer;
+const privacyLabel = locale === 'ar' ? 'إشعار الخصوصية' : 'Privacy Notice';
+---
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <img src="/brand/primary-logo.png" width="320" height="320" alt="" loading="lazy" decoding="async" />
+      <strong>{site.brand}</strong>
+      <p>{site.slogan[locale]}</p>
+    </div>
+    <nav class="footer-nav" aria-label={locale === 'ar' ? 'روابط الموقع' : 'Site links'}>
+      <a href={`/${locale}/`}>{copy.home}</a><a href={`/${locale}/projects/`}>{copy.work}</a><a href={`/${locale}/services/`}>{copy.services}</a><a href={`/${locale}/about/`}>{copy.about}</a><a href={`/${locale}/contact/`}>{copy.contact}</a><a href={`/${locale}/privacy/`}>{privacyLabel}</a>
+    </nav>
+    <nav class="footer-social" aria-label={locale === 'ar' ? 'روابط التواصل الاجتماعي' : 'Social links'}>
+      <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label={copy.linkedin}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3.4v11.5H3.5V9Zm5.5 0h3.3v1.6h.1c.5-.9 1.6-2 3.5-2 3.7 0 4.4 2.4 4.4 5.5v6.4h-3.5v-5.7c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v5.8H9V9Z" fill="currentColor"/></svg><span class="visually-hidden">{copy.linkedin}</span>
+      </a>
+      <a href={site.social.github} target="_blank" rel="noopener noreferrer" aria-label={copy.github}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6.1 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.8-5.5 6.1.4.4.8 1 .8 2v3.3c0 .4.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/></svg><span class="visually-hidden">{copy.github}</span>
+      </a>
+      <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label={copy.facebook}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.7 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5H17V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.8V13h2.7v8h3.2Z"/></svg><span class="visually-hidden">{copy.facebook}</span>
+      </a>
+      <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label={copy.instagram}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.6" r="1.2" fill="currentColor"/></svg><span class="visually-hidden">{copy.instagram}</span>
+      </a>
+      <a href={site.social.tiktok} target="_blank" rel="noopener noreferrer" aria-label={copy.tiktok}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.5a3 3 0 1 1-2.6-3V9a6.4 6.4 0 1 0 6 6.4V8.5a8.2 8.2 0 0 0 4.8 1.6V6.7A4.8 4.8 0 0 1 16.6 2Z"/></svg><span class="visually-hidden">{copy.tiktok}</span>
+      </a>
+      <a href={`mailto:${site.email}`} aria-label={`${copy.email}: ${site.email}`}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden">{copy.email}</span>
+      </a>
+    </nav>
+  </div>
+  <div class="container footer-bottom"><span>{copy.rights}</span></div>
+</footer>

@@ -1,0 +1,70 @@
+---
+import type { Locale } from '../../data/homepage';
+
+const { locale } = Astro.props as { locale: Locale };
+const label = locale === 'ar' ? 'العودة إلى الأعلى' : 'Back to top';
+---
+<button class="back-to-top" type="button" aria-label={label} data-back-to-top hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-7 7 7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+</button>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-back-to-top]');
+  const showAfter = 400;
+
+  const syncVisibility = () => {
+    const visible = window.scrollY > showAfter;
+    buttons.forEach((button) => { button.hidden = !visible; });
+  };
+
+  window.addEventListener('scroll', syncVisibility, { passive: true });
+  window.addEventListener('pageshow', syncVisibility);
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'instant' : 'smooth' });
+    });
+  });
+</script>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    z-index: 20;
+    inset-block-end: max(1.25rem, env(safe-area-inset-bottom));
+    right: max(1.25rem, env(safe-area-inset-right));
+    width: 3.125rem;
+    height: 3.125rem;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgb(11 17 32 / 12%);
+    border-radius: 50%;
+    color: #2563eb;
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 24%);
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+  }
+
+  .back-to-top[hidden] { display: none; }
+  .back-to-top svg { width: 1.35rem; height: 1.35rem; }
+  .back-to-top:hover { transform: translateY(-2px); background: #f5f8ff; box-shadow: 0 11px 28px rgb(0 0 0 / 30%); }
+  .back-to-top:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+
+  @media (max-width: 48rem) {
+    .back-to-top {
+      inset-block-end: max(1rem, env(safe-area-inset-bottom));
+      right: max(1rem, env(safe-area-inset-right));
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .back-to-top { transition: none; }
+  }
+</style>
