@@ -6,7 +6,8 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const controller = new AbortController();
   const revealObserver = new IntersectionObserver((entries, observer) => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
+      const passedAboveViewport = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+      if (!entry.isIntersecting && !passedAboveViewport) continue;
       entry.target.classList.add('is-revealed');
       observer.unobserve(entry.target);
     }

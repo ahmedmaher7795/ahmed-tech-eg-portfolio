@@ -130,13 +130,66 @@ body { isolation: isolate; }
 /* Progressive enhancement: content stays visible until the observer is ready. */
 html[data-experience-ready='true'] [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
-  transition: opacity 520ms var(--motion-easing-standard), transform 520ms var(--motion-easing-standard);
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 600ms var(--motion-easing-standard), transform 600ms var(--motion-easing-standard);
 }
 html[data-experience-ready='true'] [data-reveal].is-revealed,
 html[data-experience-ready='true'] [data-reveal]:focus-within {
   opacity: 1;
   transform: none;
+}
+
+/* Restrained homepage-only sequencing builds on the shared reveal observer. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-experience-ready='true'] .hero-section--creative [data-hero-sequence='1'] { transition-delay: 50ms; }
+  html[data-experience-ready='true'] .hero-section--creative [data-hero-sequence='2'] { transition-delay: 125ms; }
+  html[data-experience-ready='true'] .hero-section--creative [data-hero-sequence='3'] { transition-delay: 200ms; }
+  html[data-experience-ready='true'] .hero-section--creative [data-hero-sequence='4'] { transition-delay: 275ms; }
+  html[data-experience-ready='true'] .hero-section--creative [data-hero-sequence='5'] { transition-delay: 350ms; }
+
+  html[data-experience-ready='true'] main[data-homepage] .project-grid--featured > .project-card:nth-child(2) { transition-delay: 70ms; }
+  html[data-experience-ready='true'] main[data-homepage] .project-grid--featured > .project-card:nth-child(3) { transition-delay: 140ms; }
+  html[data-experience-ready='true'] main[data-homepage] .project-grid--featured > .project-card:nth-child(4) { transition-delay: 210ms; }
+
+  html[data-experience-ready='true'] main[data-homepage] #services .service-grid > .service-card:nth-child(2) { transition-delay: 70ms; }
+  html[data-experience-ready='true'] main[data-homepage] #services .service-grid > .service-card:nth-child(3) { transition-delay: 140ms; }
+  html[data-experience-ready='true'] main[data-homepage] #services .service-grid > .service-card:nth-child(4) { transition-delay: 210ms; }
+  html[data-experience-ready='true'] main[data-homepage] #services .supporting-list > .supporting-item:nth-child(2) { transition-delay: 60ms; }
+  html[data-experience-ready='true'] main[data-homepage] #services .supporting-list > .supporting-item:nth-child(3) { transition-delay: 120ms; }
+  html[data-experience-ready='true'] main[data-homepage] #services .supporting-list > .supporting-item:nth-child(4) { transition-delay: 180ms; }
+
+  html[data-experience-ready='true'] main[data-homepage] .process-list > .process-step:nth-child(2) { transition-delay: 70ms; }
+  html[data-experience-ready='true'] main[data-homepage] .process-list > .process-step:nth-child(3) { transition-delay: 140ms; }
+  html[data-experience-ready='true'] main[data-homepage] .process-list > .process-step:nth-child(4) { transition-delay: 210ms; }
+  html[data-experience-ready='true'] main[data-homepage] .about-grid { transition-delay: 80ms; }
+  html[data-experience-ready='true'] main[data-homepage] .contact-cta-section { transition-delay: 80ms; }
+}
+
+@keyframes homepage-portrait-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+
+@media (min-width: 57rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-experience-ready='true'] main[data-homepage] .hero-section--creative .hero-portrait.is-revealed {
+    animation: homepage-portrait-float 8s ease-in-out 850ms infinite;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  main[data-homepage] #services .service-card,
+  main[data-homepage] #services .supporting-item {
+    transition: opacity 520ms var(--motion-easing-standard), transform 520ms var(--motion-easing-standard), border-color 220ms ease, color 180ms ease;
+  }
+  main[data-homepage] #services .service-card:hover {
+    transform: translateY(-3px);
+    border-color: rgb(96 165 250 / 48%);
+  }
+  main[data-homepage] #services .service-card:hover h3,
+  main[data-homepage] #services .service-card:hover .service-number { color: #9fc0ff; }
+  main[data-homepage] #services .supporting-item:hover { transform: translateX(3px); }
+  html[dir='rtl'] main[data-homepage] #services .supporting-item:hover { transform: translateX(-3px); }
+  main[data-homepage] #services .supporting-item:hover > span { color: #9fc0ff; }
 }
 [data-process-step] { transition: background-color 320ms ease, border-color 320ms ease; }
 [data-process-step][data-process-active='true'] {
@@ -158,6 +211,7 @@ html[data-experience-ready='true'] [data-reveal]:focus-within {
   .hero-section::before { animation: none; transform: none; }
   .interactive-background__grid { transform: perspective(1100px) rotateX(7deg) scale(1.08); }
   .interactive-background__spotlight { display: none; transition: none; }
+  .hero-section--creative .hero-portrait { animation: none; translate: none; }
   html[data-experience-ready='true'] [data-reveal] { opacity: 1; transform: none; transition: none; }
   [data-process-step] { transition: none; }
 }

@@ -4,10 +4,12 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
 import SiteHeader from '../../../components/layout/SiteHeader.astro';
 import SiteFooter from '../../../components/layout/SiteFooter.astro';
 import Process from '../../../components/sections/Process.astro';
+import FAQSection from '../../../components/sections/FAQSection.astro';
 import ProjectCard from '../../../components/ui/ProjectCard.astro';
 import ServiceIcon from '../../../components/ui/ServiceIcon.astro';
 import TechnologyMark from '../../../components/ui/TechnologyMark.astro';
 import { services, servicesPageCopy, relatedProjectsFor } from '../../../data/services';
+import { pageFaqs } from '../../../data/faqs';
 import type { Locale } from '../../../data/homepage';
 import '../../../styles/project-showcase.css';
 import '../../../styles/services-page.css';
@@ -149,6 +151,8 @@ const orbitTechnologies = [
     </section>
 
     <Process locale={locale} />
+
+    <FAQSection id="faq-services" content={pageFaqs[locale].services} />
 
     <section class="section services-final-cta" aria-labelledby="services-final-title">
       <div class="container services-final-cta-inner" data-reveal>

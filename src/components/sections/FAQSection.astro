@@ -1,0 +1,173 @@
+---
+import SectionIntro from '../ui/SectionIntro.astro';
+import type { FAQContent } from '../../data/faqs';
+
+const { id, content } = Astro.props as { id: string; content: FAQContent };
+---
+
+<section class="section faq-section" id={id} aria-labelledby={`${id}-title`} data-faq data-reveal>
+  <div class="container">
+    <SectionIntro eyebrow={content.eyebrow} title={content.title} body={content.subtitle} titleId={`${id}-title`} />
+    <div class="faq-list">
+      {content.items.map((item, index) => {
+        const questionId = `${id}-question-${index + 1}`;
+        const answerId = `${id}-answer-${index + 1}`;
+        return (
+          <article class="faq-item">
+            <h3 class="faq-question-heading">
+              <button class="faq-question" id={questionId} type="button" aria-expanded="false" aria-controls={answerId} data-faq-toggle>
+                <span>{item.question}</span>
+                <span class="faq-toggle-icon" aria-hidden="true">+</span>
+              </button>
+            </h3>
+            <div class="faq-answer" id={answerId} role="region" aria-labelledby={questionId} aria-hidden="true">
+              <div class="faq-answer-inner"><p>{item.answer}</p></div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq]').forEach((faq) => {
+    const buttons = Array.from(faq.querySelectorAll<HTMLButtonElement>('[data-faq-toggle]'));
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const shouldOpen = button.getAttribute('aria-expanded') !== 'true';
+        buttons.forEach((other) => {
+          const panelId = other.getAttribute('aria-controls');
+          const panel = panelId ? document.getElementById(panelId) : null;
+          const item = other.closest<HTMLElement>('.faq-item');
+          const isOpen = other === button && shouldOpen;
+          other.setAttribute('aria-expanded', String(isOpen));
+          other.classList.toggle('is-open', isOpen);
+          item?.classList.toggle('is-open', isOpen);
+          const icon = other.querySelector<HTMLElement>('.faq-toggle-icon');
+          if (icon) icon.textContent = isOpen ? '−' : '+';
+          panel?.setAttribute('aria-hidden', String(!isOpen));
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .faq-section {
+    overflow: clip;
+    background:
+      radial-gradient(ellipse at 10% 18%, rgb(37 99 235 / 16%), transparent 34rem),
+      linear-gradient(145deg,
+        color-mix(in srgb, var(--color-background-secondary) 86%, transparent),
+        color-mix(in srgb, var(--color-primary-blue) 8%, var(--color-background-primary)) 58%,
+        color-mix(in srgb, var(--color-background-primary) 90%, transparent));
+  }
+
+  .faq-section :global(.section-intro) { max-width: 56rem; }
+  .faq-section :global(.section-intro h2) { max-width: 100%; }
+  .faq-section :global(.section-lede) { max-width: 42rem; }
+
+  .faq-list {
+    max-width: 58rem;
+    border-block-start: 1px solid rgb(148 163 184 / 34%);
+  }
+
+  .faq-item {
+    border-block-end: 1px solid rgb(148 163 184 / 34%);
+    border-inline-start: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    transition: background-color 220ms ease, border-color 220ms ease;
+  }
+  .faq-item:hover { background: rgb(96 165 250 / 5%); }
+  .faq-item.is-open {
+    border-inline-start-color: rgb(96 165 250 / 86%);
+    border-block-end-color: rgb(96 165 250 / 44%);
+    background: rgb(37 99 235 / 13%);
+    box-shadow: inset 0 0 0 1px rgb(96 165 250 / 22%);
+  }
+  .faq-question-heading { margin: 0; font: inherit; }
+  .faq-question {
+    width: 100%;
+    min-height: 4.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.2rem .2rem;
+    border: 0;
+    color: var(--color-text-primary);
+    background: transparent;
+    text-align: start;
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    font-weight: var(--font-weight-emphasis);
+    line-height: 1.5;
+    cursor: pointer;
+    transition: color 200ms ease;
+  }
+  .faq-question:hover { color: var(--color-electric-blue); }
+  .faq-question:focus-visible { outline-offset: -2px; border-radius: var(--radius-sm); }
+  .faq-toggle-icon {
+    flex: 0 0 2rem;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgb(148 163 184 / 34%);
+    border-radius: 50%;
+    color: var(--color-electric-blue);
+    background: rgb(255 255 255 / 3%);
+    position: relative;
+    font-size: 0;
+    font-weight: 400;
+    line-height: 1;
+    transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+  }
+  .faq-toggle-icon::before,
+  .faq-toggle-icon::after {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    width: .7rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    content: '';
+    transform: translate(-50%, -50%);
+    transition: transform 220ms ease, opacity 220ms ease;
+  }
+  .faq-toggle-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+  .faq-question.is-open .faq-toggle-icon {
+    border-color: rgb(96 165 250 / 68%);
+    color: var(--color-text-primary);
+    background: rgb(37 99 235 / 24%);
+  }
+  .faq-question.is-open .faq-toggle-icon::after { opacity: 0; transform: translate(-50%, -50%) rotate(90deg) scaleX(.1); }
+  .faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 260ms ease;
+  }
+  .faq-answer-inner { overflow: hidden; }
+  .faq-answer p {
+    max-width: 48rem;
+    padding: 0 3.5rem 0 .2rem;
+    color: color-mix(in srgb, var(--color-text-muted) 78%, var(--color-text-primary));
+    font-size: 1rem;
+    line-height: 1.75;
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+  .faq-item.is-open .faq-answer { grid-template-rows: 1fr; }
+  .faq-item.is-open .faq-answer p { padding-block-end: 1.4rem; opacity: 1; }
+  :lang(ar) .faq-answer p { padding-inline: .2rem 3.5rem; }
+
+  @media (max-width: 48rem) {
+    .faq-question { min-height: 4.5rem; gap: 1rem; padding-block: 1rem; font-size: 1rem; }
+    .faq-toggle-icon { flex-basis: 1.8rem; width: 1.8rem; height: 1.8rem; }
+    .faq-answer p, :lang(ar) .faq-answer p { padding-inline: .2rem; font-size: .96rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item, .faq-question, .faq-answer, .faq-answer p, .faq-toggle-icon, .faq-toggle-icon::before, .faq-toggle-icon::after { transition: none; }
+  }
+</style>

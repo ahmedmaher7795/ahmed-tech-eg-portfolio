@@ -4,6 +4,8 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
 import SiteHeader from '../../../components/layout/SiteHeader.astro';
 import SiteFooter from '../../../components/layout/SiteFooter.astro';
 import ProjectCard from '../../../components/ui/ProjectCard.astro';
+import FAQSection from '../../../components/sections/FAQSection.astro';
+import { pageFaqs } from '../../../data/faqs';
 import TechnologyMark from '../../../components/ui/TechnologyMark.astro';
 import { portfolioProjects, projectImageUrl } from '../../../data/projects';
 import type { Locale } from '../../../data/homepage';
@@ -288,6 +290,8 @@ if (projectRefs.length !== 3) throw new Error('About page requires exactly three
         </div>
       </div>
     </section>
+
+    <FAQSection id="faq-about" content={pageFaqs[locale].about} />
 
     <section class="about-closing" aria-labelledby="about-closing-title">
       <div class="container about-closing-inner" data-reveal>

@@ -520,11 +520,6 @@ p { color: var(--color-text-muted); }
   border-radius: 1rem;
   object-fit: contain;
 }
-.hero-section--creative [data-hero-sequence='1'] { transition-delay: 40ms; }
-.hero-section--creative [data-hero-sequence='2'] { transition-delay: 100ms; }
-.hero-section--creative [data-hero-sequence='3'] { transition-delay: 160ms; }
-.hero-section--creative [data-hero-sequence='4'] { transition-delay: 230ms; }
-.hero-section--creative [data-hero-sequence='5'] { transition-delay: 300ms; }
 .hero-section--creative .hero-orbit { inset-inline-end: -9rem; opacity: .72; }
 
 @media (hover: hover) and (pointer: fine) {

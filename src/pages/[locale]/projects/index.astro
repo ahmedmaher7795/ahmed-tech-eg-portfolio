@@ -5,7 +5,9 @@ import SiteLayout from '../../../layouts/SiteLayout.astro';
 import SiteHeader from '../../../components/layout/SiteHeader.astro';
 import SiteFooter from '../../../components/layout/SiteFooter.astro';
 import ProjectCard from '../../../components/ui/ProjectCard.astro';
+import FAQSection from '../../../components/sections/FAQSection.astro';
 import { portfolioProjects, projectImageUrl } from '../../../data/projects';
+import { pageFaqs } from '../../../data/faqs';
 import type { Locale } from '../../../data/homepage';
 import '../../../styles/project-showcase.css';
 
@@ -85,6 +87,7 @@ const cards = portfolioProjects.map((project, index) => {
         </div>
       </div>
     </section>
+    <FAQSection id="faq-projects" content={pageFaqs[locale].projects} />
     <section class="section projects-index-cta" aria-labelledby="projects-index-cta-title">
       <div class="container case-contact">
         <div><h2 id="projects-index-cta-title">{copy.ctaTitle}</h2><p>{copy.ctaBody}</p></div>
