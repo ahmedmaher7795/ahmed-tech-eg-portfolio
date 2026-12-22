@@ -399,6 +399,25 @@ html[dir='rtl'] .services-page-portrait-stage { grid-column: 1; padding-inline-e
   .services-final-cta-inner { align-items: flex-start; flex-direction: column; }
   .services-final-cta .button { width: 100%; }
 }
+/* Laptop widths (1024-1359px at 100% zoom): compact hero so the orbiting
+   logos fit around the portrait beside the copy instead of falling back to
+   the static row below the photo. Wider screens keep the original layout;
+   below 64rem the static fallback remains. */
+@media (min-width: 64rem) and (max-width: 84.999rem) {
+  .services-page-hero-inner { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); }
+  html[dir='rtl'] .services-page-hero-inner { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); }
+  .services-page-portrait-stage,
+  html[dir='rtl'] .services-page-portrait-stage {
+    min-height: clamp(30rem, 46vw, 36rem);
+    padding-inline-end: 0;
+    padding-left: 0;
+  }
+  .services-page-portrait,
+  .services-page-portrait-stage[data-orbit-ready] .services-page-portrait { width: clamp(16.5rem, 29vw, 24.5rem); }
+  .services-capability-labels li { gap: .3rem; min-height: 1.7rem; padding: .26rem .42rem; font-size: .6rem; }
+  .services-capability-labels .technology-icon,
+  .services-capability-labels .service-icon { width: .85rem; height: .85rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   .service-overview-card,
   .service-supporting-card,

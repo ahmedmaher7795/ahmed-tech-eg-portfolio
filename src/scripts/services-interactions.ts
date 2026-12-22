@@ -39,7 +39,7 @@ if (orbitStage) {
   const portrait = orbitStage.querySelector<HTMLElement>('.services-page-portrait');
   const orbitContainer = orbitStage.querySelector<HTMLUListElement>('.services-capability-labels');
   const orbitChips = Array.from(orbitStage.querySelectorAll<HTMLElement>('[data-orbit-chip]'));
-  const desktopPointer = window.matchMedia('(min-width: 80rem) and (hover: hover) and (pointer: fine)');
+  const desktopPointer = window.matchMedia('(min-width: 64rem) and (hover: hover) and (pointer: fine)');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let isVisible = false;
   let frame = 0;
@@ -49,7 +49,9 @@ if (orbitStage) {
   let radiusY = 0;
   let portraitHalfWidth = 0;
   let portraitHalfHeight = 0;
-  const orbitClearance = 24;
+  // Tighter clearance on laptop widths so the orbit fits beside the copy;
+  // the compact hero layout in services-page.css covers the same range.
+  const orbitClearance = () => (window.innerWidth < 1100 ? 10 : window.innerWidth < 1360 ? 12 : 24);
   const motionItems = orbitChips.map((node, index) => {
     node.style.setProperty('--orbit-delay', `${index * 55}ms`);
     node.addEventListener('pointerenter', () => {
@@ -87,12 +89,13 @@ if (orbitStage) {
       return Math.hypot(gapX, gapY);
     };
 
+    const clearance = orbitClearance();
     let low = 1;
     let high = 2;
-    while (clearanceAt(high) < orbitClearance) high *= 2;
+    while (clearanceAt(high) < clearance) high *= 2;
     for (let step = 0; step < 22; step += 1) {
       const middle = (low + high) / 2;
-      if (clearanceAt(middle) >= orbitClearance) high = middle;
+      if (clearanceAt(middle) >= clearance) high = middle;
       else low = middle;
     }
     return high;
@@ -123,8 +126,8 @@ if (orbitStage) {
     portraitHalfHeight = portraitRect.height / 2;
     centerX = portraitRect.left + portraitRect.width / 2 - orbitRect.left;
     centerY = portraitRect.top + portraitRect.height / 2 - orbitRect.top;
-    radiusX = portraitRect.width / 2 + widestChip / 2 + orbitClearance;
-    radiusY = portraitRect.height / 2 + tallestChip / 2 + orbitClearance;
+    radiusX = portraitRect.width / 2 + widestChip / 2 + orbitClearance();
+    radiusY = portraitRect.height / 2 + tallestChip / 2 + orbitClearance();
 
     const siteContainer = orbitStage.closest<HTMLElement>('.services-page-hero-inner');
     if (!siteContainer) return false;
