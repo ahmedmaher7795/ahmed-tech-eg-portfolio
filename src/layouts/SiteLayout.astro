@@ -7,14 +7,14 @@ import type { Locale } from '../data/homepage';
 import { site } from '../data/site';
 
 interface Props { title: string; description: string; locale: Locale; path: string; ogImage?: string; logoLoader?: boolean }
-const { title, description, locale, path, ogImage = '/brand/social-profile.png', logoLoader = false } = Astro.props;
+const { title, description, locale, path, ogImage = '/brand/og-image.png', logoLoader = false } = Astro.props;
 const direction = locale === 'ar' ? 'rtl' : 'ltr';
 const absolute = (route: string) => site.url ? new URL(route, `${site.url}/`).href : undefined;
 const canonical = absolute(`/${locale}${path}`);
 const englishAlternate = absolute(`/en${path}`);
 const arabicAlternate = absolute(`/ar${path}`);
 const socialImage = absolute(ogImage);
-const fontPreload = locale === 'ar' ? '/fonts/noto-sans-arabic/NotoSansArabic-Variable.ttf' : '/fonts/inter/Inter-Variable.woff2';
+const fontPreload = locale === 'ar' ? '/fonts/noto-arabic-subset.woff2' : '/fonts/inter-subset.woff2';
 ---
 <!doctype html>
 <html lang={locale} dir={direction}>
@@ -28,9 +28,13 @@ const fontPreload = locale === 'ar' ? '/fonts/noto-sans-arabic/NotoSansArabic-Va
     <meta property="og:site_name" content={site.brand} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:locale" content={locale === 'ar' ? 'ar' : 'en_US'} />
+    <meta property="og:locale" content={locale === 'ar' ? 'ar_EG' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'ar' ? 'en_US' : 'ar_EG'} />
     {canonical && <meta property="og:url" content={canonical} />}
     {socialImage && <meta property="og:image" content={socialImage} />}
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ahmed Maher - Web Developer, WordPress, Duda and Technical SEO" />
     <meta name="twitter:card" content={socialImage ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -41,8 +45,8 @@ const fontPreload = locale === 'ar' ? '/fonts/noto-sans-arabic/NotoSansArabic-Va
     {englishAlternate && <link rel="alternate" hreflang="x-default" href={englishAlternate} />}
     <link rel="icon" type="image/png" sizes="64x64" href="/brand/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/brand/site-icon.png" />
-    <link rel="preload" href={fontPreload} as="font" type={locale === 'en' ? 'font/woff2' : 'font/ttf'} crossorigin />
-    {locale === 'en' && <link rel="preload" href="/fonts/manrope/Manrope-Variable.ttf" as="font" type="font/ttf" crossorigin />}
+    <link rel="preload" href={fontPreload} as="font" type="font/woff2" crossorigin />
+    {locale === 'en' && <link rel="preload" href="/fonts/manrope-subset.woff2" as="font" type="font/woff2" crossorigin />}
     <title>{title}</title>
     {logoLoader && (
       <script is:inline>
@@ -62,6 +66,13 @@ const fontPreload = locale === 'ar' ? '/fonts/noto-sans-arabic/NotoSansArabic-Va
         }
       </script>
     )}
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        { '@type': 'Person', name: 'Ahmed Maher', jobTitle: 'Web Developer | WordPress, Duda, Custom Themes & Technical SEO', url: absolute(`/${locale}/`), email: site.email, address: { '@type': 'PostalAddress', addressLocality: 'Cairo', addressCountry: 'EG' }, sameAs: [site.social.linkedin, site.social.github] },
+        { '@type': 'WebSite', name: site.brand, url: absolute(`/${locale}/`), inLanguage: locale === 'ar' ? 'ar-EG' : 'en' },
+      ],
+    })} />
   </head>
   <body>
     <InteractiveBackground />
@@ -71,6 +82,7 @@ const fontPreload = locale === 'ar' ? '/fonts/noto-sans-arabic/NotoSansArabic-Va
       import '../scripts/interactive-background';
       import '../scripts/scroll-interactions';
       import '../scripts/premium-motion';
+      import '../scripts/analytics-events';
     </script>
   </body>
 </html>

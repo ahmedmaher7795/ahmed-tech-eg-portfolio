@@ -10,7 +10,7 @@ const locale = 'ar';
   <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a><SiteHeader locale={locale} activePath="/contact/" />
   <main id="main-content" class="contact-page"><section class="section"><div class="container contact-page-grid" data-reveal>
     <div class="contact-page-intro"><p class="eyebrow">التواصل</p><h1>هل لديك مشروع تعمل عليه؟</h1><p>شارك نبذة عن نطاق مشروعك وأهدافه.</p>
-      <div class="contact-options"><a href="https://wa.me/201066050658" target="_blank" rel="noopener noreferrer"><span>واتساب</span><span dir="ltr">+20 106 605 0658</span></a><a href={`mailto:${site.email}`}><span>البريد الإلكتروني</span><span dir="ltr">{site.email}</span></a><a href={site.social.linkedin} target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span dir="ltr">linkedin.com/in/ahmed-maher7 ↗</span></a></div>
+      <div class="contact-options"><a data-track="whatsapp_click" href="https://wa.me/201066050658" target="_blank" rel="noopener noreferrer"><span>واتساب</span><span dir="ltr">+20 106 605 0658</span></a><a data-track="email_click" href={`mailto:${site.email}`}><span>البريد الإلكتروني</span><span dir="ltr">{site.email}</span></a><a data-track="linkedin_click" href={site.social.linkedin} target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span dir="ltr">linkedin.com/in/ahmed-maher7 ↗</span></a></div>
     </div>
     <div class="contact-form-panel"><h2>استفسار عن مشروع</h2><p class="section-lede">ستساعدني بعض التفاصيل على فهم ما تحتاج إليه.</p><ContactForm locale={locale} /></div>
   </div></section></main><SiteFooter locale={locale} />

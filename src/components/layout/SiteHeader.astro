@@ -20,7 +20,7 @@ const switchPath = `/${locale === 'en' ? 'ar' : 'en'}${activePath}`;
       </div>
       <div class="header-actions">
         <a class="language-switch" href={switchPath} lang={locale === 'ar' ? 'en' : 'ar'}>{copy.language}</a>
-        <a class="nav-cv" href="/cv/Ahmed_Maher_Web_Developer_SEO.pdf" download>{copy.cv}</a>
+        <a data-track="cv_download" class="nav-cv" href="/cv/Ahmed_Maher_Web_Developer_SEO.pdf" download>{copy.cv}</a>
         <a class="nav-contact" href={`/${locale}/contact/`} aria-current={activePath === '/contact/' ? 'page' : undefined}>{copy.contact}</a>
       </div>
     </nav>

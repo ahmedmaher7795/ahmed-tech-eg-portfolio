@@ -19,7 +19,7 @@ const copy = locale === 'ar' ? {
   success: 'Your inquiry was sent successfully. Thank you for getting in touch.', error: 'Your inquiry could not be sent. Please try again or use another contact option.',
 };
 ---
-<form class="contact-form" id="contact-form" data-access-key={accessKey} data-locale={locale} novalidate>
+<form data-track-form="form_submit" class="contact-form" id="contact-form" data-access-key={accessKey} data-locale={locale} novalidate>
   <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" aria-hidden="true" />
   <label for="contact-name">{copy.name}</label>
   <input id="contact-name" name="name" autocomplete="name" required minlength="2" maxlength="120" />

@@ -64,7 +64,7 @@ const copy = locale === 'ar'
             <article class="project-card" data-reveal>
               <a class="project-card-link" href={`/${locale}/projects/${project.slug}/`}>
                 <div class="project-image-wrap">
-                  <img src={projectImageUrl(project, project.cardImage)} alt={project.copy[locale].title} loading="lazy" decoding="async" />
+                  <img src={projectImageUrl(project, project.cardImage)} alt={project.copy[locale].title} width="1200" height="800" loading="lazy" decoding="async" />
                   <span class="project-index">{String(index + 1).padStart(2, '0')}</span>
                 </div>
                 <div class="project-content">
@@ -78,7 +78,7 @@ const copy = locale === 'ar'
           ))}
         </div>
         <div class="project-grid-footer duda-footer">
-          <a class="button button-secondary" href="/cv/Ahmed_Maher_Duda_WordPress_Developer_SEO.pdf" download>{copy.cv}<span aria-hidden="true">↓</span></a>
+          <a data-track="cv_download" class="button button-secondary" href="/cv/Ahmed_Maher_Duda_WordPress_Developer_SEO.pdf" download>{copy.cv}<span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>

@@ -73,7 +73,7 @@ const imageLabel = locale === 'ar' ? 'لقطة شاشة لموقع المشرو�
           )}
         </div>
         <figure class="case-hero-visual" data-reveal>
-          <img src={projectImageUrl(project, project.heroImage)} alt={`${copy.title} — ${imageLabel}`} loading="eager" decoding="async" fetchpriority="high" />
+          <img src={projectImageUrl(project, project.heroImage)} alt={`${copy.title} — ${imageLabel}`} width="1600" height="1000" loading="eager" decoding="async" fetchpriority="high" />
         </figure>
       </div>
     </section>
@@ -120,7 +120,7 @@ const imageLabel = locale === 'ar' ? 'لقطة شاشة لموقع المشرو�
       <div class="container">
         <div class="section-intro"><p class="eyebrow">{locale === 'ar' ? 'الواجهة' : 'Visuals'}</p><h2 id="case-gallery-title">{galleryLabel}</h2></div>
         <div class="case-gallery">
-          {project.gallery.map((item) => <figure><img src={projectImageUrl(project, item.file)} alt={item.alt[locale]} loading="lazy" decoding="async" /></figure>)}
+          {project.gallery.map((item) => <figure><img src={projectImageUrl(project, item.file)} alt={item.alt[locale]} width="1200" height="800" loading="lazy" decoding="async" /></figure>)}
         </div>
       </div>
     </section>}

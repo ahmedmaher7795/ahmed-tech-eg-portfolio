@@ -14,7 +14,7 @@ const iconPaths = {
 
 const iconPath = iconPaths[mark];
 ---
-{iconPath && <img class={`technology-icon technology-icon--${mark}`} src={iconPath} alt="" aria-hidden="true" decoding="async" />}
+{iconPath && <img class={`technology-icon technology-icon--${mark}`} src={iconPath} alt="" aria-hidden="true" width="48" height="48" loading="lazy" decoding="async" />}
 {mark === 'seo' && (
   <svg class="technology-icon technology-icon--seo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
     <circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="2" />
