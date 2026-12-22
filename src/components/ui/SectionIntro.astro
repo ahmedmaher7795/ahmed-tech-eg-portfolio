@@ -1,6 +1,7 @@
 ---
-const { eyebrow, title, body, align = 'start', titleId } = Astro.props;
+const { eyebrow, title, body, align = 'start', titleId, headingLevel = 2 } = Astro.props;
+const Heading = headingLevel === 1 ? 'h1' : 'h2';
 ---
 <div class:list={['section-intro', `section-intro--${align}`]}>
-  <p class="eyebrow">{eyebrow}</p><h2 id={titleId}>{title}</h2>{body && <p class="section-lede">{body}</p>}
+  <p class="eyebrow">{eyebrow}</p><Heading id={titleId}>{title}</Heading>{body && <p class="section-lede">{body}</p>}
 </div>

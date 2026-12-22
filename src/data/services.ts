@@ -17,8 +17,8 @@ export type ServiceDefinition = {
 
 export const servicesPageCopy = {
   en: {
-    metaTitle: 'Website Services | AHMED.TECH.EG',
-    metaDescription: 'Website design and development, maintenance, performance review, SEO, hosting, and digital workflow support by Ahmed Maher.',
+    metaTitle: 'WordPress & Duda Development, Technical SEO Services | Ahmed Maher',
+    metaDescription: 'WordPress and Duda development, website maintenance, performance, technical SEO, bilingual Arabic/English RTL sites and hosting support by Ahmed Maher, remote from Cairo.',
     eyebrow: 'SERVICES',
     title: 'Your Website Should Do More Than Look Good. It Should Work for Your Business.',
     intro: 'Build, improve, and grow your digital presence with practical web solutions designed around your business goals.',
@@ -58,8 +58,8 @@ export const servicesPageCopy = {
     noRelated: 'No related case study is currently linked to this service.',
   },
   ar: {
-    metaTitle: 'خدمات المواقع | AHMED.TECH.EG',
-    metaDescription: 'تصميم المواقع وتطويرها وصيانتها ومراجعة أدائها وتحسين SEO وإعداد الاستضافة ودعم مسارات العمل الرقمية مع أحمد ماهر.',
+    metaTitle: 'خدمات تطوير WordPress وDuda وSEO تقني | أحمد ماهر',
+    metaDescription: 'تطوير WordPress وDuda، صيانة المواقع وأداؤها، SEO تقني، مواقع ثنائية اللغة عربي/إنجليزي RTL ودعم الاستضافة مع أحمد ماهر عن بُعد من القاهرة.',
     eyebrow: 'الخدمات',
     title: 'موقعك يستحق أكثر من مظهر جميل؛ ينبغي أن يخدم أهداف أعمالك.',
     intro: 'أنشئ حضورك الرقمي وطوّره وعزّزه بحلول عملية للمواقع تراعي أهداف أعمالك.',

@@ -51,7 +51,7 @@ const ctaBody = locale === 'ar' ? 'أخبرني عن احتياجات مشروع
 const imageLabel = locale === 'ar' ? 'لقطة شاشة لموقع المشروع' : 'Project website screenshot';
 ---
 
-<SiteLayout title={`${copy.title} | AHMED.TECH.EG`} description={copy.summary} locale={locale} path={`/projects/${project.slug}/`}>
+<SiteLayout title={`${copy.title} | AHMED.TECH.EG`} description={copy.summary} locale={locale} path={`/projects/${project.slug}/`} schema={[{ '@type': 'CreativeWork', name: copy.title, description: copy.summary, inLanguage: locale === 'ar' ? 'ar-EG' : 'en', creator: { '@type': 'Person', name: 'Ahmed Maher' }, about: copy.category, keywords: copy.technologies.join(', '), ...(project.liveUrl ? { url: project.liveUrl } : {}) }]}>
   <a class="skip-link" href="#main-content">{locale === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
   <SiteHeader locale={locale} activePath={`/projects/${project.slug}/`} />
   <main id="main-content" class="case-study-page">

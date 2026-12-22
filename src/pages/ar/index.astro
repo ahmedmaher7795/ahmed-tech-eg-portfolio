@@ -12,6 +12,7 @@ import Process from '../../components/sections/Process.astro';
 import About from '../../components/sections/About.astro';
 import ContactCTA from '../../components/sections/ContactCTA.astro';
 import FAQSection from '../../components/sections/FAQSection.astro';
+import BrandAutomation from '../../components/sections/BrandAutomation.astro';
 import { homeCopy } from '../../data/homepage';
 import { pageFaqs } from '../../data/faqs';
 const locale = 'ar';
@@ -21,6 +22,6 @@ const copy = homeCopy[locale];
   <LogoLoader />
   <a class="skip-link" href="#main-content">انتقل إلى المحتوى</a>
   <SiteHeader locale={locale} />
-  <main id="main-content" data-homepage><Hero locale={locale} /><TechnologyMarquee locale={locale} /><SelectedWork locale={locale} /><DudaWork locale={locale} /><Services locale={locale} /><Process locale={locale} /><About locale={locale} /><FAQSection id="faq-home" content={pageFaqs[locale].home} /><ContactCTA locale={locale} /></main>
+  <main id="main-content" data-homepage><Hero locale={locale} /><TechnologyMarquee locale={locale} /><SelectedWork locale={locale} /><DudaWork locale={locale} /><Services locale={locale} /><Process locale={locale} /><BrandAutomation locale={locale} /><About locale={locale} /><FAQSection id="faq-home" content={pageFaqs[locale].home} /><ContactCTA locale={locale} /></main>
   <SiteFooter locale={locale} />
 </SiteLayout>

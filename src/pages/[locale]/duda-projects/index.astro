@@ -17,7 +17,7 @@ export const getStaticPaths: GetStaticPaths = () =>
 const locale = Astro.params.locale as Locale;
 const copy = locale === 'ar'
   ? {
-      metaTitle: 'مشاريع Duda | AHMED.TECH.EG',
+      metaTitle: 'مشاريع Duda | أحمد ماهر مطور Duda وWordPress',
       metaDescription: 'كل مشاريع Duda التي ساهم فيها أحمد ماهر ضمن فريق وكالة أمريكية: تطوير على Duda، محتوى، SEO داخل الموقع، نشر مدونة، وتحسين أداء.',
       eyebrow: 'أعمال Duda',
       title: 'كل مشاريع Duda.',
@@ -32,7 +32,7 @@ const copy = locale === 'ar'
       skip: 'انتقل إلى المحتوى',
     }
   : {
-      metaTitle: 'Duda Projects | AHMED.TECH.EG',
+      metaTitle: 'Duda Projects | Ahmed Maher, Duda & WordPress Developer',
       metaDescription: 'All Duda projects Ahmed Maher contributed to with a U.S. agency team: Duda development, content, on-page SEO, blog publishing, and performance optimization.',
       eyebrow: 'Duda Work',
       title: 'All Duda projects.',
@@ -47,7 +47,7 @@ const copy = locale === 'ar'
       skip: 'Skip to content',
     };
 ---
-<SiteLayout title={copy.metaTitle} description={copy.metaDescription} locale={locale} path="/duda-projects/">
+<SiteLayout title={copy.metaTitle} description={copy.metaDescription} locale={locale} path="/duda-projects/" schema={[{ '@type': 'ItemList', name: copy.metaTitle, itemListElement: dudaProjects.map((project, index) => ({ '@type': 'ListItem', position: index + 1, name: project.copy[locale].title, url: `https://ahmed-tech-eg-portfolio.pages.dev/${locale}/projects/${project.slug}/` })) }]}>
   <a class="skip-link" href="#main-content">{copy.skip}</a>
   <SiteHeader locale={locale} activePath="/duda-projects/" />
   <main id="main-content" class="duda-projects-page">
@@ -58,7 +58,7 @@ const copy = locale === 'ar'
           <span aria-hidden="true"> / </span>
           <span aria-current="page">{copy.eyebrow}</span>
         </nav>
-        <SectionIntro eyebrow={copy.eyebrow} title={copy.title} body={copy.intro} titleId="duda-projects-title" />
+        <SectionIntro eyebrow={copy.eyebrow} title={copy.title} body={copy.intro} titleId="duda-projects-title" headingLevel={1} />
         <div class="project-grid duda-grid">
           {dudaProjects.map((project, index) => (
             <article class="project-card" data-reveal>

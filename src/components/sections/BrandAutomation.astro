@@ -1,0 +1,81 @@
+---
+import type { Locale } from '../../data/homepage';
+import { site } from '../../data/site';
+const { locale } = Astro.props as { locale: Locale };
+
+// Data-driven n8n proof: to add a workflow, drop its screenshot through
+// src/data/<name>.txt + src/pages/images/n8n/<name>.webp.ts (see those
+// files) and add one entry here with honest EN/AR captions.
+const workflows = [
+  {
+    image: '/images/n8n/n8n-telegram-sheets.webp', width: 1100, height: 261,
+    en: { title: 'Telegram + Google Sheets bot flow', caption: 'A Telegram message triggers JavaScript processing, reads and updates a Google Sheet row, then replies on Telegram.' },
+    ar: { title: 'مسار بوت Telegram مع Google Sheets', caption: 'رسالة Telegram تشغّل معالجة JavaScript، تقرأ صفًا في Google Sheets وتحدّثه، ثم ترد على Telegram.' },
+  },
+  {
+    image: '/images/n8n/n8n-schedule-gmail.webp', width: 930, height: 260,
+    en: { title: 'Scheduled Sheets to Gmail report', caption: 'On a schedule, rows are read from Google Sheets, processed in JavaScript, and sent as a Gmail message.' },
+    ar: { title: 'تقرير مجدول من Sheets إلى Gmail', caption: 'في موعد مجدول تُقرأ الصفوف من Google Sheets وتُعالج بـJavaScript ثم تُرسل كرسالة Gmail.' },
+  },
+  {
+    image: '/images/n8n/n8n-form-gmail-sheets.webp', width: 810, height: 430,
+    en: { title: 'Form submission to Gmail + Sheets', caption: 'Each form submission sends a Gmail notification and appends a new row to Google Sheets at the same time.' },
+    ar: { title: 'إرسال نموذج إلى Gmail وSheets', caption: 'كل إرسال نموذج يبعث إشعار Gmail ويضيف صفًا جديدًا في Google Sheets في نفس الوقت.' },
+  },
+];
+
+const copy = locale === 'ar'
+  ? {
+      autoEyebrow: 'الأتمتة', autoTitle: 'أتمتة عملية بـn8n، من شغلي الفعلي.',
+      autoBody: 'أربط الأدوات اليومية بمسارات n8n وZapier لتقليل الشغل اليدوي المتكرر: تنبيهات، تقارير مجدولة، وتسجيل بيانات النماذج. دي لقطات حقيقية من مسارات بنيتها.',
+      autoCta: 'ناقش أتمتة لشغلك',
+      brandEyebrow: 'البراند الشخصي', brandTitle: 'ahmed.tech.eg — نشر يومي من أكثر من سنة.',
+      brandBody: 'أنشر تقريبًا كل يوم من أكثر من سنة على TikTok وInstagram وFacebook وLinkedIn: مشاريع ونصايح عملية في WordPress وDuda وSEO. تابع الشغل أول بأول.',
+    }
+  : {
+      autoEyebrow: 'Automation', autoTitle: 'Practical n8n automation, from my own workflows.',
+      autoBody: 'I connect everyday tools with n8n and Zapier to cut repetitive manual work: notifications, scheduled reports, and form-data logging. These are real screenshots from workflows I built.',
+      autoCta: 'Discuss an automation',
+      brandEyebrow: 'Personal Brand', brandTitle: 'ahmed.tech.eg — publishing daily for over a year.',
+      brandBody: 'I publish almost every day, for over a year now, on TikTok, Instagram, Facebook, and LinkedIn: project posts and practical WordPress, Duda, and SEO tips. Follow the work as it happens.',
+    };
+
+const brandLinks = [
+  { label: 'TikTok', href: site.social.tiktok },
+  { label: 'Instagram', href: site.social.instagram },
+  { label: 'Facebook', href: site.social.facebook },
+  { label: 'LinkedIn', href: site.social.linkedin },
+];
+---
+<section class="section automation-section" id="automation" aria-labelledby="automation-title">
+  <div class="container">
+    <div class="section-intro" data-reveal>
+      <p class="eyebrow">{copy.autoEyebrow}</p>
+      <h2 id="automation-title">{copy.autoTitle}</h2>
+      <p class="section-lede">{copy.autoBody}</p>
+    </div>
+    <div class="automation-grid">
+      {workflows.map((workflow) => (
+        <figure class="automation-card" data-reveal>
+          <img src={workflow.image} alt={workflow[locale].title} width={workflow.width} height={workflow.height} loading="lazy" decoding="async" />
+          <figcaption><strong>{workflow[locale].title}</strong><span>{workflow[locale].caption}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="automation-cta" data-reveal><a class="button button-secondary" href={`/${locale}/contact/`}>{copy.autoCta}<span aria-hidden="true">↗</span></a></p>
+  </div>
+</section>
+<section class="section brand-section" id="brand" aria-labelledby="brand-title">
+  <div class="container brand-inner" data-reveal>
+    <div>
+      <p class="eyebrow">{copy.brandEyebrow}</p>
+      <h2 id="brand-title">{copy.brandTitle}</h2>
+      <p class="section-lede">{copy.brandBody}</p>
+    </div>
+    <ul class="brand-links">
+      {brandLinks.map((link) => (
+        <li><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<span aria-hidden="true">↗</span></a></li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -62,7 +62,7 @@ const cards = portfolioProjects.map((project, index) => {
 });
 ---
 
-<SiteLayout title={`${copy.title} | AHMED.TECH.EG`} description={copy.intro} locale={locale} path="/projects/">
+<SiteLayout title={locale === 'ar' ? 'مشاريع WordPress وDuda وSEO | أحمد ماهر' : 'WordPress, Duda & SEO Projects | Ahmed Maher'} description={copy.intro} locale={locale} path="/projects/">
   <a class="skip-link" href="#main-content">{locale === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
   <SiteHeader locale={locale} activePath="/projects/" />
   <main id="main-content" class="projects-index-page">

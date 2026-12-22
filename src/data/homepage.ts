@@ -2,8 +2,8 @@ export type Locale = 'en' | 'ar';
 
 export const homeCopy = {
   en: {
-    metaTitle: 'Ahmed Maher - Websites That Drive Growth',
-    metaDescription: 'Business-focused website design, development, management, and SEO by Ahmed Maher.',
+    metaTitle: 'Ahmed Maher | WordPress & Duda Developer + Technical SEO',
+    metaDescription: 'Ahmed Maher, WordPress & Duda developer and technical SEO specialist in Cairo. Bilingual Arabic/English websites, remote across US, EU & Gulf hours.',
     nav: { home: 'Home', work: 'Projects', services: 'Services', about: 'About', contact: 'Contact', cv: 'Download CV', language: 'العربية' },
     hero: {
       availability: 'Available for full-time remote work from Cairo - start immediately - US, EU & Gulf hours',
@@ -14,7 +14,8 @@ export const homeCopy = {
         { value: '3+', label: 'years of web & SEO experience' },
         { value: '+30%', label: 'PageSpeed improvement, up to' },
       ],
-      body: 'Building websites that help businesses grow through thoughtful design, performance, and user-focused experiences.',
+      roleLine: 'Ahmed Maher — WordPress & Duda Developer + Technical SEO',
+      body: 'Websites That Drive Growth. I build bilingual Arabic/English WordPress and Duda websites from Cairo, remote across US, EU & Gulf hours, with performance and technical SEO built in.',
       primary: 'Discuss Your Project',
       secondary: 'Explore Selected Work',
       portraitAlt: 'Ahmed Maher, web developer. The portrait artwork includes the words WEB DEVELOPER.',
@@ -58,7 +59,7 @@ export const homeCopy = {
       ],
     },
     about: {
-      eyebrow: 'About', title: 'A web specialist with a business-focused approach.',
+      eyebrow: 'About', title: 'A WordPress & Duda developer with a business-focused approach.',
       body: "I’m Ahmed Maher. I work across website development, ongoing site management, performance review, and SEO. My documented work includes custom-coded WordPress projects, bilingual business websites, and contributions to client websites delivered with a U.S.-based agency.",
       availability: 'Available for New Projects',
       portraitAlt: 'Ahmed Maher portrait with the embedded WEB DEVELOPER artwork kept intact',
@@ -67,8 +68,8 @@ export const homeCopy = {
     footer: { home: 'Home', work: 'Projects', services: 'Services', about: 'About', contact: 'Contact', linkedin: 'LinkedIn', github: 'GitHub', facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', email: 'Email', rights: '© AHMED.TECH.EG' },
   },
   ar: {
-    metaTitle: 'أحمد ماهر - مواقع تصنع نمو أعمالك',
-    metaDescription: 'تصميم المواقع وتطويرها وإدارتها وتحسين ظهورها في محركات البحث بنهج يراعي أهداف الأعمال.',
+    metaTitle: 'أحمد ماهر | مطور WordPress وDuda ومتخصص SEO تقني',
+    metaDescription: 'أحمد ماهر مطور WordPress وDuda ومتخصص SEO تقني من القاهرة، يبني مواقع ثنائية اللغة عربي/إنجليزي ويعمل عن بُعد بتغطية توقيت أمريكا وأوروبا والخليج.',
     nav: { home: 'الرئيسية', work: 'المشاريع', services: 'الخدمات', about: 'نبذة عني', contact: 'التواصل', cv: 'تحميل السيرة الذاتية', language: 'English' },
     hero: {
       availability: 'متاح لعمل ريموت كامل من القاهرة - بداية فورية - تغطية توقيت أمريكا وأوروبا والخليج',
@@ -79,7 +80,8 @@ export const homeCopy = {
         { value: '3+', label: 'سنوات خبرة في المواقع وSEO' },
         { value: '+30%', label: 'تحسين PageSpeed حتى' },
       ],
-      body: 'أبني مواقع تساعد الأعمال على النمو من خلال تصميم مدروس، وأداء فعّال، وتجارب تركّز على المستخدم.',
+      roleLine: 'أحمد ماهر — مطور WordPress وDuda ومتخصص SEO تقني',
+      body: 'مواقع تصنع نمو أعمالك. أبني مواقع WordPress وDuda ثنائية اللغة عربي/إنجليزي من القاهرة، عن بُعد بتغطية توقيت أمريكا وأوروبا والخليج، مع أداء وSEO تقني مدمجين.',
       primary: 'ناقش مشروعك',
       secondary: 'استعرض المشاريع المختارة',
       portraitAlt: 'أحمد ماهر، مطور مواقع. تتضمن الصورة عبارة WEB DEVELOPER ضمن تصميمها الأصلي.',
@@ -122,7 +124,7 @@ export const homeCopy = {
       ],
     },
     about: {
-      eyebrow: 'نبذة عني', title: 'متخصص في المواقع ونهج يراعي أهداف الأعمال.',
+      eyebrow: 'نبذة عني', title: 'مطور WordPress وDuda بنهج يراعي أهداف الأعمال.',
       body: 'أنا أحمد ماهر. أعمل في تطوير المواقع وإدارتها وتحليل أدائها وتحسين ظهورها في محركات البحث. تشمل أعمالي الموثقة مشاريع ووردبريس مخصصة، ومواقع أعمال ثنائية اللغة، ومساهمات في مواقع لعملاء نُفذت ضمن عمل مع وكالة أمريكية.',
       availability: 'متاح لاستقبال مشاريع جديدة',
       portraitAlt: 'صورة أحمد ماهر مع الحفاظ على عبارة WEB DEVELOPER المدمجة في التصميم الأصلي',

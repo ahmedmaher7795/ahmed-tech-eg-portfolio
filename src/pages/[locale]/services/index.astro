@@ -38,7 +38,7 @@ const orbitTechnologies = [
 ];
 ---
 
-<SiteLayout title={copy.metaTitle} description={copy.metaDescription} locale={locale} path="/services/">
+<SiteLayout title={copy.metaTitle} description={copy.metaDescription} locale={locale} path="/services/" schema={[{ '@type': 'ItemList', name: copy.metaTitle, itemListElement: services.map((service, index) => ({ '@type': 'ListItem', position: index + 1, item: { '@type': 'Service', name: service.title[locale], description: service.summary[locale], provider: { '@type': 'Person', name: 'Ahmed Maher' }, areaServed: 'Worldwide (remote)' } })) }]}>
   <a class="skip-link" href="#main-content">{locale === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
   <SiteHeader locale={locale} activePath="/services/" />
   <main id="main-content" class="services-page">

@@ -6,10 +6,27 @@ import BackToTop from '../components/ui/BackToTop.astro';
 import type { Locale } from '../data/homepage';
 import { site } from '../data/site';
 
-interface Props { title: string; description: string; locale: Locale; path: string; ogImage?: string; logoLoader?: boolean }
-const { title, description, locale, path, ogImage = '/brand/og-image.png', logoLoader = false } = Astro.props;
-const direction = locale === 'ar' ? 'rtl' : 'ltr';
+interface Props { title: string; description: string; locale: Locale; path: string; ogImage?: string; logoLoader?: boolean; schema?: Record<string, unknown>[] }
+const { title, description, locale, path, ogImage = '/brand/og-image.png', logoLoader = false, schema = [] } = Astro.props;
 const absolute = (route: string) => site.url ? new URL(route, `${site.url}/`).href : undefined;
+const crumbNames: Record<string, Record<Locale, string>> = {
+  services: { en: 'Services', ar: 'الخدمات' }, projects: { en: 'Projects', ar: 'المشاريع' },
+  'duda-projects': { en: 'Duda Projects', ar: 'مشاريع Duda' }, about: { en: 'About', ar: 'نبذة عني' },
+  contact: { en: 'Contact', ar: 'التواصل' }, privacy: { en: 'Privacy', ar: 'الخصوصية' },
+};
+const segments = path.split('/').filter(Boolean);
+const breadcrumb = segments.length ? {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: locale === 'ar' ? 'الرئيسية' : 'Home', item: absolute(`/${locale}/`) },
+    ...segments.map((segment, index) => ({
+      '@type': 'ListItem', position: index + 2,
+      name: crumbNames[segment]?.[locale] ?? title.split('|')[0].trim(),
+      item: absolute(`/${locale}/${segments.slice(0, index + 1).join('/')}/`),
+    })),
+  ],
+} : null;
+const direction = locale === 'ar' ? 'rtl' : 'ltr';
 const canonical = absolute(`/${locale}${path}`);
 const englishAlternate = absolute(`/en${path}`);
 const arabicAlternate = absolute(`/ar${path}`);
@@ -69,8 +86,10 @@ const fontPreload = locale === 'ar' ? '/fonts/noto-arabic-subset.woff2' : '/font
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
       '@graph': [
-        { '@type': 'Person', name: 'Ahmed Maher', jobTitle: 'Web Developer | WordPress, Duda, Custom Themes & Technical SEO', url: absolute(`/${locale}/`), email: site.email, address: { '@type': 'PostalAddress', addressLocality: 'Cairo', addressCountry: 'EG' }, sameAs: [site.social.linkedin, site.social.github] },
+        { '@type': 'Person', name: 'Ahmed Maher', jobTitle: 'Web Developer | WordPress, Duda, Custom Themes & Technical SEO', url: absolute(`/${locale}/`), email: site.email, address: { '@type': 'PostalAddress', addressLocality: 'Cairo', addressCountry: 'EG' }, sameAs: [site.social.linkedin, site.social.github, site.social.tiktok, site.social.instagram, site.social.facebook] },
         { '@type': 'WebSite', name: site.brand, url: absolute(`/${locale}/`), inLanguage: locale === 'ar' ? 'ar-EG' : 'en' },
+        ...(breadcrumb ? [breadcrumb] : []),
+        ...schema,
       ],
     })} />
   </head>
