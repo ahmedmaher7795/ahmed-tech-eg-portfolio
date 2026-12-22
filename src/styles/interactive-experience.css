@@ -398,3 +398,67 @@ main[data-homepage] a:focus-visible, .duda-projects-page a:focus-visible {
   .hero-stats .hero-stat-card, main[data-homepage] .section-intro .eyebrow::after { transition: none; }
   main[data-homepage] .section-intro .eyebrow::after { transform: scaleX(1); }
 }
+
+/* ---- Premium motion (GSAP + ScrollTrigger + Lenis) ---- */
+/* Lenis recommended base styles */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* When GSAP owns motion, the old reveal-once CSS must not fight it. */
+html.gsap-motion [data-reveal] { opacity: 1; transform: none; transition: none; }
+html.gsap-motion .hero-section--creative .hero-copy,
+html.gsap-motion .hero-section--creative .hero-orbit,
+html.gsap-motion .hero-section--creative .hero-portrait[data-tilt] { transition: none; }
+html.gsap-motion .hero-section--creative .hero-copy { transform: none; }
+html.gsap-motion .hero-section--creative .hero-orbit { transform: none; }
+html.gsap-motion .hero-section--creative .hero-portrait[data-tilt] { transform: none; }
+html.gsap-motion .hero-section--creative .hero-portrait { animation: none; }
+html.gsap-motion .hero-cursor-glow {
+  margin-left: -17rem; margin-top: -17rem; transform: none; will-change: transform, opacity;
+}
+html.gsap-motion .technology-track { animation: none; will-change: transform; }
+html.gsap-motion .project-card .project-image-wrap img { transition: none; will-change: transform; }
+html.gsap-motion .project-card:hover .project-image-wrap img { transform: none; }
+html.gsap-motion .section-intro .eyebrow::after { transition: none; transform: scaleX(1); }
+
+/* Split headline word masks */
+.split-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .12em; margin-bottom: -.12em; }
+.split-word { display: inline-block; will-change: transform; }
+
+/* Process progress line (scrubbed) */
+.process-list { position: relative; }
+.process-progress {
+  position: absolute; inset-block-start: -1px; inset-inline-start: 0;
+  width: 100%; height: 2px; border-radius: 2px; pointer-events: none;
+  background: linear-gradient(90deg, var(--color-electric-blue, #60a5fa), var(--color-orange, #f97316));
+  transform: scaleX(0); transform-origin: left center;
+}
+html[dir='rtl'] .process-progress { transform-origin: right center; }
+@media (max-width: 56rem) {
+  .process-progress {
+    inset-block-start: 0; width: 2px; height: 100%;
+    background: linear-gradient(180deg, var(--color-electric-blue, #60a5fa), var(--color-orange, #f97316));
+    transform: scaleY(0); transform-origin: center top;
+  }
+}
+
+/* Custom cursor follower: a trailing ring, native cursor stays visible */
+.cursor-follower {
+  position: fixed; z-index: 90; top: 0; left: 0;
+  width: 2.1rem; height: 2.1rem; margin: -1.05rem 0 0 -1.05rem;
+  border: 1.5px solid rgb(249 115 22 / 75%); border-radius: 50%;
+  background: radial-gradient(circle, rgb(249 115 22 / 10%), transparent 70%);
+  pointer-events: none; opacity: 0;
+  transition: opacity 300ms ease, width 260ms ease, height 260ms ease, margin 260ms ease, border-color 260ms ease, background-color 260ms ease;
+}
+.cursor-follower.is-visible { opacity: 1; }
+.cursor-follower.is-hovering {
+  width: 3.6rem; height: 3.6rem; margin: -1.8rem 0 0 -1.8rem;
+  border-color: rgb(96 165 250 / 85%);
+  background: radial-gradient(circle, rgb(96 165 250 / 14%), transparent 70%);
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-follower { display: none; }
+}

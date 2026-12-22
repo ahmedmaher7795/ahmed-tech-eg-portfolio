@@ -1,4 +1,8 @@
-const revealItems = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+// Homepage reveals are owned by the GSAP premium-motion system; the
+// reveal-once observer below serves inner pages only. If GSAP ever fails
+// to load, homepage content simply stays visible (progressive enhancement).
+const isHomepage = Boolean(document.querySelector('main[data-homepage]'));
+const revealItems = isHomepage ? [] : Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
 const processSteps = Array.from(document.querySelectorAll<HTMLElement>('[data-process-step]'));
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
