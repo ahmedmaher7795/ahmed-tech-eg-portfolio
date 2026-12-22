@@ -1,0 +1,21 @@
+---
+// Root entry point. On Cloudflare Pages public/_redirects issues a real
+// 302 to /en/ before this page is ever served; this page is the portable
+// fallback for any host that ignores _redirects.
+const target = '/en/';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href="https://ahmed-tech-eg-portfolio.pages.dev/en/" />
+    <title>AHMED.TECH.EG</title>
+    <script is:inline>window.location.replace('/en/');</script>
+  </head>
+  <body>
+    <p>Redirecting to <a href={target}>ahmed-tech-eg-portfolio.pages.dev/en/</a>…</p>
+  </body>
+</html>

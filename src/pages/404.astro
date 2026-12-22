@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import '../styles/interactive-experience.css';
+import InteractiveBackground from '../components/ui/InteractiveBackground.astro';
+import { site } from '../data/site';
+---
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080D18" />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="description" content="The page you requested could not be found on AHMED.TECH.EG." />
+    <link rel="icon" type="image/png" sizes="64x64" href="/brand/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/site-icon.png" />
+    <title>Page not found | {site.brand}</title>
+  </head>
+  <body>
+    <InteractiveBackground />
+    <main class="not-found">
+      <a class="brand-lockup" href="/en/" aria-label={`${site.brand} - Home`}>
+        <img src="/brand/icon-only.png" width="160" height="160" alt="" />
+        <span>{site.brand}</span>
+      </a>
+      <p class="not-found-code" aria-hidden="true">404</p>
+      <h1>Page not found</h1>
+      <p class="not-found-copy">The page you are looking for may have moved or no longer exists.</p>
+      <p class="not-found-copy" lang="ar" dir="rtl">الصفحة التي تبحث عنها ربما انتقلت أو لم تعد موجودة.</p>
+      <div class="not-found-actions">
+        <a class="button button-primary" href="/en/">Go to homepage</a>
+        <a class="button button-secondary" href="/ar/" lang="ar" dir="rtl">الذهاب إلى الصفحة الرئيسية</a>
+        <a class="button button-secondary" href="/en/projects/">View projects</a>
+        <a class="button button-secondary" href="/en/contact/">Contact</a>
+      </div>
+    </main>
+    <script>
+      import '../scripts/interactive-background';
+    </script>
+  </body>
+</html>
+
+<style>
+  .not-found {
+    position: relative;
+    z-index: 1;
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1rem;
+    padding: clamp(2rem, 6vw, 4rem) var(--page-gutter);
+    text-align: center;
+  }
+  .not-found .brand-lockup { margin-block-end: clamp(1rem, 4vh, 2.5rem); }
+  .not-found-code {
+    font-family: var(--font-heading);
+    font-size: clamp(4.5rem, 14vw, 8rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.04em;
+    color: transparent;
+    background: linear-gradient(100deg, #f8fafc 20%, var(--color-electric-blue) 62%, var(--color-orange) 105%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .not-found h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+  .not-found-copy { max-width: 42ch; }
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .8rem;
+    margin-block-start: 1.25rem;
+  }
+</style>

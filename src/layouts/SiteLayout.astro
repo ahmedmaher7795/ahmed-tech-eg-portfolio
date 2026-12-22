@@ -6,8 +6,8 @@ import BackToTop from '../components/ui/BackToTop.astro';
 import type { Locale } from '../data/homepage';
 import { site } from '../data/site';
 
-interface Props { title: string; description: string; locale: Locale; path: string; ogImage?: string }
-const { title, description, locale, path, ogImage = '/brand/social-profile.png' } = Astro.props;
+interface Props { title: string; description: string; locale: Locale; path: string; ogImage?: string; logoLoader?: boolean }
+const { title, description, locale, path, ogImage = '/brand/social-profile.png', logoLoader = false } = Astro.props;
 const direction = locale === 'ar' ? 'rtl' : 'ltr';
 const absolute = (route: string) => site.url ? new URL(route, `${site.url}/`).href : undefined;
 const canonical = absolute(`/${locale}${path}`);
@@ -44,6 +44,24 @@ const fontPreload = locale === 'ar' ? '/fonts/noto-sans-arabic/NotoSansArabic-Va
     <link rel="preload" href={fontPreload} as="font" type={locale === 'en' ? 'font/woff2' : 'font/ttf'} crossorigin />
     {locale === 'en' && <link rel="preload" href="/fonts/manrope/Manrope-Variable.ttf" as="font" type="font/ttf" crossorigin />}
     <title>{title}</title>
+    {logoLoader && (
+      <script is:inline>
+        // Logo loader gate, decided before first paint: once per session,
+        // never with reduced motion. Sets html[data-loader] for the CSS/JS.
+        try {
+          var seen = sessionStorage.getItem('ahmed-logo-loader');
+          var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (seen || reduced) {
+            document.documentElement.dataset.loader = 'skip';
+          } else {
+            sessionStorage.setItem('ahmed-logo-loader', '1');
+            document.documentElement.dataset.loader = 'play';
+          }
+        } catch (e) {
+          document.documentElement.dataset.loader = 'skip';
+        }
+      </script>
+    )}
   </head>
   <body>
     <InteractiveBackground />

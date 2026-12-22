@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import SiteHeader from '../../components/layout/SiteHeader.astro';
+import LogoLoader from '../../components/ui/LogoLoader.astro';
 import SiteFooter from '../../components/layout/SiteFooter.astro';
 import Hero from '../../components/sections/Hero.astro';
 import TechnologyMarquee from '../../components/sections/TechnologyMarquee.astro';
@@ -15,7 +16,8 @@ import { pageFaqs } from '../../data/faqs';
 const locale = 'en';
 const copy = homeCopy[locale];
 ---
-<SiteLayout title={copy.metaTitle} description={copy.metaDescription} locale={locale} path="/">
+<SiteLayout title={copy.metaTitle} description={copy.metaDescription} locale={locale} path="/" logoLoader>
+  <LogoLoader />
   <a class="skip-link" href="#main-content">Skip to content</a>
   <SiteHeader locale={locale} />
   <main id="main-content" data-homepage><Hero locale={locale} /><TechnologyMarquee locale={locale} /><SelectedWork locale={locale} /><Services locale={locale} /><Process locale={locale} /><About locale={locale} /><FAQSection id="faq-home" content={pageFaqs[locale].home} /><ContactCTA locale={locale} /></main>

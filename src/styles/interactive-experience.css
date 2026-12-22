@@ -130,8 +130,8 @@ body { isolation: isolate; }
 /* Progressive enhancement: content stays visible until the observer is ready. */
 html[data-experience-ready='true'] [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  transition: opacity 600ms var(--motion-easing-standard), transform 600ms var(--motion-easing-standard);
+  transform: translate3d(0, 34px, 0);
+  transition: opacity 800ms var(--motion-easing-standard), transform 800ms var(--motion-easing-standard);
 }
 html[data-experience-ready='true'] [data-reveal].is-revealed,
 html[data-experience-ready='true'] [data-reveal]:focus-within {
@@ -167,12 +167,12 @@ html[data-experience-ready='true'] [data-reveal]:focus-within {
 
 @keyframes homepage-portrait-float {
   0%, 100% { translate: 0 0; }
-  50% { translate: 0 -5px; }
+  50% { translate: 0 -8px; }
 }
 
 @media (min-width: 57rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   html[data-experience-ready='true'] main[data-homepage] .hero-section--creative .hero-portrait.is-revealed {
-    animation: homepage-portrait-float 8s ease-in-out 850ms infinite;
+    animation: homepage-portrait-float 7s ease-in-out 850ms infinite;
   }
 }
 
@@ -214,4 +214,90 @@ html[data-experience-ready='true'] [data-reveal]:focus-within {
   .hero-section--creative .hero-portrait { animation: none; translate: none; }
   html[data-experience-ready='true'] [data-reveal] { opacity: 1; transform: none; transition: none; }
   [data-process-step] { transition: none; }
+}
+
+
+/* ---- Logo loader (homepage entry, once per session) ---- */
+/* Hidden unless the inline head script decided to play it. No-JS is
+   covered by the <noscript> style in LogoLoader.astro, reduced motion
+   by the gate script and the media query below. */
+.logo-loader { display: none; }
+html[data-loader='play'] .logo-loader,
+html[data-loader='revealing'] .logo-loader {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse 46% 40% at 50% 46%, rgb(37 99 235 / 22%), transparent 72%),
+    var(--color-background-primary);
+  transition: background-color 500ms ease, opacity 500ms ease;
+}
+.logo-loader.is-leaving { opacity: 0; pointer-events: none; }
+.logo-loader__stage {
+  display: grid;
+  justify-items: center;
+  gap: 1.4rem;
+}
+.logo-loader__logo {
+  width: min(58vw, 17rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 1.6rem;
+  will-change: transform, opacity;
+  animation: logo-loader-open 780ms cubic-bezier(.2, .7, .2, 1) both;
+}
+.logo-loader__bar {
+  width: min(46vw, 11rem);
+  height: 3px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: rgb(148 163 184 / 22%);
+  transition: opacity 240ms ease;
+}
+.logo-loader.is-leaving .logo-loader__bar { opacity: 0; }
+.logo-loader__bar-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-primary-blue), var(--color-electric-blue) 62%, var(--color-orange));
+  transform-origin: left center;
+  animation: logo-loader-progress 780ms cubic-bezier(.65, 0, .25, 1) both;
+}
+html[dir='rtl'] .logo-loader__bar-fill { transform-origin: right center; }
+@keyframes logo-loader-open {
+  0% { opacity: 0; transform: scale(.78) translateY(14px); filter: blur(6px); }
+  55% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+}
+@keyframes logo-loader-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (max-width: 47.999rem) {
+  .logo-loader__logo { width: min(64vw, 13.5rem); border-radius: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-loader { display: none !important; }
+}
+
+/* Hero waits behind the loader, then staggers in as the logo lands. */
+html[data-loader='play'] main[data-homepage] .hero-section--creative [data-hero-sequence] {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0);
+}
+html[data-loader='revealing'] main[data-homepage] .hero-section--creative [data-hero-sequence],
+html[data-loader='done'] main[data-homepage] .hero-section--creative [data-hero-sequence] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 750ms var(--motion-easing-standard), transform 750ms var(--motion-easing-standard);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-loader='revealing'] main[data-homepage] .hero-section--creative [data-hero-sequence='1'] { transition-delay: 40ms; }
+  html[data-loader='revealing'] main[data-homepage] .hero-section--creative [data-hero-sequence='2'] { transition-delay: 130ms; }
+  html[data-loader='revealing'] main[data-homepage] .hero-section--creative [data-hero-sequence='3'] { transition-delay: 220ms; }
+  html[data-loader='revealing'] main[data-homepage] .hero-section--creative [data-hero-sequence='4'] { transition-delay: 330ms; }
+  html[data-loader='revealing'] main[data-homepage] .hero-section--creative [data-hero-sequence='5'] { transition-delay: 440ms; }
 }

@@ -1,0 +1,18 @@
+---
+// Logo loader (homepage entry only): the AHMED.TECH.EG logo opens large in
+// the center of a navy screen, then flies into its navbar position while
+// the hero reveals. ~1.5s max, once per session, any click/key skips it,
+// prefers-reduced-motion and no-JS never see it. The play/skip decision is
+// made by the inline head script in SiteLayout (data-loader on <html>)
+// before first paint, so there is no flash for returning visitors.
+---
+<div class="logo-loader" data-logo-loader aria-hidden="true">
+  <div class="logo-loader__stage">
+    <img class="logo-loader__logo" src="/brand/primary-logo.png" width="320" height="320" alt="" fetchpriority="high" decoding="async" />
+    <span class="logo-loader__bar"><span class="logo-loader__bar-fill"></span></span>
+  </div>
+</div>
+<noscript><style>.logo-loader { display: none !important; }</style></noscript>
+<script>
+  import '../../scripts/logo-loader';
+</script>
