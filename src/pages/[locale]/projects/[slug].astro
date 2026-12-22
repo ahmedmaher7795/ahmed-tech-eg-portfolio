@@ -32,7 +32,14 @@ const next = portfolioProjects[projectIndex + 1];
 const contactLabel = locale === 'ar' ? 'تواصل معي' : 'Get in Touch';
 const overviewLabel = locale === 'ar' ? 'نظرة عامة' : 'Overview';
 const challengeLabel = locale === 'ar' ? 'التحدي' : 'The Challenge';
-const approachLabel = locale === 'ar' ? 'النهج' : 'Approach';
+const approachLabel = locale === 'ar' ? 'القرارات الأساسية' : 'Key Decisions';
+const roleLabel = locale === 'ar' ? 'دوري' : 'My Role';
+const resultsLabel = locale === 'ar' ? 'النتائج والمخرجات' : 'Results & Outputs';
+const liveLabel = locale === 'ar' ? 'زيارة الموقع الحي' : 'Visit Live Site';
+const githubLabel = locale === 'ar' ? 'الكود على GitHub' : 'View on GitHub';
+const defaultRole = copy.category.toLowerCase().includes('duda') || copy.category.includes('Duda')
+  ? (locale === 'ar' ? 'مساهمة ضمن فريق وكالة: تطوير على Duda ومحتوى وSEO داخل الموقع وتحسين أداء، ضمن تسليم جماعي وليس بناءً منفردًا.' : 'Agency team contribution: Duda development, content, on-page SEO, and performance work, delivered as part of a team rather than a solo build.')
+  : (locale === 'ar' ? 'تنفيذ أحمد لهذا المشروع ضمن النطاق الموثق أدناه.' : 'Delivered by Ahmed within the documented scope below.');
 const galleryLabel = locale === 'ar' ? 'صور من المشروع' : 'Project Screenshots';
 const scopeLabel = locale === 'ar' ? 'نطاق العمل' : copy.scopeTitle;
 const technologyLabel = locale === 'ar' ? 'التقنيات' : 'Technologies';
@@ -58,6 +65,12 @@ const imageLabel = locale === 'ar' ? 'لقطة شاشة لموقع المشرو�
           <div class="case-meta" aria-label={locale === 'ar' ? 'نوع المشروع والمنصة' : 'Project type and platform'}>
             <span>{copy.technologies[0]}</span>
           </div>
+          {(project.liveUrl || project.githubUrl) && (
+            <div class="case-links">
+              {project.liveUrl && <a class="button button-primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">{liveLabel}<span aria-hidden="true">↗</span></a>}
+              {project.githubUrl && <a class="button button-secondary" href={project.githubUrl} target="_blank" rel="noopener noreferrer">{githubLabel}<span aria-hidden="true">↗</span></a>}
+            </div>
+          )}
         </div>
         <figure class="case-hero-visual" data-reveal>
           <img src={projectImageUrl(project, project.heroImage)} alt={`${copy.title} — ${imageLabel}`} loading="eager" decoding="async" fetchpriority="high" />
@@ -68,6 +81,10 @@ const imageLabel = locale === 'ar' ? 'لقطة شاشة لموقع المشرو�
     <section class="section" aria-label={overviewLabel}>
       <div class="container case-body">
         <div class="case-narrative">
+          <section class="case-panel" aria-labelledby="case-role">
+            <h2 id="case-role">{roleLabel}</h2>
+            <p>{copy.role ?? defaultRole}</p>
+          </section>
           <section class="case-panel" aria-labelledby="case-overview">
             <h2 id="case-overview">{overviewLabel}</h2>
             <p>{copy.summary}</p>
@@ -79,6 +96,10 @@ const imageLabel = locale === 'ar' ? 'لقطة شاشة لموقع المشرو�
           <section class="case-panel" aria-labelledby="case-approach">
             <h2 id="case-approach">{approachLabel}</h2>
             <p>{copy.approach}</p>
+          </section>
+          <section class="case-panel" aria-labelledby="case-results">
+            <h2 id="case-results">{resultsLabel}</h2>
+            <ul>{(copy.results ?? copy.scope).map((item) => <li>{item}</li>)}</ul>
           </section>
         </div>
         <aside class="case-aside">

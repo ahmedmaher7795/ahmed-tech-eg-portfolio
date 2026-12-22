@@ -8,7 +8,7 @@ const copy = homeCopy[locale].services;
 ---
 <section class="section services-section" id="services" aria-labelledby="services-title">
   <div class="container"><SectionIntro eyebrow={copy.eyebrow} title={copy.title} body={copy.intro} titleId="services-title" />
-    <div class="service-grid">{copy.core.map((service, index) => <article class="service-card" data-reveal><span class="service-number">0{index + 1}</span><h3>{service.title}</h3><p>{service.description}</p></article>)}</div>
+    <div class="service-grid">{copy.core.map((service, index) => <article class="service-card" data-reveal><span class="service-number">0{index + 1}</span><h3>{service.title}</h3><p>{service.description}</p><a class="text-link service-example" href={`/${locale}/projects/${service.exampleSlug}/`}>{service.exampleLabel}<span aria-hidden="true"> ↗</span></a></article>)}</div>
     <div class="supporting-services"><div class="supporting-heading"><p class="eyebrow">{locale === 'ar' ? 'خدمات إضافية' : 'Beyond the core offer'}</p><h3>{copy.additionalTitle}</h3></div>
       <div class="supporting-list">{copy.additional.map((service, index) => <article class="supporting-item" data-reveal><span>{String(index + 1).padStart(2, '0')}</span><div><h4>{service.title}</h4><p>{service.description}</p></div></article>)}</div>
     </div>

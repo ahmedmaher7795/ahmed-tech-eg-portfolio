@@ -22,6 +22,8 @@ export type ProjectCopy = {
   scopeTitle: string;
   scope: string[];
   technologies: string[];
+  role?: string;
+  results?: string[];
   note?: string;
 };
 
@@ -32,6 +34,8 @@ export type PortfolioProject = {
   cardImage: string;
   heroImage: string;
   featured: boolean;
+  liveUrl?: string;
+  githubUrl?: string;
   copy: Record<Locale, ProjectCopy>;
   gallery: ProjectGalleryImage[];
 };
@@ -41,45 +45,49 @@ const image = (folder: string, file: string) =>
 
 export const portfolioProjects: PortfolioProject[] = [
   {
-    slug: 'dubai-property-advisor',
-    sourceId: 'dubai-property-advisor-final-report',
-    folder: 'Dubai Property Advisor',
+    slug: 'logisty-logistics-customs-website',
+    liveUrl: 'https://logisty.net',
+    sourceId: 'logisty-logistics-customs-website',
+    folder: 'Logisty',
     cardImage: 'hero-sec-card.webp',
     heroImage: 'hero-sec.webp',
     featured: true,
     copy: {
       en: {
-        title: 'Dubai Property Advisor',
-        category: 'Independent demo',
-        summary: 'A fictional real-estate demonstration built around a fixed catalog of six Dubai listings and a conversational advisor. It is not a live listings platform.',
-        challenge: 'Make a small sample catalog easy to explore while keeping the limits of the fictional listings and demo request flow clear to visitors.',
-        approach: 'Pair a fixed property dataset with local search filters, listing details, and an advisor grounded in the documented demo inventory.',
-        scopeTitle: 'Demo experience',
-        scope: ['Editorial landing page and fictional property cards', 'Local filters for purpose, area, budget, property type, and bedrooms', 'Conversational advisor and listing detail disclosures', 'A viewing or callback recap that visitors prepare and copy themselves'],
-        technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Agentplace'],
-        note: 'All listings, prices, and availability are fictional demo data. The project does not connect to live inventory, book viewings, or send leads.',
+        title: 'Logisty — Logistics & Customs',
+        category: 'Client project',
+        summary: 'A bilingual WordPress website for a logistics and customs company, with responsive service pages and structured Arabic and English content.',
+        challenge: 'Create a coherent digital presence when the project record described no existing logo, visual identity, website, or organized service content.',
+        approach: 'Develop the brand and content structure, then build a responsive bilingual WordPress site with dedicated service pages, navigation, and contact forms.',
+        scopeTitle: 'Documented scope',
+        scope: ['Brand identity and logo design', 'Arabic-English website structure and content', 'Responsive WordPress pages with dedicated service information', 'Contact forms, metadata, schema markup, and sitemap'],
+        technologies: ['WordPress', 'Schema markup', 'Metadata', 'Sitemap'],
+        role: 'Independent delivery by Ahmed: hosting, brand identity and logo, design, development, content, SEO, service pages, and contact form.',
+        results: ['Live bilingual website at logisty.net (12 pages, Arabic and English)', 'PageSpeed desktop: Performance 93, Accessibility 92, Best Practices 100, SEO 92', 'Built from logo to launch: identity, content structure, and service pages'],
       },
       ar: {
-        title: 'مستشار عقارات دبي',
-        category: 'تجربة مستقلة',
-        summary: 'تجربة عقارية خيالية تعتمد على مجموعة ثابتة من ستة عروض في دبي ومستشار محادثة. المشروع ليس منصة عقارية تعرض قوائم حية.',
-        challenge: 'تسهيل استكشاف مجموعة تجريبية صغيرة، مع توضيح أن العقارات وبياناتها ومسار طلب التواصل تجريبية.',
-        approach: 'ربط مجموعة عقارات ثابتة بمرشحات بحث محلية وتفاصيل للعروض ومستشار يستند إلى بيانات التجربة الموثقة.',
-        scopeTitle: 'تجربة العرض التجريبي',
-        scope: ['صفحة افتتاحية تحريرية وبطاقات لعقارات خيالية', 'مرشحات محلية حسب الغرض والمنطقة والميزانية ونوع العقار وعدد الغرف', 'مستشار محادثة وتفاصيل قابلة للفتح لكل عرض', 'ملخص طلب معاينة أو معاودة اتصال يجهزه الزائر وينسخه بنفسه'],
-        technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Agentplace'],
-        note: 'جميع العقارات والأسعار والتوافر بيانات تجريبية خيالية. لا يتصل المشروع بقوائم حية ولا يحجز معاينات أو يرسل طلبات عملاء.',
+        title: 'لوچيستي — الخدمات اللوجستية والتخليص الجمركي',
+        category: 'مشروع لعميل',
+        summary: 'موقع ووردبريس ثنائي اللغة لشركة لوجستية، يضم صفحات خدمات متجاوبة ومحتوى منظمًا بالعربية والإنجليزية.',
+        challenge: 'إنشاء حضور رقمي متماسك في ظل عدم وجود شعار أو هوية بصرية أو موقع أو محتوى منظم للخدمات وفق سجل المشروع.',
+        approach: 'تطوير الهوية وهيكل المحتوى، ثم إنشاء موقع ووردبريس متجاوب باللغتين مع صفحات خدمات مخصصة وتنقّل ونماذج تواصل.',
+        scopeTitle: 'نطاق العمل الموثق',
+        scope: ['تصميم الهوية البصرية والشعار', 'هيكل ومحتوى للموقع بالعربية والإنجليزية', 'صفحات ووردبريس متجاوبة ومعلومات مخصصة للخدمات', 'نماذج تواصل وبيانات وصفية وبيانات Schema وخريطة للموقع'],
+        technologies: ['WordPress', 'Schema markup', 'البيانات الوصفية', 'خريطة الموقع'],
+        role: 'تنفيذ مستقل من أحمد: الاستضافة والهوية والشعار والتصميم والتطوير والمحتوى وSEO وصفحات الخدمات ونموذج التواصل.',
+        results: ['موقع حي ثنائي اللغة على logisty.net (١٢ صفحة بالعربية والإنجليزية)', 'PageSpeed على سطح المكتب: الأداء 93، إمكانية الوصول 92، أفضل الممارسات 100، SEO 92', 'بناء كامل من الشعار إلى الإطلاق: الهوية وهيكل المحتوى وصفحات الخدمات'],
       },
     },
     gallery: [
-      { file: 'Featured properties.webp', alt: { en: 'Fictional property cards in the Dubai Property Advisor demo', ar: 'بطاقات العقارات الخيالية في تجربة مستشار عقارات دبي' } },
-      { file: 'Search the demo collection.webp', alt: { en: 'Local search controls for the demo property catalog', ar: 'عناصر البحث المحلي في مجموعة العقارات التجريبية' } },
-      { file: 'Ask the advisor.webp', alt: { en: 'Conversational advisor interface in the demo', ar: 'واجهة المستشار الحواري في التجربة' } },
-      { file: 'How the demo works.webp', alt: { en: 'A section explaining the demonstration flow', ar: 'قسم يشرح آلية عمل التجربة' } },
+      { file: 'Our Services.webp', alt: { en: 'Logisty services section', ar: 'قسم خدمات لوچيستي' } },
+      { file: 'Professional Logistics.webp', alt: { en: 'Logisty logistics content section', ar: 'قسم المحتوى اللوجستي في موقع لوچيستي' } },
+      { file: 'Request A Quote Or Ask A Question.webp', alt: { en: 'Logisty inquiry section', ar: 'قسم الاستفسار وطلب عرض سعر في لوچيستي' } },
+      { file: 'Our Advantages.webp', alt: { en: 'Logisty advantages section', ar: 'قسم مزايا لوچيستي' } },
     ],
   },
   {
     slug: 'smilecare-dental-clinic',
+    githubUrl: 'https://github.com/ahmedmaher7795/smilecare-dental-clinic',
     sourceId: 'smilecare-dental-clinic',
     folder: 'SmileCare Dental Clinic',
     cardImage: 'homepage-desktop-card.webp',
@@ -117,41 +125,42 @@ export const portfolioProjects: PortfolioProject[] = [
     ],
   },
   {
-    slug: 'logisty-logistics-customs-website',
-    sourceId: 'logisty-logistics-customs-website',
-    folder: 'Logisty',
+    slug: 'dubai-property-advisor',
+    liveUrl: 'https://nd5wkzdioezk.run.agentplace.io/',
+    sourceId: 'dubai-property-advisor-final-report',
+    folder: 'Dubai Property Advisor',
     cardImage: 'hero-sec-card.webp',
     heroImage: 'hero-sec.webp',
     featured: true,
     copy: {
       en: {
-        title: 'Logisty — Logistics & Customs',
-        category: 'Client project',
-        summary: 'A bilingual WordPress website for a logistics and customs company, with responsive service pages and structured Arabic and English content.',
-        challenge: 'Create a coherent digital presence when the project record described no existing logo, visual identity, website, or organized service content.',
-        approach: 'Develop the brand and content structure, then build a responsive bilingual WordPress site with dedicated service pages, navigation, and contact forms.',
-        scopeTitle: 'Documented scope',
-        scope: ['Brand identity and logo design', 'Arabic-English website structure and content', 'Responsive WordPress pages with dedicated service information', 'Contact forms, metadata, schema markup, and sitemap'],
-        technologies: ['WordPress', 'Schema markup', 'Metadata', 'Sitemap'],
-        note: 'A client project. The public production URL and final attribution details remain subject to verification.',
+        title: 'Dubai Property Advisor',
+        category: 'Independent demo',
+        summary: 'A fictional real-estate demonstration built around a fixed catalog of six Dubai listings and a conversational advisor. It is not a live listings platform.',
+        challenge: 'Make a small sample catalog easy to explore while keeping the limits of the fictional listings and demo request flow clear to visitors.',
+        approach: 'Pair a fixed property dataset with local search filters, listing details, and an advisor grounded in the documented demo inventory.',
+        scopeTitle: 'Demo experience',
+        scope: ['Editorial landing page and fictional property cards', 'Local filters for purpose, area, budget, property type, and bedrooms', 'Conversational advisor and listing detail disclosures', 'A viewing or callback recap that visitors prepare and copy themselves'],
+        technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Agentplace'],
+        note: 'All listings, prices, and availability are fictional demo data. The project does not connect to live inventory, book viewings, or send leads.',
       },
       ar: {
-        title: 'لوچيستي — الخدمات اللوجستية والتخليص الجمركي',
-        category: 'مشروع لعميل',
-        summary: 'موقع ووردبريس ثنائي اللغة لشركة لوجستية، يضم صفحات خدمات متجاوبة ومحتوى منظمًا بالعربية والإنجليزية.',
-        challenge: 'إنشاء حضور رقمي متماسك في ظل عدم وجود شعار أو هوية بصرية أو موقع أو محتوى منظم للخدمات وفق سجل المشروع.',
-        approach: 'تطوير الهوية وهيكل المحتوى، ثم إنشاء موقع ووردبريس متجاوب باللغتين مع صفحات خدمات مخصصة وتنقّل ونماذج تواصل.',
-        scopeTitle: 'نطاق العمل الموثق',
-        scope: ['تصميم الهوية البصرية والشعار', 'هيكل ومحتوى للموقع بالعربية والإنجليزية', 'صفحات ووردبريس متجاوبة ومعلومات مخصصة للخدمات', 'نماذج تواصل وبيانات وصفية وبيانات Schema وخريطة للموقع'],
-        technologies: ['WordPress', 'Schema markup', 'البيانات الوصفية', 'خريطة الموقع'],
-        note: 'مشروع لعميل. لا يزال رابط الموقع الإنتاجي وتفاصيل الإسناد النهائي بحاجة إلى التحقق.',
+        title: 'مستشار عقارات دبي',
+        category: 'تجربة مستقلة',
+        summary: 'تجربة عقارية خيالية تعتمد على مجموعة ثابتة من ستة عروض في دبي ومستشار محادثة. المشروع ليس منصة عقارية تعرض قوائم حية.',
+        challenge: 'تسهيل استكشاف مجموعة تجريبية صغيرة، مع توضيح أن العقارات وبياناتها ومسار طلب التواصل تجريبية.',
+        approach: 'ربط مجموعة عقارات ثابتة بمرشحات بحث محلية وتفاصيل للعروض ومستشار يستند إلى بيانات التجربة الموثقة.',
+        scopeTitle: 'تجربة العرض التجريبي',
+        scope: ['صفحة افتتاحية تحريرية وبطاقات لعقارات خيالية', 'مرشحات محلية حسب الغرض والمنطقة والميزانية ونوع العقار وعدد الغرف', 'مستشار محادثة وتفاصيل قابلة للفتح لكل عرض', 'ملخص طلب معاينة أو معاودة اتصال يجهزه الزائر وينسخه بنفسه'],
+        technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Agentplace'],
+        note: 'جميع العقارات والأسعار والتوافر بيانات تجريبية خيالية. لا يتصل المشروع بقوائم حية ولا يحجز معاينات أو يرسل طلبات عملاء.',
       },
     },
     gallery: [
-      { file: 'Our Services.webp', alt: { en: 'Logisty services section', ar: 'قسم خدمات لوچيستي' } },
-      { file: 'Professional Logistics.webp', alt: { en: 'Logisty logistics content section', ar: 'قسم المحتوى اللوجستي في موقع لوچيستي' } },
-      { file: 'Request A Quote Or Ask A Question.webp', alt: { en: 'Logisty inquiry section', ar: 'قسم الاستفسار وطلب عرض سعر في لوچيستي' } },
-      { file: 'Our Advantages.webp', alt: { en: 'Logisty advantages section', ar: 'قسم مزايا لوچيستي' } },
+      { file: 'Featured properties.webp', alt: { en: 'Fictional property cards in the Dubai Property Advisor demo', ar: 'بطاقات العقارات الخيالية في تجربة مستشار عقارات دبي' } },
+      { file: 'Search the demo collection.webp', alt: { en: 'Local search controls for the demo property catalog', ar: 'عناصر البحث المحلي في مجموعة العقارات التجريبية' } },
+      { file: 'Ask the advisor.webp', alt: { en: 'Conversational advisor interface in the demo', ar: 'واجهة المستشار الحواري في التجربة' } },
+      { file: 'How the demo works.webp', alt: { en: 'A section explaining the demonstration flow', ar: 'قسم يشرح آلية عمل التجربة' } },
     ],
   },
   {

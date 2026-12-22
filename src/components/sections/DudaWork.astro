@@ -1,0 +1,52 @@
+---
+import type { Locale } from '../../data/homepage';
+import SectionIntro from '../ui/SectionIntro.astro';
+import { portfolioProjects, projectImageUrl } from '../../data/projects';
+import '../../styles/project-showcase.css';
+const { locale } = Astro.props as { locale: Locale };
+const dudaProjects = portfolioProjects.filter((project) =>
+  project.copy.en.category.toLowerCase().includes('duda'));
+const copy = locale === 'ar'
+  ? {
+      eyebrow: 'أعمال Duda',
+      title: 'مشاريع Duda ضمن عمل وكالة.',
+      intro: 'ستة مواقع عملاء ساهمت فيها ضمن فريق وكالة أمريكية: تطوير على Duda، إنشاء محتوى، SEO داخل الموقع، نشر مدونة، وتحسين أداء. هذه مساهمات وكالة وليست بناءً منفردًا.',
+      label: 'مساهمة وكالة على Duda',
+      caseStudy: 'اقرأ دراسة الحالة',
+      cv: 'تحميل السيرة الذاتية (Duda & WordPress)',
+    }
+  : {
+      eyebrow: 'Duda Work',
+      title: 'Duda projects delivered with an agency team.',
+      intro: 'Six client websites I contributed to as part of a U.S. agency team: Duda development, content creation, on-page SEO, blog publishing, and performance optimization. These are agency contributions, not solo builds.',
+      label: 'Duda agency contribution',
+      caseStudy: 'Read case study',
+      cv: 'Download CV (Duda & WordPress)',
+    };
+---
+<section class="section duda-section" id="duda" aria-labelledby="duda-title">
+  <div class="container">
+    <SectionIntro eyebrow={copy.eyebrow} title={copy.title} body={copy.intro} titleId="duda-title" />
+    <div class="project-grid duda-grid">
+      {dudaProjects.map((project, index) => (
+        <article class="project-card" data-reveal>
+          <a class="project-card-link" href={`/${locale}/projects/${project.slug}/`}>
+            <div class="project-image-wrap">
+              <img src={projectImageUrl(project, project.cardImage)} alt={project.copy[locale].title} loading="lazy" decoding="async" />
+              <span class="project-index">{String(index + 1).padStart(2, '0')}</span>
+            </div>
+            <div class="project-content">
+              <p class="project-type">{copy.label}</p>
+              <h3>{project.copy[locale].title}</h3>
+              <p class="project-description">{project.copy[locale].summary}</p>
+              <span class="project-card-action">{copy.caseStudy}<span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </article>
+      ))}
+    </div>
+    <div class="project-grid-footer">
+      <a class="button button-secondary" href="/cv/Ahmed_Maher_Duda_WordPress_Developer_SEO.pdf" download>{copy.cv}<span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>

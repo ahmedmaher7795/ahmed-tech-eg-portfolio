@@ -3,8 +3,18 @@ import SectionIntro from '../ui/SectionIntro.astro';
 import type { FAQContent } from '../../data/faqs';
 
 const { id, content } = Astro.props as { id: string; content: FAQContent };
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: content.items.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
 ---
 
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 <section class="section faq-section" id={id} aria-labelledby={`${id}-title`} data-faq data-reveal>
   <div class="container">
     <SectionIntro eyebrow={content.eyebrow} title={content.title} body={content.subtitle} titleId={`${id}-title`} />
@@ -13,14 +23,14 @@ const { id, content } = Astro.props as { id: string; content: FAQContent };
         const questionId = `${id}-question-${index + 1}`;
         const answerId = `${id}-answer-${index + 1}`;
         return (
-          <article class="faq-item">
+          <article class:list={["faq-item", { "is-open": index === 0 }]}>
             <h3 class="faq-question-heading">
-              <button class="faq-question" id={questionId} type="button" aria-expanded="false" aria-controls={answerId} data-faq-toggle>
+              <button class:list={["faq-question", { "is-open": index === 0 }]} id={questionId} type="button" aria-expanded={index === 0 ? "true" : "false"} aria-controls={answerId} data-faq-toggle>
                 <span>{item.question}</span>
                 <span class="faq-toggle-icon" aria-hidden="true">+</span>
               </button>
             </h3>
-            <div class="faq-answer" id={answerId} role="region" aria-labelledby={questionId} aria-hidden="true">
+            <div class="faq-answer" id={answerId} role="region" aria-labelledby={questionId}>
               <div class="faq-answer-inner"><p>{item.answer}</p></div>
             </div>
           </article>

@@ -7,10 +7,9 @@ import { portfolioProjects } from '../../data/projects';
 import '../../styles/project-showcase.css';
 const { locale } = Astro.props as { locale: Locale };
 const copy = homeCopy[locale].work;
-const featuredProjects = portfolioProjects.filter((project) => project.featured);
-const projectCards = copy.projects.map((project, index) => ({
+const projectCards = copy.projects.map((project) => ({
   ...project,
-  href: `/${locale}/projects/${featuredProjects[index].slug}/`,
+  href: `/${locale}/projects/${project.slug}/`,
   caseStudyLabel: locale === 'ar' ? 'اقرأ دراسة الحالة' : 'Read case study',
 }));
 ---

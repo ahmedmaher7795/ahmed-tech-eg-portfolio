@@ -6,6 +6,7 @@ import SiteFooter from '../../components/layout/SiteFooter.astro';
 import Hero from '../../components/sections/Hero.astro';
 import TechnologyMarquee from '../../components/sections/TechnologyMarquee.astro';
 import SelectedWork from '../../components/sections/SelectedWork.astro';
+import DudaWork from '../../components/sections/DudaWork.astro';
 import Services from '../../components/sections/Services.astro';
 import Process from '../../components/sections/Process.astro';
 import About from '../../components/sections/About.astro';
@@ -20,6 +21,6 @@ const copy = homeCopy[locale];
   <LogoLoader />
   <a class="skip-link" href="#main-content">Skip to content</a>
   <SiteHeader locale={locale} />
-  <main id="main-content" data-homepage><Hero locale={locale} /><TechnologyMarquee locale={locale} /><SelectedWork locale={locale} /><Services locale={locale} /><Process locale={locale} /><About locale={locale} /><FAQSection id="faq-home" content={pageFaqs[locale].home} /><ContactCTA locale={locale} /></main>
+  <main id="main-content" data-homepage><Hero locale={locale} /><TechnologyMarquee locale={locale} /><SelectedWork locale={locale} /><DudaWork locale={locale} /><Services locale={locale} /><Process locale={locale} /><About locale={locale} /><FAQSection id="faq-home" content={pageFaqs[locale].home} /><ContactCTA locale={locale} /></main>
   <SiteFooter locale={locale} />
 </SiteLayout>
