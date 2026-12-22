@@ -8,17 +8,17 @@ const { locale } = Astro.props as { locale: Locale };
 // files) and add one entry here with honest EN/AR captions.
 const workflows = [
   {
-    image: '/images/n8n/n8n-telegram-sheets.webp', width: 1100, height: 261,
+    image: '/images/n8n/n8n-telegram-sheets.webp', width: 1100, height: 261, tools: ['Telegram', 'JavaScript', 'Google Sheets'],
     en: { title: 'Telegram + Google Sheets bot flow', caption: 'A Telegram message triggers JavaScript processing, reads and updates a Google Sheet row, then replies on Telegram.' },
     ar: { title: 'مسار بوت Telegram مع Google Sheets', caption: 'رسالة Telegram تشغّل معالجة JavaScript، تقرأ صفًا في Google Sheets وتحدّثه، ثم ترد على Telegram.' },
   },
   {
-    image: '/images/n8n/n8n-schedule-gmail.webp', width: 930, height: 260,
+    image: '/images/n8n/n8n-schedule-gmail.webp', width: 930, height: 260, tools: ['Schedule', 'Google Sheets', 'Gmail'],
     en: { title: 'Scheduled Sheets to Gmail report', caption: 'On a schedule, rows are read from Google Sheets, processed in JavaScript, and sent as a Gmail message.' },
     ar: { title: 'تقرير مجدول من Sheets إلى Gmail', caption: 'في موعد مجدول تُقرأ الصفوف من Google Sheets وتُعالج بـJavaScript ثم تُرسل كرسالة Gmail.' },
   },
   {
-    image: '/images/n8n/n8n-form-gmail-sheets.webp', width: 810, height: 430,
+    image: '/images/n8n/n8n-form-gmail-sheets.webp', width: 810, height: 430, tools: ['Form', 'Gmail', 'Google Sheets'],
     en: { title: 'Form submission to Gmail + Sheets', caption: 'Each form submission sends a Gmail notification and appends a new row to Google Sheets at the same time.' },
     ar: { title: 'إرسال نموذج إلى Gmail وSheets', caption: 'كل إرسال نموذج يبعث إشعار Gmail ويضيف صفًا جديدًا في Google Sheets في نفس الوقت.' },
   },
@@ -30,6 +30,7 @@ const copy = locale === 'ar'
       autoBody: 'أربط الأدوات اليومية بمسارات n8n وZapier لتقليل الشغل اليدوي المتكرر: تنبيهات، تقارير مجدولة، وتسجيل بيانات النماذج. دي لقطات حقيقية من مسارات بنيتها.',
       autoCta: 'ناقش أتمتة لشغلك',
       brandEyebrow: 'البراند الشخصي', brandTitle: 'ahmed.tech.eg — نشر يومي من أكثر من سنة.',
+      brandChips: ['نشر يومي', '4 منصات', 'منشورات مشاريع', 'نصايح WordPress وDuda وSEO'],
       brandBody: 'أنشر تقريبًا كل يوم من أكثر من سنة على TikTok وInstagram وFacebook وLinkedIn: مشاريع ونصايح عملية في WordPress وDuda وSEO. تابع الشغل أول بأول.',
     }
   : {
@@ -37,14 +38,19 @@ const copy = locale === 'ar'
       autoBody: 'I connect everyday tools with n8n and Zapier to cut repetitive manual work: notifications, scheduled reports, and form-data logging. These are real screenshots from workflows I built.',
       autoCta: 'Discuss an automation',
       brandEyebrow: 'Personal Brand', brandTitle: 'ahmed.tech.eg — publishing daily for over a year.',
+      brandChips: ['Daily publishing', '4 platforms', 'Project posts', 'WordPress, Duda & SEO tips'],
       brandBody: 'I publish almost every day, for over a year now, on TikTok, Instagram, Facebook, and LinkedIn: project posts and practical WordPress, Duda, and SEO tips. Follow the work as it happens.',
     };
 
 const brandLinks = [
-  { label: 'TikTok', href: site.social.tiktok },
-  { label: 'Instagram', href: site.social.instagram },
-  { label: 'Facebook', href: site.social.facebook },
-  { label: 'LinkedIn', href: site.social.linkedin },
+  { label: 'TikTok', handle: '@ahmed.tech.eg', href: site.social.tiktok, cls: 'is-tiktok',
+    icon: '<path fill="currentColor" d="M16.6 2h-3.4v13.5a3 3 0 1 1-2.6-3V9a6.4 6.4 0 1 0 6 6.4V8.5a8.2 8.2 0 0 0 4.8 1.6V6.7A4.8 4.8 0 0 1 16.6 2Z"/>' },
+  { label: 'Instagram', handle: '@ahmed.tech.eg', href: site.social.instagram, cls: 'is-instagram',
+    icon: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.6" r="1.2" fill="currentColor"/>' },
+  { label: 'Facebook', handle: 'AhmedTecheg', href: site.social.facebook, cls: 'is-facebook',
+    icon: '<path fill="currentColor" d="M13.7 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5H17V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.8V13h2.7v8h3.2Z"/>' },
+  { label: 'LinkedIn', handle: 'ahmed-maher7', href: site.social.linkedin, cls: 'is-linkedin',
+    icon: '<path fill="currentColor" d="M5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3.4v11.5H3.5V9Zm5.5 0h3.3v1.6h.1c.5-.9 1.6-2 3.5-2 3.7 0 4.4 2.4 4.4 5.5v6.4h-3.5v-5.7c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v5.8H9V9Z"/>' },
 ];
 ---
 <section class="section automation-section" id="automation" aria-labelledby="automation-title">
@@ -58,7 +64,7 @@ const brandLinks = [
       {workflows.map((workflow) => (
         <figure class="automation-card" data-reveal>
           <img src={workflow.image} alt={workflow[locale].title} width={workflow.width} height={workflow.height} loading="lazy" decoding="async" />
-          <figcaption><strong>{workflow[locale].title}</strong><span>{workflow[locale].caption}</span></figcaption>
+          <figcaption><strong>{workflow[locale].title}</strong><span>{workflow[locale].caption}</span><ul class="tool-badges" aria-label="n8n">{workflow.tools.map((tool) => <li>{tool}</li>)}</ul></figcaption>
         </figure>
       ))}
     </div>
@@ -71,10 +77,15 @@ const brandLinks = [
       <p class="eyebrow">{copy.brandEyebrow}</p>
       <h2 id="brand-title">{copy.brandTitle}</h2>
       <p class="section-lede">{copy.brandBody}</p>
+      <ul class="brand-chips">{copy.brandChips.map((chip) => <li>{chip}</li>)}</ul>
     </div>
     <ul class="brand-links">
       {brandLinks.map((link) => (
-        <li><a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<span aria-hidden="true">↗</span></a></li>
+        <li><a class={link.cls} href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`${link.label} — ahmed.tech.eg`}>
+          <span class="brand-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={link.icon} /></span>
+          <span class="brand-link-text"><strong>{link.label}</strong><small dir="ltr">{link.handle}</small></span>
+          <span class="brand-link-arrow" aria-hidden="true">↗</span>
+        </a></li>
       ))}
     </ul>
   </div>
