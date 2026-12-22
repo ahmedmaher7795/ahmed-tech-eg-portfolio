@@ -23,7 +23,6 @@ const sloganSecondLine = sloganWords.slice(2).join(' ');
       <div class="hero-actions" data-reveal data-hero-sequence="5">
         <a class="button button-primary" data-magnetic href={site.whatsapp} target="_blank" rel="noopener noreferrer">{copy.primary}<span class="visually-hidden"> (opens WhatsApp in a new tab)</span><span aria-hidden="true">↗</span></a>
         <a class="button button-secondary" href={`/${locale}/#work`}>{copy.secondary}<span aria-hidden="true">↓</span></a>
-        <a class="button button-secondary" href="/cv/Ahmed_Maher_Web_Developer_SEO.pdf" download>{copy.cv}<span aria-hidden="true">↓</span></a>
       </div>
       <ul class="hero-stats" data-reveal data-hero-sequence="6">
         {copy.stats.map((stat) => <li class="hero-stat-card"><strong data-counter>{stat.value}</strong><span>{stat.label}</span></li>)}
