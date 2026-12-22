@@ -4,7 +4,7 @@ import { site } from '../data/site';
 
 // Static sitemap covering every public route in both locales, with
 // hreflang alternates so search engines pair the EN/AR versions.
-const staticPaths = ['/', '/projects/', '/services/', '/about/', '/contact/', '/privacy/'];
+const staticPaths = ['/', '/projects/', '/duda-projects/', '/services/', '/about/', '/contact/', '/privacy/'];
 const projectPaths = portfolioProjects.map((project) => `/projects/${project.slug}/`);
 const paths = [...staticPaths, ...projectPaths];
 

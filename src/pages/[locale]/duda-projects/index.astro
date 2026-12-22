@@ -1,0 +1,93 @@
+---
+import type { GetStaticPaths } from 'astro';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import SiteHeader from '../../../components/layout/SiteHeader.astro';
+import SiteFooter from '../../../components/layout/SiteFooter.astro';
+import SectionIntro from '../../../components/ui/SectionIntro.astro';
+import { dudaProjects, projectImageUrl } from '../../../data/projects';
+import type { Locale } from '../../../data/homepage';
+import '../../../styles/project-showcase.css';
+
+// Dedicated Duda page. The list is data-driven from src/data/projects.ts:
+// adding a project there with category 'Duda agency contribution' makes it
+// appear here automatically (see the note above `dudaProjects`).
+export const getStaticPaths: GetStaticPaths = () =>
+  (['en', 'ar'] as Locale[]).map((locale) => ({ params: { locale } }));
+
+const locale = Astro.params.locale as Locale;
+const copy = locale === 'ar'
+  ? {
+      metaTitle: 'مشاريع Duda | AHMED.TECH.EG',
+      metaDescription: 'كل مشاريع Duda التي ساهم فيها أحمد ماهر ضمن فريق وكالة أمريكية: تطوير على Duda، محتوى، SEO داخل الموقع، نشر مدونة، وتحسين أداء.',
+      eyebrow: 'أعمال Duda',
+      title: 'كل مشاريع Duda.',
+      intro: 'مواقع عملاء ساهمت فيها ضمن فريق وكالة أمريكية: تطوير على Duda، إنشاء محتوى، SEO داخل الموقع، نشر مدونة، وتحسين أداء. هذه مساهمات وكالة وليست بناءً منفردًا، والقائمة تكبر مع مشاريع جديدة.',
+      label: 'مساهمة وكالة على Duda',
+      caseStudy: 'اقرأ دراسة الحالة',
+      back: 'العودة إلى الصفحة الرئيسية',
+      cv: 'تحميل السيرة الذاتية (Duda & WordPress)',
+      ctaTitle: 'تحتاج مطور Duda لفريقك؟',
+      ctaBody: 'أخبرني عن مشروعك أو احتياج وكالتك لنتحدث عن الخطوة التالية.',
+      cta: 'تواصل معي',
+      skip: 'انتقل إلى المحتوى',
+    }
+  : {
+      metaTitle: 'Duda Projects | AHMED.TECH.EG',
+      metaDescription: 'All Duda projects Ahmed Maher contributed to with a U.S. agency team: Duda development, content, on-page SEO, blog publishing, and performance optimization.',
+      eyebrow: 'Duda Work',
+      title: 'All Duda projects.',
+      intro: 'Client websites I contributed to as part of a U.S. agency team: Duda development, content creation, on-page SEO, blog publishing, and performance optimization. These are agency contributions, not solo builds, and this list grows as new projects are added.',
+      label: 'Duda agency contribution',
+      caseStudy: 'Read case study',
+      back: 'Back to homepage',
+      cv: 'Download CV (Duda & WordPress)',
+      ctaTitle: 'Need a Duda developer for your team?',
+      ctaBody: 'Tell me about your project or agency workload and we can discuss a useful next step.',
+      cta: 'Get in Touch',
+      skip: 'Skip to content',
+    };
+---
+<SiteLayout title={copy.metaTitle} description={copy.metaDescription} locale={locale} path="/duda-projects/">
+  <a class="skip-link" href="#main-content">{copy.skip}</a>
+  <SiteHeader locale={locale} activePath="/duda-projects/" />
+  <main id="main-content" class="duda-projects-page">
+    <section class="section duda-section" aria-labelledby="duda-projects-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={`/${locale}/`}>{copy.back}</a>
+          <span aria-hidden="true"> / </span>
+          <span aria-current="page">{copy.eyebrow}</span>
+        </nav>
+        <SectionIntro eyebrow={copy.eyebrow} title={copy.title} body={copy.intro} titleId="duda-projects-title" />
+        <div class="project-grid duda-grid">
+          {dudaProjects.map((project, index) => (
+            <article class="project-card" data-reveal>
+              <a class="project-card-link" href={`/${locale}/projects/${project.slug}/`}>
+                <div class="project-image-wrap">
+                  <img src={projectImageUrl(project, project.cardImage)} alt={project.copy[locale].title} loading="lazy" decoding="async" />
+                  <span class="project-index">{String(index + 1).padStart(2, '0')}</span>
+                </div>
+                <div class="project-content">
+                  <p class="project-type">{copy.label}</p>
+                  <h2>{project.copy[locale].title}</h2>
+                  <p class="project-description">{project.copy[locale].summary}</p>
+                  <span class="project-card-action">{copy.caseStudy}<span aria-hidden="true">↗</span></span>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+        <div class="project-grid-footer duda-footer">
+          <a class="button button-secondary" href="/cv/Ahmed_Maher_Duda_WordPress_Developer_SEO.pdf" download>{copy.cv}<span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="duda-cta-title">
+      <div class="container case-contact">
+        <div><h2 id="duda-cta-title">{copy.ctaTitle}</h2><p>{copy.ctaBody}</p></div>
+        <a class="button button-primary" href={`/${locale}/contact/`}>{copy.cta}<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+  <SiteFooter locale={locale} />
+</SiteLayout>

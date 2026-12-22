@@ -9,7 +9,8 @@ const sloganWords = slogan.split(' ');
 const sloganFirstLine = sloganWords.slice(0, 2).join(' ');
 const sloganSecondLine = sloganWords.slice(2).join(' ');
 ---
-<section class="hero-section hero-section--creative" aria-labelledby="hero-title">
+<section class="hero-section hero-section--creative" data-hero-motion aria-labelledby="hero-title">
+  <div class="hero-cursor-glow" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="hero-kicker" data-reveal data-hero-sequence="1"><span class="status-dot" aria-hidden="true"></span><span>{copy.availability}</span></p>
@@ -20,15 +21,15 @@ const sloganSecondLine = sloganWords.slice(2).join(' ');
       </h1>
       <p class="hero-description" data-reveal data-hero-sequence="4">{copy.body}</p>
       <div class="hero-actions" data-reveal data-hero-sequence="5">
-        <a class="button button-primary" href={site.whatsapp} target="_blank" rel="noopener noreferrer">{copy.primary}<span class="visually-hidden"> (opens WhatsApp in a new tab)</span><span aria-hidden="true">↗</span></a>
+        <a class="button button-primary" data-magnetic href={site.whatsapp} target="_blank" rel="noopener noreferrer">{copy.primary}<span class="visually-hidden"> (opens WhatsApp in a new tab)</span><span aria-hidden="true">↗</span></a>
         <a class="button button-secondary" href={`/${locale}/#work`}>{copy.secondary}<span aria-hidden="true">↓</span></a>
         <a class="button button-secondary" href="/cv/Ahmed_Maher_Web_Developer_SEO.pdf" download>{copy.cv}<span aria-hidden="true">↓</span></a>
       </div>
       <ul class="hero-stats" data-reveal data-hero-sequence="6">
-        {copy.stats.map((stat) => <li><strong>{stat.value}</strong><span>{stat.label}</span></li>)}
+        {copy.stats.map((stat) => <li class="hero-stat-card"><strong data-counter>{stat.value}</strong><span>{stat.label}</span></li>)}
       </ul>
     </div>
-    <figure class="hero-portrait" data-reveal data-hero-sequence="4">
+    <figure class="hero-portrait" data-tilt data-reveal data-hero-sequence="4">
       <span class="hero-portrait-backplate" aria-hidden="true"></span>
       <img src="/images/optimized/profile/Ahmed%20Tech%20Portfolio%20Portrait.webp" alt={copy.portraitAlt} width="1119" height="1285" loading="eager" fetchpriority="high" decoding="async" />
     </figure>

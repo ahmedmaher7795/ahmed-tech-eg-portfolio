@@ -1,26 +1,28 @@
 ---
 import type { Locale } from '../../data/homepage';
 import SectionIntro from '../ui/SectionIntro.astro';
-import { portfolioProjects, projectImageUrl } from '../../data/projects';
+import { featuredDudaProjects, projectImageUrl } from '../../data/projects';
 import '../../styles/project-showcase.css';
 const { locale } = Astro.props as { locale: Locale };
-const dudaProjects = portfolioProjects.filter((project) =>
-  project.copy.en.category.toLowerCase().includes('duda'));
+// Homepage shows only the three featured Duda projects; the full list
+// lives on /[locale]/duda-projects/ (data-driven, grows automatically).
 const copy = locale === 'ar'
   ? {
       eyebrow: 'أعمال Duda',
       title: 'مشاريع Duda ضمن عمل وكالة.',
-      intro: 'ستة مواقع عملاء ساهمت فيها ضمن فريق وكالة أمريكية: تطوير على Duda، إنشاء محتوى، SEO داخل الموقع، نشر مدونة، وتحسين أداء. هذه مساهمات وكالة وليست بناءً منفردًا.',
+      intro: 'مواقع عملاء ساهمت فيها ضمن فريق وكالة أمريكية: تطوير على Duda، إنشاء محتوى، SEO داخل الموقع، نشر مدونة، وتحسين أداء. هذه مساهمات وكالة وليست بناءً منفردًا. هنا ثلاثة مختارة، وكل المشاريع في الصفحة المخصصة.',
       label: 'مساهمة وكالة على Duda',
       caseStudy: 'اقرأ دراسة الحالة',
+      viewAll: 'استعرض مشاريع Duda',
       cv: 'تحميل السيرة الذاتية (Duda & WordPress)',
     }
   : {
       eyebrow: 'Duda Work',
       title: 'Duda projects delivered with an agency team.',
-      intro: 'Six client websites I contributed to as part of a U.S. agency team: Duda development, content creation, on-page SEO, blog publishing, and performance optimization. These are agency contributions, not solo builds.',
+      intro: 'Client websites I contributed to as part of a U.S. agency team: Duda development, content creation, on-page SEO, blog publishing, and performance optimization. These are agency contributions, not solo builds. Three are featured here; the full list has its own page.',
       label: 'Duda agency contribution',
       caseStudy: 'Read case study',
+      viewAll: 'View Duda Projects',
       cv: 'Download CV (Duda & WordPress)',
     };
 ---
@@ -28,7 +30,7 @@ const copy = locale === 'ar'
   <div class="container">
     <SectionIntro eyebrow={copy.eyebrow} title={copy.title} body={copy.intro} titleId="duda-title" />
     <div class="project-grid duda-grid">
-      {dudaProjects.map((project, index) => (
+      {featuredDudaProjects.map((project, index) => (
         <article class="project-card" data-reveal>
           <a class="project-card-link" href={`/${locale}/projects/${project.slug}/`}>
             <div class="project-image-wrap">
@@ -45,7 +47,8 @@ const copy = locale === 'ar'
         </article>
       ))}
     </div>
-    <div class="project-grid-footer">
+    <div class="project-grid-footer duda-footer">
+      <a class="button button-primary" href={`/${locale}/duda-projects/`}>{copy.viewAll}<span aria-hidden="true">↗</span></a>
       <a class="button button-secondary" href="/cv/Ahmed_Maher_Duda_WordPress_Developer_SEO.pdf" download>{copy.cv}<span aria-hidden="true">↓</span></a>
     </div>
   </div>

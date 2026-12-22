@@ -301,3 +301,100 @@ html[data-loader='done'] main[data-homepage] .hero-section--creative [data-hero-
   html[data-loader='revealing'] main[data-homepage] .hero-section--creative [data-hero-sequence='4'] { transition-delay: 330ms; }
   html[data-loader='revealing'] main[data-homepage] .hero-section--creative [data-hero-sequence='5'] { transition-delay: 440ms; }
 }
+
+/* ---- Creative homepage motion (mouse-reactive hero + choreography) ---- */
+/* All effects are transform/opacity only. --mx/--my (-1..1) are set by
+   homepage-motion.ts with rAF + lerp; defaults keep layout untouched. */
+.hero-section--creative { --mx: 0; --my: 0; overflow: clip; }
+.hero-cursor-glow {
+  position: absolute; z-index: 0; width: 34rem; height: 34rem;
+  left: 50%; top: 42%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgb(249 115 22 / 16%), rgb(37 99 235 / 14%) 42%, transparent 70%);
+  opacity: 0; transition: opacity 450ms ease;
+  transform: translate(calc(-50% + var(--mx) * 16rem), calc(-50% + var(--my) * 9rem));
+  will-change: transform, opacity;
+}
+.hero-section--creative[data-pointer-active='true'] .hero-cursor-glow { opacity: 1; }
+.hero-section--creative .hero-grid { position: relative; z-index: 1; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-section--creative .hero-copy { transform: translate3d(calc(var(--mx) * -7px), calc(var(--my) * -5px), 0); }
+  .hero-section--creative .hero-orbit {
+    transform: translate3d(calc(var(--mx) * 22px), calc(var(--my) * 16px), 0) rotate(calc(var(--mx) * 4deg));
+  }
+  .hero-section--creative .hero-portrait[data-tilt] {
+    transform: perspective(1100px) rotateY(calc(var(--mx) * 5deg)) rotateX(calc(var(--my) * -4deg))
+      translate3d(calc(var(--mx) * 10px), calc(var(--my) * 7px), 0);
+    transition: transform 120ms linear;
+  }
+  .hero-section--creative .hero-title-accent {
+    background-position: calc(50% + var(--mx) * 45%) 50%;
+  }
+}
+/* Stat cards: glass, lift + orange edge on hover */
+.hero-stats .hero-stat-card {
+  padding: .85rem 1rem; border: 1px solid rgb(96 165 250 / 18%); border-radius: 1rem;
+  background: linear-gradient(145deg, rgb(37 99 235 / 10%), rgb(255 255 255 / 2%));
+  transition: transform 320ms var(--motion-easing-standard), border-color 320ms ease, background-color 320ms ease;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-stats .hero-stat-card:hover {
+    transform: translateY(-5px);
+    border-color: rgb(249 115 22 / 55%);
+    background: linear-gradient(145deg, rgb(249 115 22 / 12%), rgb(37 99 235 / 10%));
+  }
+}
+/* Staggered, directional reveals (delay/direction set by homepage-motion) */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-experience-ready='true'] main[data-homepage] [data-reveal] {
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  html[data-experience-ready='true'] main[data-homepage] [data-reveal][data-reveal-dir='start']:not(.is-revealed) {
+    transform: translate3d(-38px, 18px, 0);
+  }
+  html[data-experience-ready='true'] main[data-homepage] [data-reveal][data-reveal-dir='end']:not(.is-revealed) {
+    transform: translate3d(38px, 18px, 0);
+  }
+  html[dir='rtl'] html[data-experience-ready='true'] main[data-homepage] [data-reveal][data-reveal-dir='start']:not(.is-revealed) { transform: translate3d(38px, 18px, 0); }
+  html[dir='rtl'] html[data-experience-ready='true'] main[data-homepage] [data-reveal][data-reveal-dir='end']:not(.is-revealed) { transform: translate3d(-38px, 18px, 0); }
+  html[data-experience-ready='true'] main[data-homepage] [data-reveal].is-revealed { transition-delay: 0ms; }
+}
+/* Section intro accent line grows in */
+main[data-homepage] .section-intro .eyebrow { position: relative; display: inline-block; padding-bottom: .45rem; }
+main[data-homepage] .section-intro .eyebrow::after {
+  content: ''; position: absolute; inset-inline-start: 0; bottom: 0; height: 2px; width: 100%;
+  border-radius: 2px; background: linear-gradient(90deg, var(--color-electric-blue, #60a5fa), var(--color-orange, #f97316));
+  transform: scaleX(0); transform-origin: left center; transition: transform 900ms var(--motion-easing-standard) 150ms;
+}
+html[dir='rtl'] main[data-homepage] .section-intro .eyebrow::after { transform-origin: right center; }
+html[data-experience-ready='true'] main[data-homepage] .section-intro.is-revealed .eyebrow::after,
+html:not([data-experience-ready]) main[data-homepage] .section-intro .eyebrow::after { transform: scaleX(1); }
+/* Card micro-interactions across homepage */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  main[data-homepage] .project-card { transition: transform 380ms var(--motion-easing-standard), border-color 300ms ease, box-shadow 380ms ease; }
+  main[data-homepage] .project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 24px 48px rgb(2 8 23 / 45%), 0 0 0 1px rgb(249 115 22 / 22%);
+  }
+  main[data-homepage] .project-card .project-image-wrap img { transition: transform 700ms var(--motion-easing-standard); }
+  main[data-homepage] .project-card:hover .project-image-wrap img { transform: scale(1.06); }
+  main[data-homepage] .button { transition: transform 260ms var(--motion-easing-standard), background-color 220ms ease, border-color 220ms ease, box-shadow 320ms ease; }
+  main[data-homepage] .button-primary:hover { box-shadow: 0 14px 36px rgb(249 115 22 / 28%), 0 10px 28px rgb(37 99 235 / 22%); }
+  main[data-homepage] .process-step .process-number { transition: transform 380ms var(--motion-easing-standard), color 300ms ease; }
+  main[data-homepage] .process-step[data-process-active='true'] .process-number {
+    transform: scale(1.22); color: var(--color-orange, #f97316);
+  }
+  main[data-homepage] .technology-window:hover .technology-track { animation-play-state: paused; }
+}
+main[data-homepage] a:focus-visible, .duda-projects-page a:focus-visible {
+  outline: 2px solid var(--color-orange, #f97316); outline-offset: 3px;
+}
+/* Duda page + footer buttons */
+.duda-footer { gap: 1rem; flex-wrap: wrap; }
+.duda-projects-page .breadcrumb { margin-block-end: 1.6rem; font-size: .9rem; color: var(--color-text-muted, #94a3b8); }
+.duda-projects-page .breadcrumb a { color: var(--color-electric-blue, #60a5fa); }
+.duda-projects-page .project-content h2 { font-size: var(--font-size-card); line-height: var(--line-height-card); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-cursor-glow { display: none; }
+  .hero-stats .hero-stat-card, main[data-homepage] .section-intro .eyebrow::after { transition: none; }
+  main[data-homepage] .section-intro .eyebrow::after { transform: scaleX(1); }
+}

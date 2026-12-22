@@ -538,3 +538,24 @@ export const projectImageUrl = (project: PortfolioProject, file: string) =>
   image(project.folder, file);
 
 export const projectSourceIds = portfolioProjects.map((project) => project.sourceId);
+
+/**
+ * Duda projects are derived from the single data source above.
+ * To add a future Duda project: add one entry to `portfolioProjects`
+ * with category 'Duda agency contribution' (EN) and it will appear
+ * automatically on the /[locale]/duda-projects/ page and in the sitemap
+ * case-study routes. To change which three show on the homepage,
+ * edit `featuredDudaSlugs` below.
+ */
+export const dudaProjects = portfolioProjects.filter((project) =>
+  project.copy.en.category.toLowerCase().includes('duda'));
+
+const featuredDudaSlugs = [
+  'chiropractic-healthcare-website',
+  'auto-window-tinting-website',
+  'holistic-wellness-website',
+];
+
+export const featuredDudaProjects = featuredDudaSlugs
+  .map((slug) => dudaProjects.find((project) => project.slug === slug))
+  .filter((project): project is PortfolioProject => Boolean(project));
