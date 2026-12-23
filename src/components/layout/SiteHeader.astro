@@ -6,6 +6,13 @@ import { site } from '../../data/site';
 const { locale, activePath = '/' } = Astro.props as { locale: Locale; activePath?: string };
 const copy = homeCopy[locale].nav;
 const switchPath = `/${locale === 'en' ? 'ar' : 'en'}${activePath}`;
+const specialtyLinks = [
+  { slug: 'duda-developer', label: locale === 'ar' ? 'مطور Duda' : 'Duda Developer' },
+  { slug: 'wordpress-maintenance', label: locale === 'ar' ? 'صيانة WordPress' : 'WordPress Maintenance' },
+  { slug: 'bilingual-rtl-websites', label: locale === 'ar' ? 'مواقع عربي/إنجليزي RTL' : 'Bilingual RTL Websites' },
+  { slug: 'technical-seo', label: locale === 'ar' ? 'SEO تقني' : 'Technical SEO' },
+];
+const isSpecialty = specialtyLinks.some((item) => activePath === `/${item.slug}/`);
 ---
 <header class="site-header">
   <div class="container header-inner">
@@ -16,7 +23,7 @@ const switchPath = `/${locale === 'en' ? 'ar' : 'en'}${activePath}`;
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label={locale === 'ar' ? 'فتح القائمة' : 'Open navigation'} data-open-label={locale === 'ar' ? 'فتح القائمة' : 'Open navigation'} data-close-label={locale === 'ar' ? 'إغلاق القائمة' : 'Close navigation'}><span></span><span></span></button>
     <nav class="primary-nav" id="primary-nav" aria-label={locale === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}>
       <div class="nav-links">
-        <a href={`/${locale}/`} aria-current={activePath === '/' ? 'page' : undefined}>{copy.home}</a><a href={`/${locale}/projects/`} aria-current={activePath.startsWith('/projects/') ? 'page' : undefined}>{copy.work}</a><a href={`/${locale}/services/`} aria-current={activePath.startsWith('/services/') ? 'page' : undefined}>{copy.services}</a><a href={`/${locale}/about/`} aria-current={activePath.startsWith('/about/') ? 'page' : undefined}>{copy.about}</a>
+        <a href={`/${locale}/`} aria-current={activePath === '/' ? 'page' : undefined}>{copy.home}</a><a href={`/${locale}/projects/`} aria-current={activePath.startsWith('/projects/') ? 'page' : undefined}>{copy.work}</a><span class="nav-dropdown"><a href={`/${locale}/services/`} aria-current={activePath.startsWith('/services/') || isSpecialty ? 'page' : undefined} aria-haspopup="true">{copy.services}<span class="nav-caret" aria-hidden="true">▾</span></a><span class="mega-menu" role="menu" aria-label={copy.services}>{specialtyLinks.map((item) => (<a role="menuitem" href={`/${locale}/${item.slug}/`} aria-current={activePath === `/${item.slug}/` ? 'page' : undefined}>{item.label}<span aria-hidden="true">↗</span></a>))}<a role="menuitem" class="mega-all" href={`/${locale}/services/`}>{locale === 'ar' ? 'كل الخدمات' : 'All services'}<span aria-hidden="true">↗</span></a></span></span><a href={`/${locale}/about/`} aria-current={activePath.startsWith('/about/') ? 'page' : undefined}>{copy.about}</a>
       </div>
       <div class="header-actions">
         <a class="language-switch" href={switchPath} lang={locale === 'ar' ? 'en' : 'ar'}>{copy.language}</a>

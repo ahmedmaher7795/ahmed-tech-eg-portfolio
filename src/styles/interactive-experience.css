@@ -358,16 +358,6 @@ html[data-loader='done'] main[data-homepage] .hero-section--creative [data-hero-
   html[dir='rtl'] html[data-experience-ready='true'] main[data-homepage] [data-reveal][data-reveal-dir='end']:not(.is-revealed) { transform: translate3d(-38px, 18px, 0); }
   html[data-experience-ready='true'] main[data-homepage] [data-reveal].is-revealed { transition-delay: 0ms; }
 }
-/* Section intro accent line grows in */
-main[data-homepage] .section-intro .eyebrow { position: relative; display: inline-block; padding-bottom: .45rem; }
-main[data-homepage] .section-intro .eyebrow::after {
-  content: ''; position: absolute; inset-inline-start: 0; bottom: 0; height: 2px; width: 100%;
-  border-radius: 2px; background: linear-gradient(90deg, var(--color-electric-blue, #60a5fa), var(--color-orange, #f97316));
-  transform: scaleX(0); transform-origin: left center; transition: transform 900ms var(--motion-easing-standard) 150ms;
-}
-html[dir='rtl'] main[data-homepage] .section-intro .eyebrow::after { transform-origin: right center; }
-html[data-experience-ready='true'] main[data-homepage] .section-intro.is-revealed .eyebrow::after,
-html:not([data-experience-ready]) main[data-homepage] .section-intro .eyebrow::after { transform: scaleX(1); }
 /* Card micro-interactions across homepage */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   main[data-homepage] .project-card { transition: transform 380ms var(--motion-easing-standard), border-color 300ms ease, box-shadow 380ms ease; }
@@ -395,8 +385,7 @@ main[data-homepage] a:focus-visible, .duda-projects-page a:focus-visible {
 .duda-projects-page .project-content h2 { font-size: var(--font-size-card); line-height: var(--line-height-card); }
 @media (prefers-reduced-motion: reduce) {
   .hero-cursor-glow { display: none; }
-  .hero-stats .hero-stat-card, main[data-homepage] .section-intro .eyebrow::after { transition: none; }
-  main[data-homepage] .section-intro .eyebrow::after { transform: scaleX(1); }
+  .hero-stats .hero-stat-card { transition: none; }
 }
 
 /* ---- Premium motion (GSAP + ScrollTrigger + Lenis) ---- */
@@ -421,7 +410,6 @@ html.gsap-motion .hero-cursor-glow {
 html.gsap-motion .technology-track { animation: none; will-change: transform; }
 html.gsap-motion .project-card .project-image-wrap img { transition: none; will-change: transform; }
 html.gsap-motion .project-card:hover .project-image-wrap img { transform: none; }
-html.gsap-motion .section-intro .eyebrow::after { transition: none; transform: scaleX(1); }
 
 /* Split headline word masks */
 .split-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .12em; margin-bottom: -.12em; }

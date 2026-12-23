@@ -194,7 +194,7 @@ export const specialties: Specialty[] = [
   },
   {
     slug: 'technical-seo',
-    projectSlugs: ['logisty-logistics-customs-website', 'yara-refaat-seo-portfolio', 'egypt-talent-job-seeker-conversion-funnel'],
+    projectSlugs: ['logisty-logistics-customs-website', 'consultants-medical-group-landing-page', 'yara-refaat-seo-portfolio', 'egypt-talent-job-seeker-conversion-funnel'],
     copy: {
       en: {
         metaTitle: 'Technical SEO Specialist | Ahmed Maher',
@@ -206,7 +206,7 @@ export const specialties: Specialty[] = [
         deliverablesTitle: 'What technical SEO covers',
         deliverables: ['Crawlability and indexation: robots, sitemaps, canonicals, redirects', 'Structured data: Person, Service, FAQ, Breadcrumb and CreativeWork schema', 'Core Web Vitals and PageSpeed optimization', 'Search Console setup, verification and sitemap submission', 'On-page SEO: titles, headings, internal linking, image optimization', 'Bilingual SEO: hreflang and Arabic/English structure'],
         proofTitle: 'Proof in production',
-        proofIntro: 'This portfolio itself runs the playbook: generated sitemap with hreflang, verified in Search Console, schema on every page type, subset fonts and a 93/92/100/92 PageSpeed build at Logisty.',
+        proofIntro: 'This portfolio itself runs the playbook: generated sitemap with hreflang, verified in Search Console, schema on every page type and subset fonts. Logisty scores 93/92/100/92 on desktop PageSpeed, and the Consultants Medical Group landing page reached 98 Performance on desktop PageSpeed with structured medical service content and on-page SEO structure.',
         processTitle: 'How I work',
         process: [
           { title: 'Audit with evidence', body: 'I check crawl, indexation, schema, speed and structure on the live site and rank issues by impact.' },
@@ -231,7 +231,7 @@ export const specialties: Specialty[] = [
         deliverablesTitle: 'ماذا يشمل SEO التقني',
         deliverables: ['قابلية الزحف والفهرسة: robots والسايت ماب وcanonical وإعادة التوجيه', 'البيانات المنظمة: سكيما Person وService وFAQ وBreadcrumb وCreativeWork', 'تحسين Core Web Vitals وPageSpeed', 'إعداد Search Console والتحقق وإرسال السايت ماب', 'SEO داخل الموقع: عناوين وروابط داخلية وتحسين صور', 'SEO ثنائي اللغة: hreflang وهيكل عربي/إنجليزي'],
         proofTitle: 'إثبات على الإنتاج',
-        proofIntro: 'هذا البرتفوليو نفسه يطبق الخطة: سايت ماب مولد بـhreflang، موثق في Search Console، سكيما على كل نوع صفحة، خطوط مصغرة، وبناء Logisty بدرجات 93/92/100/92.',
+        proofIntro: 'هذا البرتفوليو نفسه يطبق الخطة: سايت ماب مولد بـhreflang، موثق في Search Console، سكيما على كل نوع صفحة وخطوط مصغرة. Logisty بدرجات 93/92/100/92 على PageSpeed سطح المكتب، وصفحة Consultants Medical Group وصلت 98 في الأداء على PageSpeed سطح المكتب مع محتوى خدمات طبية منظم وهيكل SEO داخل الصفحة.',
         processTitle: 'آلية العمل',
         process: [
           { title: 'تدقيق بالأدلة', body: 'أفحص الزحف والفهرسة والسكيما والسرعة والهيكل على الموقع الحي وأرتب المشاكل حسب الأثر.' },
