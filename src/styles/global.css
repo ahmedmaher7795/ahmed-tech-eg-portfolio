@@ -1611,3 +1611,22 @@ html[dir='rtl'] .footer-shell .footer-nav a:hover, html[dir='rtl'] .footer-shell
   .footer-wordmark .footer-letter,
   .footer-wordmark:hover .footer-letter { animation: none; transform: none; filter: none; }
 }
+
+/* Footer wordmark v4 (23 Dec 2026): first-letter hover fix only.
+   Ahmed's screenshot: on hover only the first "A" broke, showing a solid
+   blue duplicate block behind the glyph, while the rest of the word and
+   animation were fine. Cause: the hover drop-shadow filter on a
+   background-clip:text glyph makes Chrome paint the letter's background
+   across its whole box instead of clipping it to the glyph; it is only
+   visible on the first letter because its gradient slice is the solid
+   dark-blue end. Fix targets the first letter alone: no filter on hover,
+   clip/fill reasserted, legacy hover letter-spacing neutralised. Every
+   other letter keeps the exact v3 shine, wave and glow. */
+.footer-wordmark:hover .footer-letter:first-child {
+  filter: none;
+  letter-spacing: inherit;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
