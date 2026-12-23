@@ -1,0 +1,23 @@
+.specialty-page .breadcrumb { margin-block-end: 1.6rem; font-size: .9rem; color: var(--color-text-muted, #94a3b8); }
+.specialty-page .breadcrumb a { color: var(--color-electric-blue, #60a5fa); }
+.specialty-availability { display: flex; align-items: center; gap: .55rem; margin-block-start: 1.4rem; color: var(--color-text-muted, #94a3b8); font-size: .95rem; }
+.specialty-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-block-start: 1.2rem; }
+.specialty-deliverables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.specialty-deliverables li { padding: 1.1rem 1.2rem; border: 1px solid rgb(96 165 250 / 18%); border-radius: var(--radius-panel, 1rem); background: rgb(37 99 235 / 6%); line-height: 1.55; }
+.specialty-deliverables li::before { content: ''; display: block; inline-size: 1.6rem; block-size: 3px; margin-block-end: .7rem; border-radius: 999px; background: linear-gradient(90deg, #2563eb, #fb923c); }
+[dir='rtl'] .specialty-deliverables li::before { background: linear-gradient(270deg, #2563eb, #fb923c); }
+.specialty-more { margin-block-start: 1.4rem; }
+.specialty-process { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.specialty-process li { display: flex; gap: 1rem; padding: 1.2rem; border: 1px solid rgb(96 165 250 / 18%); border-radius: var(--radius-panel, 1rem); }
+.specialty-process li > span { font-weight: 800; color: #fb923c; font-size: 1.1rem; }
+.specialty-process h3 { margin: 0 0 .4rem; }
+.specialty-process p { margin: 0; color: var(--color-text-muted, #94a3b8); line-height: 1.6; }
+.specialty-faqs { display: grid; gap: .8rem; max-inline-size: 52rem; }
+.specialty-faq { border: 1px solid rgb(96 165 250 / 18%); border-radius: var(--radius-panel, 1rem); padding: 1rem 1.2rem; background: rgb(37 99 235 / 5%); }
+.specialty-faq summary { cursor: pointer; font-weight: 700; }
+.specialty-faq p { margin: .7rem 0 0; color: var(--color-text-muted, #94a3b8); line-height: 1.65; }
+.specialty-related { display: flex; flex-wrap: wrap; gap: .7rem; list-style: none; padding: 0; margin: 0 0 2rem; }
+.specialty-related a { display: inline-flex; gap: .4rem; align-items: center; padding: .55rem 1rem; border: 1px solid rgb(251 146 60 / 35%); border-radius: 999px; color: inherit; text-decoration: none; transition: transform .25s ease, border-color .25s ease; }
+.specialty-related a:hover { transform: translateY(-2px); border-color: rgb(251 146 60 / 70%); }
+.specialty-cta { margin-block-start: 1rem; }
+@media (prefers-reduced-motion: reduce) { .specialty-related a { transition: none; } .specialty-related a:hover { transform: none; } }

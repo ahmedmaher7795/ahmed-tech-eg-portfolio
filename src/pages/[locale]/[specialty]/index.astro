@@ -1,0 +1,147 @@
+---
+import type { GetStaticPaths } from 'astro';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import SiteHeader from '../../../components/layout/SiteHeader.astro';
+import SiteFooter from '../../../components/layout/SiteFooter.astro';
+import SectionIntro from '../../../components/ui/SectionIntro.astro';
+import { specialties } from '../../../data/specialties';
+import { portfolioProjects, projectImageUrl } from '../../../data/projects';
+import type { Locale } from '../../../data/homepage';
+import '../../../styles/project-showcase.css';
+import '../../../styles/specialty.css';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  (['en', 'ar'] as Locale[]).flatMap((locale) =>
+    specialties.map((specialty) => ({ params: { locale, specialty: specialty.slug } })),
+  );
+
+const locale = Astro.params.locale as Locale;
+const specialty = specialties.find((item) => item.slug === Astro.params.specialty)!;
+const copy = specialty.copy[locale];
+const projects = specialty.projectSlugs
+  .map((slug) => portfolioProjects.find((project) => project.slug === slug))
+  .filter(Boolean);
+const related = specialties.filter((item) => item.slug !== specialty.slug);
+const labels = locale === 'ar'
+  ? { home: 'الرئيسية', caseStudy: 'اقرأ دراسة الحالة', allDuda: 'كل مشاريع Duda', services: 'كل الخدمات', skip: 'انتقل إلى المحتوى' }
+  : { home: 'Home', caseStudy: 'Read case study', allDuda: 'All Duda projects', services: 'All services', skip: 'Skip to content' };
+
+const schema = [
+  {
+    '@type': 'Service',
+    name: copy.eyebrow,
+    description: copy.metaDescription,
+    provider: { '@type': 'Person', name: 'Ahmed Maher' },
+    areaServed: 'Worldwide',
+    url: `https://ahmed-tech-eg-portfolio.pages.dev/${locale}/${specialty.slug}/`,
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: copy.faqs.map((faq) => ({
+      '@type': 'Question', name: faq.q,
+      acceptedAnswer: { '@type': 'Answer', text: faq.a },
+    })),
+  },
+];
+---
+<SiteLayout title={copy.metaTitle} description={copy.metaDescription} locale={locale} path={`/${specialty.slug}/`} schema={schema}>
+  <a class="skip-link" href="#main-content">{labels.skip}</a>
+  <SiteHeader locale={locale} activePath="/services/" />
+  <main id="main-content" class="specialty-page">
+    <section class="section specialty-hero" aria-labelledby="specialty-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={`/${locale}/`}>{labels.home}</a><span aria-hidden="true"> / </span>
+          <a href={`/${locale}/services/`}>{labels.services}</a><span aria-hidden="true"> / </span>
+          <span aria-current="page">{copy.eyebrow}</span>
+        </nav>
+        <SectionIntro eyebrow={copy.eyebrow} title={copy.h1} body={copy.intro} titleId="specialty-title" headingLevel={1} />
+        <p class="specialty-availability"><span class="status-dot"></span>{copy.availability}</p>
+        <div class="specialty-actions">
+          <a class="button button-primary" href={`/${locale}/contact/`}>{copy.cta}<span aria-hidden="true">↗</span></a>
+          {specialty.dudaCv && copy.cvLabel && (
+            <a data-track="cv_download" class="button button-secondary" href="/cv/Ahmed_Maher_Duda_WordPress_Developer_SEO.pdf" download>{copy.cvLabel}<span aria-hidden="true">↓</span></a>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="specialty-deliverables">
+      <div class="container">
+        <SectionIntro eyebrow={copy.eyebrow} title={copy.deliverablesTitle} titleId="specialty-deliverables" />
+        <ul class="specialty-deliverables">
+          {copy.deliverables.map((item) => <li data-reveal>{item}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="specialty-proof">
+      <div class="container">
+        <SectionIntro eyebrow={copy.eyebrow} title={copy.proofTitle} body={copy.proofIntro} titleId="specialty-proof" />
+        <div class="project-grid">
+          {projects.map((project, index) => project && (
+            <article class="project-card" data-reveal>
+              <a class="project-card-link" href={`/${locale}/projects/${project.slug}/`}>
+                <div class="project-image-wrap">
+                  <img src={projectImageUrl(project, project.cardImage)} alt={project.copy[locale].title} width="1200" height="800" loading="lazy" decoding="async" />
+                  <span class="project-index">{String(index + 1).padStart(2, '0')}</span>
+                </div>
+                <div class="project-content">
+                  <p class="project-type">{project.copy[locale].category}</p>
+                  <h3>{project.copy[locale].title}</h3>
+                  <p class="project-description">{project.copy[locale].summary}</p>
+                  <span class="project-card-action">{labels.caseStudy}<span aria-hidden="true">↗</span></span>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+        {specialty.slug === 'duda-developer' && (
+          <p class="specialty-more"><a class="text-link" href={`/${locale}/duda-projects/`}>{labels.allDuda}<span aria-hidden="true"> ↗</span></a></p>
+        )}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="specialty-process">
+      <div class="container">
+        <SectionIntro eyebrow={copy.eyebrow} title={copy.processTitle} titleId="specialty-process" />
+        <ol class="specialty-process">
+          {copy.process.map((step, index) => (
+            <li data-reveal><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="specialty-faq">
+      <div class="container">
+        <SectionIntro eyebrow={copy.eyebrow} title={copy.faqTitle} titleId="specialty-faq" />
+        <div class="specialty-faqs">
+          {copy.faqs.map((faq, index) => (
+            <details class="specialty-faq" open={index === 0}>
+              <summary>{faq.q}</summary>
+              <p>{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="specialty-related">
+      <div class="container">
+        <SectionIntro eyebrow={copy.eyebrow} title={copy.relatedTitle} titleId="specialty-related" />
+        <ul class="specialty-related">
+          {related.map((item) => (
+            <li><a href={`/${locale}/${item.slug}/`}>{item.copy[locale].eyebrow}<span aria-hidden="true"> ↗</span></a></li>
+          ))}
+          <li><a href={`/${locale}/services/`}>{labels.services}<span aria-hidden="true"> ↗</span></a></li>
+        </ul>
+        <div class="case-contact specialty-cta">
+          <div><h2>{copy.cta}</h2><p>{copy.availability}</p></div>
+          <a class="button button-primary" href={`/${locale}/contact/`}>{copy.cta}<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter locale={locale} />
+</SiteLayout>

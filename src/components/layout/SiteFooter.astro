@@ -17,6 +17,9 @@ const privacyLabel = locale === 'ar' ? 'إشعار الخصوصية' : 'Privacy 
     <nav class="footer-nav" aria-label={locale === 'ar' ? 'روابط الموقع' : 'Site links'}>
       <a href={`/${locale}/`}>{copy.home}</a><a href={`/${locale}/projects/`}>{copy.work}</a><a href={`/${locale}/services/`}>{copy.services}</a><a href={`/${locale}/about/`}>{copy.about}</a><a href={`/${locale}/contact/`}>{copy.contact}</a><a href={`/${locale}/privacy/`}>{privacyLabel}</a>
     </nav>
+    <nav class="footer-nav footer-specialties" aria-label={locale === 'ar' ? 'صفحات التخصص' : 'Specialty pages'}>
+      <a href={`/${locale}/duda-developer/`}>{locale === 'ar' ? 'مطور Duda' : 'Duda Developer'}</a><a href={`/${locale}/wordpress-maintenance/`}>{locale === 'ar' ? 'صيانة WordPress' : 'WordPress Maintenance'}</a><a href={`/${locale}/bilingual-rtl-websites/`}>{locale === 'ar' ? 'مواقع عربي/إنجليزي RTL' : 'Bilingual RTL Websites'}</a><a href={`/${locale}/technical-seo/`}>{locale === 'ar' ? 'SEO تقني' : 'Technical SEO'}</a>
+    </nav>
     <nav class="footer-social" aria-label={locale === 'ar' ? 'روابط التواصل الاجتماعي' : 'Social links'}>
       <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label={copy.linkedin}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3.4v11.5H3.5V9Zm5.5 0h3.3v1.6h.1c.5-.9 1.6-2 3.5-2 3.7 0 4.4 2.4 4.4 5.5v6.4h-3.5v-5.7c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v5.8H9V9Z" fill="currentColor"/></svg><span class="visually-hidden">{copy.linkedin}</span>

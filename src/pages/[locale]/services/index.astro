@@ -12,6 +12,7 @@ import { services, servicesPageCopy, relatedProjectsFor } from '../../../data/se
 import { pageFaqs } from '../../../data/faqs';
 import type { Locale } from '../../../data/homepage';
 import '../../../styles/project-showcase.css';
+import '../../../styles/specialty.css';
 import '../../../styles/services-page.css';
 
 export const getStaticPaths: GetStaticPaths = () =>
@@ -153,6 +154,19 @@ const orbitTechnologies = [
     <Process locale={locale} />
 
     <FAQSection id="faq-services" content={pageFaqs[locale].services} />
+
+    <section class="section" aria-labelledby="services-specialties-title">
+      <div class="container">
+        <p class="eyebrow">{locale === 'ar' ? 'صفحات التخصص' : 'Specialty Pages'}</p>
+        <h2 id="services-specialties-title">{locale === 'ar' ? 'تخصصات بإثبات وروابط مباشرة.' : 'Specialties with proof and direct links.'}</h2>
+        <ul class="specialty-related">
+          <li><a href={`/${locale}/duda-developer/`}>{locale === 'ar' ? 'مطور Duda' : 'Duda Developer'}<span aria-hidden="true"> ↗</span></a></li>
+          <li><a href={`/${locale}/wordpress-maintenance/`}>{locale === 'ar' ? 'صيانة WordPress' : 'WordPress Maintenance'}<span aria-hidden="true"> ↗</span></a></li>
+          <li><a href={`/${locale}/bilingual-rtl-websites/`}>{locale === 'ar' ? 'مواقع عربي/إنجليزي RTL' : 'Bilingual RTL Websites'}<span aria-hidden="true"> ↗</span></a></li>
+          <li><a href={`/${locale}/technical-seo/`}>{locale === 'ar' ? 'SEO تقني' : 'Technical SEO'}<span aria-hidden="true"> ↗</span></a></li>
+        </ul>
+      </div>
+    </section>
 
     <section class="section services-final-cta" aria-labelledby="services-final-title">
       <div class="container services-final-cta-inner" data-reveal>
