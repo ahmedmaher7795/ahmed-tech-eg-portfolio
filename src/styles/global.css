@@ -1560,3 +1560,54 @@ html[dir='rtl'] .footer-shell .footer-nav a:hover, html[dir='rtl'] .footer-shell
   .footer-wordmark:hover .footer-letter { animation: none; transform: none; filter: none; }
   .footer-wordmark::before { display: none; }
 }
+
+/* Footer wordmark v3 (23 Dec 2026): clean fix after Ahmed's screenshots.
+   Root cause of the ugly v2: the legacy `.footer-wordmark span` rules also
+   matched every letter span (block display, 11.9cqw each, mask, background),
+   producing blue blocks, clipped first/last letters and hover rectangles.
+   v3 resets letters fully: shine lives only inside glyphs via
+   background-clip:text, no per-letter boxes, no glow panel, font sized to
+   fit the shell with breathing room at every width. */
+.footer-wordmark { overflow: visible; padding-inline: .35rem; }
+.footer-wordmark::before { content: none; display: none; }
+.footer-wordmark-text {
+  display: flex; justify-content: center; direction: ltr;
+  font-size: clamp(1.9rem, 9vw, 8rem); font-size: 9.7cqw;
+  line-height: 1.08; letter-spacing: -.02em; white-space: nowrap;
+  padding-block: .06em; overflow: visible;
+  background: none;
+  -webkit-mask-image: none; mask-image: none;
+  animation: none; transition: none; filter: none; transform: none;
+}
+.footer-wordmark .footer-letter {
+  display: inline-block; font-size: inherit; line-height: inherit;
+  padding-inline: .012em; margin-inline: -.012em;
+  color: transparent; background-color: transparent;
+  background-image:
+    linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 70%) 50%, transparent 60%),
+    linear-gradient(92deg, #1d4ed8 0%, #2563eb 20%, #38bdf8 42%, #f97316 78%, #fdba74 100%);
+  background-size: 260% 100%, 1300% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-mask-image: none; mask-image: none;
+  animation: footer-letter-shine 4.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * .14s);
+  transition: none; filter: none; will-change: auto;
+}
+.footer-wordmark:hover .footer-wordmark-text { letter-spacing: -.02em; transform: none; filter: none; animation: none; }
+.footer-wordmark:hover .footer-letter {
+  animation:
+    footer-letter-wave-soft 1.15s ease-in-out infinite,
+    footer-letter-shine 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 60ms), calc(var(--i) * .08s);
+  filter: drop-shadow(0 5px 14px rgb(56 130 246 / 22%));
+}
+@keyframes footer-letter-wave-soft {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-.045em); }
+  70% { transform: translateY(.01em); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-wordmark .footer-letter,
+  .footer-wordmark:hover .footer-letter { animation: none; transform: none; filter: none; }
+}
