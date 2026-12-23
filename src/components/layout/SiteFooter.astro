@@ -80,7 +80,7 @@ const rights = ar ? '© 2026 AHMED.TECH.EG — جميع الحقوق محفوظ�
           </nav>
         </div>
       </div>
-      <div class="footer-wordmark" aria-hidden="true"><span>AHMED.TECH.EG</span></div>
+      <div class="footer-wordmark" aria-hidden="true"><span class="footer-wordmark-text">{'AHMED.TECH.EG'.split('').map((letter, i) => <span class="footer-letter" style={`--i:${i}`}>{letter}</span>)}</span></div>
       <div class="footer-rights">{rights}</div>
     </div>
   </div>
@@ -91,6 +91,7 @@ const rights = ar ? '© 2026 AHMED.TECH.EG — جميع الحقوق محفوظ�
     el.addEventListener('pointermove', (e) => {
       const r = el.getBoundingClientRect();
       el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+      el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
     });
   });
 </script>

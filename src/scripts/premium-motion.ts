@@ -312,7 +312,7 @@ if (!reducedMotion.matches) {
       { opacity: 0, y: 30 },
       { opacity: 1, y: 0, duration: 0.9, stagger: 0.09, ease: 'power3.out',
         scrollTrigger: { trigger: footerShell, start: 'top 88%', once: true } });
-    const wordmark = footerShell.querySelector<HTMLElement>('.footer-wordmark span');
+    const wordmark = footerShell.querySelector<HTMLElement>('.footer-wordmark-text');
     if (wordmark) {
       gsap.fromTo(wordmark, { yPercent: 42, opacity: 0.25 }, {
         yPercent: 0, opacity: 1, ease: 'none',

@@ -1507,3 +1507,56 @@ html[dir='rtl'] .footer-shell .footer-nav a:hover, html[dir='rtl'] .footer-shell
   .footer-wordmark span { animation: none; transition: none; }
   .footer-wordmark:hover span { transform: none; letter-spacing: -.035em; filter: none; }
 }
+
+/* Footer wordmark animation v2 (23 Dec 2026): unmistakable shine + hover wave.
+   Appended last on purpose: an earlier duplicate footer block overrode the
+   shine layers and set pointer-events:none, so hover never fired. */
+.footer-wordmark { --mx: 50%; --my: 50%; position: relative; pointer-events: auto; cursor: default; }
+.footer-wordmark::before {
+  content: ''; position: absolute; inset: -12% 0; pointer-events: none;
+  background: radial-gradient(20rem 9rem at var(--mx) var(--my), rgb(96 165 250 / 42%), rgb(249 115 22 / 20%) 46%, transparent 72%);
+  filter: blur(22px); opacity: 0; transition: opacity .45s ease;
+}
+.footer-wordmark:hover::before { opacity: 1; }
+.footer-wordmark-text {
+  position: relative; display: flex; justify-content: center; direction: ltr;
+  font-family: 'Manrope', 'Segoe UI', sans-serif; font-weight: 800;
+  font-size: clamp(2.4rem, 11vw, 9.25rem); font-size: 11.9cqw;
+  line-height: .98; letter-spacing: -.035em; white-space: nowrap;
+  -webkit-mask-image: linear-gradient(to bottom, black 62%, rgb(0 0 0 / 45%) 100%);
+  mask-image: linear-gradient(to bottom, black 62%, rgb(0 0 0 / 45%) 100%);
+}
+.footer-wordmark .footer-letter {
+  display: inline-block; color: transparent;
+  background-image:
+    linear-gradient(105deg, transparent 34%, rgb(255 255 255 / 95%) 48%, rgb(191 219 254 / 95%) 53%, transparent 66%),
+    linear-gradient(92deg, #1d4ed8 0%, #2563eb 20%, #38bdf8 42%, #f97316 78%, #fdba74 100%);
+  background-size: 260% 100%, 1300% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  animation: footer-letter-shine 3.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * .13s);
+  will-change: transform, background-position;
+}
+@keyframes footer-letter-shine {
+  0% { background-position: 190% 0, calc(var(--i) * 8.333%) 0; }
+  42% { background-position: -90% 0, calc(var(--i) * 8.333% + 2.5%) 0; }
+  58%, 100% { background-position: -90% 0, calc(var(--i) * 8.333%) 0; }
+}
+.footer-wordmark:hover .footer-letter {
+  animation:
+    footer-letter-wave 1.05s cubic-bezier(.34,1.56,.64,1) infinite,
+    footer-letter-shine 1.7s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 55ms), calc(var(--i) * .07s);
+  filter: drop-shadow(0 12px 26px rgb(37 99 235 / 50%)) drop-shadow(0 5px 16px rgb(249 115 22 / 40%));
+}
+@keyframes footer-letter-wave {
+  0%, 100% { transform: translateY(0) scale(1); }
+  38% { transform: translateY(-.09em) scale(1.07); }
+  68% { transform: translateY(.015em) scale(1.01); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-wordmark .footer-letter,
+  .footer-wordmark:hover .footer-letter { animation: none; transform: none; filter: none; }
+  .footer-wordmark::before { display: none; }
+}
