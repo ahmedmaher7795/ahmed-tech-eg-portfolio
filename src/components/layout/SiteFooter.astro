@@ -5,47 +5,89 @@ import { site } from '../../data/site';
 
 const { locale } = Astro.props as { locale: Locale };
 const copy = homeCopy[locale].footer;
-const privacyLabel = locale === 'ar' ? 'إشعار الخصوصية' : 'Privacy Notice';
+const ar = locale === 'ar';
+const description = ar
+  ? 'مطوّر WordPress وDuda ومتخصص SEO تقني من القاهرة، أبني مواقع عربية وإنجليزية سريعة تصنع نمو أعمالك.'
+  : 'WordPress & Duda developer and technical SEO specialist in Cairo, building fast bilingual Arabic/English websites that drive growth.';
+const availability = ar ? 'متاح لعمل ريموت بدوام كامل' : 'Available for full-time remote work';
+const rights = ar ? '© 2026 AHMED.TECH.EG — جميع الحقوق محفوظة' : '© 2026 AHMED.TECH.EG — All rights reserved';
+const metaLine = ar
+  ? 'WordPress وDuda + SEO تقني — القاهرة، مصر'
+  : 'WordPress & Duda Developer + Technical SEO — Cairo, Egypt';
 ---
 <footer class="site-footer">
-  <div class="container footer-main">
-    <div class="footer-brand">
-      <img src="/brand/primary-logo.webp" width="320" height="320" alt="" loading="lazy" decoding="async" />
-      <strong>{site.brand}</strong>
-      <p>{site.slogan[locale]}</p>
+  <div class="container">
+    <div class="footer-shell">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="footer-brand-lockup" href={`/${locale}/`} aria-label={site.brand}>
+            <img src="/brand/primary-logo.webp" width="320" height="320" alt="" loading="lazy" decoding="async" />
+            <strong>{site.brand}</strong>
+          </a>
+          <p>{description}</p>
+          <span class="footer-availability"><span class="footer-availability-dot" aria-hidden="true"></span>{availability}</span>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">{ar ? 'استكشف' : 'Explore'}</h2>
+          <nav class="footer-nav" aria-label={ar ? 'روابط الموقع' : 'Site links'}>
+            <a href={`/${locale}/`}>{copy.home}</a>
+            <a href={`/${locale}/projects/`}>{copy.work}</a>
+            <a href={`/${locale}/services/`}>{copy.services}</a>
+            <a href={`/${locale}/about/`}>{copy.about}</a>
+            <a href={`/${locale}/brand/`}>{ar ? 'البراند الشخصي' : 'Personal Brand'}</a>
+            <a href={`/${locale}/contact/`}>{copy.contact}</a>
+            <a href={`/${locale}/privacy/`}>{ar ? 'إشعار الخصوصية' : 'Privacy Notice'}</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">{ar ? 'التخصصات' : 'Specialties'}</h2>
+          <nav class="footer-nav footer-specialties" aria-label={ar ? 'صفحات التخصص' : 'Specialty pages'}>
+            <a href={`/${locale}/duda-developer/`}>{ar ? 'مطور Duda' : 'Duda Developer'}</a>
+            <a href={`/${locale}/wordpress-maintenance/`}>{ar ? 'صيانة WordPress' : 'WordPress Maintenance'}</a>
+            <a href={`/${locale}/bilingual-rtl-websites/`}>{ar ? 'مواقع عربي/إنجليزي RTL' : 'Bilingual RTL Websites'}</a>
+            <a href={`/${locale}/technical-seo/`}>{ar ? 'SEO تقني' : 'Technical SEO'}</a>
+            <a href={`/${locale}/duda-projects/`}>{ar ? 'مشاريع Duda' : 'Duda Projects'}</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h2 class="footer-heading">{ar ? 'تواصل' : 'Social'}</h2>
+          <nav class="footer-nav footer-social-links" aria-label={ar ? 'روابط التواصل الاجتماعي' : 'Social links'}>
+            <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3.4v11.5H3.5V9Zm5.5 0h3.3v1.6h.1c.5-.9 1.6-2 3.5-2 3.7 0 4.4 2.4 4.4 5.5v6.4h-3.5v-5.7c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v5.8H9V9Z" fill="currentColor"/></svg>
+              <span>{copy.linkedin}</span>
+            </a>
+            <a href={site.social.github} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6.1 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.8-5.5 6.1.4.4.8 1 .8 2v3.3c0 .4.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/></svg>
+              <span>{copy.github}</span>
+            </a>
+            <a href={site.social.tiktok} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.5a3 3 0 1 1-2.6-3V9a6.4 6.4 0 1 0 6 6.4V8.5a8.2 8.2 0 0 0 4.8 1.6V6.7A4.8 4.8 0 0 1 16.6 2Z"/></svg>
+              <span>{copy.tiktok}</span>
+            </a>
+            <a href={site.social.instagram} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.6" r="1.2" fill="currentColor"/></svg>
+              <span>{copy.instagram}</span>
+            </a>
+            <a href={site.social.facebook} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.7 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5H17V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.8V13h2.7v8h3.2Z"/></svg>
+              <span>{copy.facebook}</span>
+            </a>
+            <a data-track="whatsapp_click" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg>
+              <span>WhatsApp</span>
+            </a>
+            <a data-track="email_click" href={`mailto:${site.email}`} aria-label={`${copy.email}: ${site.email}`}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>{copy.email}</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>{rights}</span>
+        <span class="footer-meta-line">{metaLine}</span>
+      </div>
+      <div class="footer-wordmark" aria-hidden="true"><span>AHMED.TECH.EG</span></div>
     </div>
-    <div class="footer-col">
-      <h2 class="footer-heading">{locale === 'ar' ? 'استكشف' : 'Explore'}</h2>
-    <nav class="footer-nav" aria-label={locale === 'ar' ? 'روابط الموقع' : 'Site links'}>
-      <a href={`/${locale}/`}>{copy.home}</a><a href={`/${locale}/projects/`}>{copy.work}</a><a href={`/${locale}/services/`}>{copy.services}</a><a href={`/${locale}/about/`}>{copy.about}</a><a href={`/${locale}/contact/`}>{copy.contact}</a><a href={`/${locale}/brand/`}>{locale === 'ar' ? 'البراند الشخصي' : 'Personal Brand'}</a><a href={`/${locale}/privacy/`}>{privacyLabel}</a>
-    </nav>
-    </div>
-    <div class="footer-col">
-      <h2 class="footer-heading">{locale === 'ar' ? 'التخصصات' : 'Specialties'}</h2>
-    <nav class="footer-nav footer-specialties" aria-label={locale === 'ar' ? 'صفحات التخصص' : 'Specialty pages'}>
-      <a href={`/${locale}/duda-developer/`}>{locale === 'ar' ? 'مطور Duda' : 'Duda Developer'}</a><a href={`/${locale}/wordpress-maintenance/`}>{locale === 'ar' ? 'صيانة WordPress' : 'WordPress Maintenance'}</a><a href={`/${locale}/bilingual-rtl-websites/`}>{locale === 'ar' ? 'مواقع عربي/إنجليزي RTL' : 'Bilingual RTL Websites'}</a><a href={`/${locale}/technical-seo/`}>{locale === 'ar' ? 'SEO تقني' : 'Technical SEO'}</a>
-    </nav>
-    </div>
-    <nav class="footer-social" aria-label={locale === 'ar' ? 'روابط التواصل الاجتماعي' : 'Social links'}>
-      <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label={copy.linkedin}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3.4v11.5H3.5V9Zm5.5 0h3.3v1.6h.1c.5-.9 1.6-2 3.5-2 3.7 0 4.4 2.4 4.4 5.5v6.4h-3.5v-5.7c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v5.8H9V9Z" fill="currentColor"/></svg><span class="visually-hidden">{copy.linkedin}</span>
-      </a>
-      <a href={site.social.github} target="_blank" rel="noopener noreferrer" aria-label={copy.github}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6.1 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.8-5.5 6.1.4.4.8 1 .8 2v3.3c0 .4.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/></svg><span class="visually-hidden">{copy.github}</span>
-      </a>
-      <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label={copy.facebook}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.7 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5H17V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.8V13h2.7v8h3.2Z"/></svg><span class="visually-hidden">{copy.facebook}</span>
-      </a>
-      <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label={copy.instagram}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.6" r="1.2" fill="currentColor"/></svg><span class="visually-hidden">{copy.instagram}</span>
-      </a>
-      <a href={site.social.tiktok} target="_blank" rel="noopener noreferrer" aria-label={copy.tiktok}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.5a3 3 0 1 1-2.6-3V9a6.4 6.4 0 1 0 6 6.4V8.5a8.2 8.2 0 0 0 4.8 1.6V6.7A4.8 4.8 0 0 1 16.6 2Z"/></svg><span class="visually-hidden">{copy.tiktok}</span>
-      </a>
-      <a data-track="email_click" href={`mailto:${site.email}`} aria-label={`${copy.email}: ${site.email}`}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="visually-hidden">{copy.email}</span>
-      </a>
-    </nav>
   </div>
-  <div class="container footer-bottom"><span>{copy.rights}</span></div>
 </footer>
