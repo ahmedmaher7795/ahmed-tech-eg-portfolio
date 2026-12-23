@@ -689,3 +689,74 @@ html[dir='rtl'] .nav-dropdown:hover .mega-menu, html[dir='rtl'] .nav-dropdown:fo
   .mega-menu a[aria-current='page']:hover { background: rgb(251 146 60 / 14%); }
 }
 @media (prefers-reduced-motion: reduce) { .mega-menu { transition: none; } }
+
+/* Footer redesign + full mobile sizing audit (23 Dec 2026) */
+html, body { overflow-x: clip; }
+img, video, svg { max-width: 100%; }
+.site-footer { border-block-start: 1px solid var(--color-border); padding-block: 3.25rem 1.4rem; }
+.footer-main { direction: inherit; display: grid; grid-template-columns: minmax(12rem,1.15fr) minmax(9rem,.75fr) minmax(12rem,1fr) auto; align-items: start; gap: clamp(1.75rem,4vw,3.5rem); padding-block-end: 2.25rem; }
+.footer-brand { align-items: flex-start; justify-self: start; text-align: start; gap: .5rem; }
+.footer-brand img { width: 3.6rem; height: 3.6rem; }
+.footer-heading { margin-block-end: .95rem; color: #f8fafc; font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+:lang(ar) .footer-heading { letter-spacing: 0; text-transform: none; font-size: .9rem; }
+.footer-nav { display: grid; justify-content: start; align-items: start; gap: .15rem; text-align: start; font-size: .92rem; }
+.footer-nav a { display: inline-flex; align-items: center; min-height: 2rem; padding-block: .2rem; color: #aab6c9; }
+.footer-nav a:hover { color: #fff; }
+.footer-social { display: grid; grid-template-columns: repeat(3,2.75rem); justify-content: end; justify-self: end; align-self: start; gap: .6rem; }
+.footer-social a { width: 2.75rem; height: 2.75rem; }
+@media (max-width: 64rem) {
+  .footer-main { grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1fr); }
+  .footer-social { grid-column: 1 / -1; grid-template-columns: repeat(6,2.75rem); justify-content: start; justify-self: start; }
+}
+@media (max-width: 48rem) {
+  :root { --section-space-block: 3.25rem; --section-intro-space-after: 1.75rem; }
+  body { font-size: 1rem; line-height: 1.65; }
+  .section-intro h1, .section-intro h2, .brand-inner h2, .contact-cta-copy h2 { font-size: clamp(1.65rem,7vw,2rem); line-height: 1.22; }
+  .eyebrow { margin-block-end: .7rem; font-size: .7rem; }
+  .section-lede { margin-block-start: .85rem; font-size: .98rem; }
+  .header-inner { min-height: 4.25rem; gap: 1rem; }
+  .brand-lockup { font-size: .78rem; letter-spacing: .05em; }
+  .menu-toggle { width: 2.75rem; height: 2.75rem; flex: none; }
+  .primary-nav a, .nav-links a, .header-actions a, .mega-menu a { min-height: 2.75rem; display: flex; align-items: center; font-size: 1rem; }
+  .hero-section--creative { padding-block: 2.75rem 3.25rem; }
+  .hero-section--creative .hero-grid { gap: 1.75rem; }
+  .hero-section--creative .hero-copy h1, html[dir='rtl'] .hero-section--creative .hero-copy h1 { font-size: clamp(2.3rem,10vw,2.65rem); line-height: 1.08; }
+  .hero-section--creative .hero-description { margin-block-start: 1.1rem; font-size: 1rem; line-height: 1.65; }
+  .hero-section--creative .hero-kicker { margin-block-end: 1.15rem; font-size: .68rem; }
+  .hero-actions, .specialty-actions { gap: .65rem; margin-block-start: 1.35rem; }
+  .button { min-height: 3rem; padding: .65rem 1.05rem; font-size: .92rem; }
+  .hero-stats { gap: .85rem 1rem; margin-block-start: 1.6rem; }
+  .hero-stats strong { font-size: 1.45rem; }
+  .hero-stats span { font-size: .8rem; }
+  .hero-portrait, .hero-section--creative .hero-portrait { width: min(100%,24rem); }
+  .service-card { min-height: 0; padding: 1.2rem; }
+  .service-number { margin-block-end: 1rem; }
+  .service-card h3 { font-size: 1.3rem; }
+  .supporting-services { gap: 1.5rem; margin-block-start: 2.5rem; padding-block-start: 1.5rem; }
+  .supporting-heading h3 { font-size: 1.4rem; }
+  .supporting-list { gap: 1.1rem; }
+  .process-step { padding: 1.1rem .4rem; }
+  .project-content { padding: 1.05rem 1.1rem 1.2rem; }
+  .project-content h3 { font-size: 1.18rem; }
+  .project-description { font-size: .96rem; }
+  .automation-card figcaption { padding: .9rem 1rem 1rem; }
+  .brand-chips li { padding: .32rem .65rem; font-size: .76rem; }
+  .brand-links { gap: .45rem; }
+  .brand-links a { min-height: 2.75rem; padding: .35rem .7rem; }
+  .contact-cta-section { padding-block: 3rem; }
+  .contact-form input:not([type=checkbox]), .contact-form textarea { min-height: 3rem; font-size: 16px; padding: .75rem .85rem; }
+  .contact-form button { width: 100%; justify-content: center; }
+  .h-captcha { max-width: 100%; overflow-x: auto; }
+  .contact-options a { padding: .9rem 1rem; overflow-wrap: anywhere; }
+  .footer-main { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 1.75rem 1.25rem; padding-block-end: 1.75rem; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-social { grid-column: 1 / -1; grid-template-columns: repeat(6,2.75rem); gap: .5rem; }
+  .footer-nav a { min-height: 2.4rem; font-size: .94rem; }
+  .footer-bottom { font-size: .8rem; }
+  .technology-marquee-inner { min-height: 4.25rem; }
+}
+@media (max-width: 25rem) {
+  .footer-social { grid-template-columns: repeat(6,2.6rem); gap: .4rem; }
+  .footer-social a { width: 2.6rem; height: 2.6rem; }
+  .hero-actions .button, .specialty-actions .button { width: 100%; }
+}

@@ -243,3 +243,4 @@ html[dir='rtl'] .case-hero h1 { margin-inline-start: auto; }
   .case-navigation a:hover,
   .projects-page-portrait:hover { transform: none; }
 }
+@media (max-width:48rem){.projects-page-hero-copy h1,:lang(ar) .projects-page-hero-copy h1,.case-hero h1{font-size:clamp(2.05rem,9vw,2.5rem);line-height:1.12}.case-panel{padding:1.15rem}.case-navigation a{padding:1rem 1.1rem}}

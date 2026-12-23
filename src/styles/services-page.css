@@ -437,3 +437,4 @@ html[dir='rtl'] .services-page-portrait-stage { grid-column: 1; padding-inline-e
 @media (hover: none), (pointer: coarse) {
   .services-page-portrait-stage::after { opacity: .35; }
 }
+@media (max-width:48rem){.services-page-hero{padding-block:2.75rem}.services-page-hero-copy h1,:lang(ar) .services-page-hero-copy h1{font-size:clamp(2.05rem,9vw,2.5rem);line-height:1.12}.services-page-portrait-stage{min-height:0}.service-overview-card,.service-supporting-card{min-height:0;padding:1.15rem}.service-detail-heading h3{font-size:1.3rem}}

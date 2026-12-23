@@ -303,3 +303,4 @@ html[data-experience-ready='true'] .about-skill-group:nth-child(4) { transition-
 @media (max-width: 48rem) {
   .about-page-hero::before { animation: none; }
 }
+@media (max-width:48rem){.about-page-hero{padding-block:2.75rem}.about-page-hero h1,:lang(ar) .about-page-hero h1{font-size:clamp(2.05rem,9vw,2.5rem);line-height:1.15}.about-manifesto h2,:lang(ar) .about-manifesto h2{font-size:clamp(1.6rem,7vw,2rem)}.about-principle-card{min-height:0;padding:1.15rem}.about-section-heading h2{font-size:clamp(1.65rem,7vw,2rem)}}
