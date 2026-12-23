@@ -11,9 +11,6 @@ const description = ar
   : 'WordPress & Duda developer and technical SEO specialist in Cairo, building fast bilingual Arabic/English websites that drive growth.';
 const availability = ar ? 'متاح لعمل ريموت بدوام كامل' : 'Available for full-time remote work';
 const rights = ar ? '© 2026 AHMED.TECH.EG — جميع الحقوق محفوظة' : '© 2026 AHMED.TECH.EG — All rights reserved';
-const metaLine = ar
-  ? 'WordPress وDuda + SEO تقني — القاهرة، مصر'
-  : 'WordPress & Duda Developer + Technical SEO — Cairo, Egypt';
 ---
 <footer class="site-footer">
   <div class="container">
@@ -83,11 +80,17 @@ const metaLine = ar
           </nav>
         </div>
       </div>
-      <div class="footer-meta">
-        <span>{rights}</span>
-        <span class="footer-meta-line">{metaLine}</span>
-      </div>
       <div class="footer-wordmark" aria-hidden="true"><span>AHMED.TECH.EG</span></div>
+      <div class="footer-rights">{rights}</div>
     </div>
   </div>
 </footer>
+
+<script>
+  document.querySelectorAll('.footer-wordmark').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
+    });
+  });
+</script>
