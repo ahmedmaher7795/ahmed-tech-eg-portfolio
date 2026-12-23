@@ -800,42 +800,6 @@ img, video, svg { max-width: 100%; }
 html[dir='rtl'] .footer-shell .footer-nav a:hover, html[dir='rtl'] .footer-shell .footer-nav a:focus-visible { transform: translateX(-3px); }
 .footer-shell .footer-social-links svg { width: 1.05rem; height: 1.05rem; flex: none; color: #8fb6f5; transition: color .2s ease; }
 .footer-shell .footer-social-links a:hover svg { color: var(--color-orange); }
-.footer-wordmark { --mx: 50%; margin-block-start: clamp(2rem, 4vw, 3rem); padding-block-start: 1.4rem; border-block-start: 1px solid rgb(148 163 184 / 16%); overflow: hidden; text-align: center; user-select: none; }
-.footer-wordmark span {
-  display: block;
-  white-space: nowrap;
-  direction: ltr;
-  font-family: 'Manrope', 'Segoe UI', sans-serif;
-  font-weight: 800;
-  font-size: clamp(2.4rem, 11vw, 9.25rem);
-  font-size: 11.9cqw;
-  line-height: .98;
-  letter-spacing: -.035em;
-  background-image:
-    linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 85%) 50%, transparent 58%),
-    radial-gradient(circle at var(--mx) 50%, rgb(255 255 255 / 55%), transparent 42%),
-    linear-gradient(92deg, #1e40af 0%, #2563eb 22%, #60a5fa 46%, #f97316 80%, #fdba74 100%);
-  background-size: 220% 100%, 180% 100%, 160% 100%;
-  background-position: 130% 0, center, 0% 0;
-  background-repeat: no-repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-mask-image: linear-gradient(to bottom, black 58%, rgb(0 0 0 / 38%) 100%);
-  mask-image: linear-gradient(to bottom, black 58%, rgb(0 0 0 / 38%) 100%);
-  animation: footer-shine 5.5s ease-in-out infinite;
-  transition: letter-spacing .7s cubic-bezier(.22,1,.36,1), filter .7s ease, transform .7s cubic-bezier(.22,1,.36,1);
-}
-@keyframes footer-shine {
-  0%, 18% { background-position: 130% 0, center, 0% 0; }
-  55%, 100% { background-position: -60% 0, center, 55% 0; }
-}
-.footer-wordmark:hover span {
-  letter-spacing: -.012em;
-  transform: translateY(-4px) scale(1.012);
-  filter: drop-shadow(0 10px 28px rgb(37 99 235 / 45%)) drop-shadow(0 4px 18px rgb(249 115 22 / 35%));
-  animation-duration: 1.6s;
-}
 .footer-rights { margin-block-start: .9rem; text-align: center; color: #8592a7; font-size: .84rem; }
 @media (max-width: 64rem) {
   .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(17rem, .75fr); gap: 2.5rem; }
@@ -1468,24 +1432,6 @@ html[dir='rtl'] .footer-shell .footer-nav a:hover, html[dir='rtl'] .footer-shell
 .footer-shell .footer-social-links svg { width: 1.05rem; height: 1.05rem; flex: none; color: #8fb6f5; transition: color .2s ease; }
 .footer-shell .footer-social-links a:hover svg { color: var(--color-orange); }
 .footer-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-block-start: clamp(2rem, 4vw, 3rem); padding-block-start: 1.4rem; border-block-start: 1px solid rgb(148 163 184 / 16%); color: #8592a7; font-size: .84rem; }
-.footer-wordmark { margin-block-start: clamp(.75rem, 2vw, 1.5rem); overflow: hidden; text-align: center; user-select: none; pointer-events: none; }
-.footer-wordmark span {
-  display: block;
-  white-space: nowrap;
-  direction: ltr;
-  font-family: 'Manrope', 'Segoe UI', sans-serif;
-  font-weight: 800;
-  font-size: clamp(2.4rem, 11vw, 9.25rem);
-  font-size: 11.9cqw;
-  line-height: .98;
-  letter-spacing: -.035em;
-  background: linear-gradient(92deg, #1e40af 0%, #2563eb 22%, #60a5fa 46%, #f97316 80%, #fdba74 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-mask-image: linear-gradient(to bottom, black 58%, rgb(0 0 0 / 38%) 100%);
-  mask-image: linear-gradient(to bottom, black 58%, rgb(0 0 0 / 38%) 100%);
-}
 @media (max-width: 64rem) {
   .footer-shell .footer-main { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .footer-shell .footer-brand { grid-column: 1 / -1; }
@@ -1504,129 +1450,35 @@ html[dir='rtl'] .footer-shell .footer-nav a:hover, html[dir='rtl'] .footer-shell
   .footer-availability-dot { animation: none; }
   .footer-shell .footer-nav a { transition: none; }
   .footer-shell .footer-nav a:hover { transform: none; }
-  .footer-wordmark span { animation: none; transition: none; }
-  .footer-wordmark:hover span { transform: none; letter-spacing: -.035em; filter: none; }
 }
 
-/* Footer wordmark animation v2 (23 Dec 2026): unmistakable shine + hover wave.
-   Appended last on purpose: an earlier duplicate footer block overrode the
-   shine layers and set pointer-events:none, so hover never fired. */
-.footer-wordmark { --mx: 50%; --my: 50%; position: relative; pointer-events: auto; cursor: default; }
-.footer-wordmark::before {
-  content: ''; position: absolute; inset: -12% 0; pointer-events: none;
-  background: radial-gradient(20rem 9rem at var(--mx) var(--my), rgb(96 165 250 / 42%), rgb(249 115 22 / 20%) 46%, transparent 72%);
-  filter: blur(22px); opacity: 0; transition: opacity .45s ease;
-}
-.footer-wordmark:hover::before { opacity: 1; }
+/* Footer wordmark (rebuilt 23 Dec 2026): ONE element, no per-letter spans,
+   no filters, no duplicate layers. Shine is a background layer clipped to
+   the glyphs by background-clip:text; hover moves the whole word only. */
+.footer-wordmark { margin-block-start: clamp(1.5rem, 3vw, 2.5rem); padding-block-start: 1.4rem; border-block-start: 1px solid rgb(148 163 184 / 16%); overflow: visible; text-align: center; user-select: none; }
 .footer-wordmark-text {
-  position: relative; display: flex; justify-content: center; direction: ltr;
+  display: block; direction: ltr; white-space: nowrap;
   font-family: 'Manrope', 'Segoe UI', sans-serif; font-weight: 800;
-  font-size: clamp(2.4rem, 11vw, 9.25rem); font-size: 11.9cqw;
-  line-height: .98; letter-spacing: -.035em; white-space: nowrap;
-  -webkit-mask-image: linear-gradient(to bottom, black 62%, rgb(0 0 0 / 45%) 100%);
-  mask-image: linear-gradient(to bottom, black 62%, rgb(0 0 0 / 45%) 100%);
-}
-.footer-wordmark .footer-letter {
-  display: inline-block; color: transparent;
-  background-image:
-    linear-gradient(105deg, transparent 34%, rgb(255 255 255 / 95%) 48%, rgb(191 219 254 / 95%) 53%, transparent 66%),
-    linear-gradient(92deg, #1d4ed8 0%, #2563eb 20%, #38bdf8 42%, #f97316 78%, #fdba74 100%);
-  background-size: 260% 100%, 1300% 100%;
-  background-repeat: no-repeat;
-  -webkit-background-clip: text; background-clip: text;
-  animation: footer-letter-shine 3.8s ease-in-out infinite;
-  animation-delay: calc(var(--i) * .13s);
-  will-change: transform, background-position;
-}
-@keyframes footer-letter-shine {
-  0% { background-position: 190% 0, calc(var(--i) * 8.333%) 0; }
-  42% { background-position: -90% 0, calc(var(--i) * 8.333% + 2.5%) 0; }
-  58%, 100% { background-position: -90% 0, calc(var(--i) * 8.333%) 0; }
-}
-.footer-wordmark:hover .footer-letter {
-  animation:
-    footer-letter-wave 1.05s cubic-bezier(.34,1.56,.64,1) infinite,
-    footer-letter-shine 1.7s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 55ms), calc(var(--i) * .07s);
-  filter: drop-shadow(0 12px 26px rgb(37 99 235 / 50%)) drop-shadow(0 5px 16px rgb(249 115 22 / 40%));
-}
-@keyframes footer-letter-wave {
-  0%, 100% { transform: translateY(0) scale(1); }
-  38% { transform: translateY(-.09em) scale(1.07); }
-  68% { transform: translateY(.015em) scale(1.01); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .footer-wordmark .footer-letter,
-  .footer-wordmark:hover .footer-letter { animation: none; transform: none; filter: none; }
-  .footer-wordmark::before { display: none; }
-}
-
-/* Footer wordmark v3 (23 Dec 2026): clean fix after Ahmed's screenshots.
-   Root cause of the ugly v2: the legacy `.footer-wordmark span` rules also
-   matched every letter span (block display, 11.9cqw each, mask, background),
-   producing blue blocks, clipped first/last letters and hover rectangles.
-   v3 resets letters fully: shine lives only inside glyphs via
-   background-clip:text, no per-letter boxes, no glow panel, font sized to
-   fit the shell with breathing room at every width. */
-.footer-wordmark { overflow: visible; padding-inline: .35rem; }
-.footer-wordmark::before { content: none; display: none; }
-.footer-wordmark-text {
-  display: flex; justify-content: center; direction: ltr;
   font-size: clamp(1.9rem, 9vw, 8rem); font-size: 9.7cqw;
-  line-height: 1.08; letter-spacing: -.02em; white-space: nowrap;
-  padding-block: .06em; overflow: visible;
-  background: none;
-  -webkit-mask-image: none; mask-image: none;
-  animation: none; transition: none; filter: none; transform: none;
-}
-.footer-wordmark .footer-letter {
-  display: inline-block; font-size: inherit; line-height: inherit;
-  padding-inline: .012em; margin-inline: -.012em;
-  color: transparent; background-color: transparent;
+  line-height: 1.08; letter-spacing: -.02em; padding-inline: .1em;
+  color: transparent; -webkit-text-fill-color: transparent;
   background-image:
-    linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 70%) 50%, transparent 60%),
+    linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 75%) 50%, transparent 58%),
     linear-gradient(92deg, #1d4ed8 0%, #2563eb 20%, #38bdf8 42%, #f97316 78%, #fdba74 100%);
-  background-size: 260% 100%, 1300% 100%;
+  background-size: 250% 100%, 100% 100%;
+  background-position: 160% 0, 0 0;
   background-repeat: no-repeat;
   -webkit-background-clip: text; background-clip: text;
-  -webkit-mask-image: none; mask-image: none;
-  animation: footer-letter-shine 4.6s ease-in-out infinite;
-  animation-delay: calc(var(--i) * .14s);
-  transition: none; filter: none; will-change: auto;
+  animation: footer-wordmark-shine 4.6s ease-in-out infinite;
+  transition: transform .6s cubic-bezier(.22,1,.36,1);
+  will-change: transform;
 }
-.footer-wordmark:hover .footer-wordmark-text { letter-spacing: -.02em; transform: none; filter: none; animation: none; }
-.footer-wordmark:hover .footer-letter {
-  animation:
-    footer-letter-wave-soft 1.15s ease-in-out infinite,
-    footer-letter-shine 2.4s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 60ms), calc(var(--i) * .08s);
-  filter: drop-shadow(0 5px 14px rgb(56 130 246 / 22%));
+@keyframes footer-wordmark-shine {
+  0%, 25% { background-position: 160% 0, 0 0; }
+  65%, 100% { background-position: -60% 0, 0 0; }
 }
-@keyframes footer-letter-wave-soft {
-  0%, 100% { transform: translateY(0); }
-  40% { transform: translateY(-.045em); }
-  70% { transform: translateY(.01em); }
-}
+.footer-wordmark:hover .footer-wordmark-text { transform: translateY(-.04em) scale(1.008); animation-duration: 1.8s; }
 @media (prefers-reduced-motion: reduce) {
-  .footer-wordmark .footer-letter,
-  .footer-wordmark:hover .footer-letter { animation: none; transform: none; filter: none; }
-}
-
-/* Footer wordmark v4 (23 Dec 2026): first-letter hover fix only.
-   Ahmed's screenshot: on hover only the first "A" broke, showing a solid
-   blue duplicate block behind the glyph, while the rest of the word and
-   animation were fine. Cause: the hover drop-shadow filter on a
-   background-clip:text glyph makes Chrome paint the letter's background
-   across its whole box instead of clipping it to the glyph; it is only
-   visible on the first letter because its gradient slice is the solid
-   dark-blue end. Fix targets the first letter alone: no filter on hover,
-   clip/fill reasserted, legacy hover letter-spacing neutralised. Every
-   other letter keeps the exact v3 shine, wave and glow. */
-.footer-wordmark:hover .footer-letter:first-child {
-  filter: none;
-  letter-spacing: inherit;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  -webkit-background-clip: text;
-  background-clip: text;
+  .footer-wordmark-text { animation: none; transition: none; }
+  .footer-wordmark:hover .footer-wordmark-text { transform: none; }
 }
