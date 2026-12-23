@@ -36,6 +36,7 @@ const copy = locale === 'ar'
         { value: '71', label: 'بوست على Instagram' },
         { value: '714 · 1,179', label: 'لايك وحفظ لأقوى بوست TikTok عن 8 أدوات Web وSEO' },
       ],
+      searchTitle: 'البراند ظاهر في أول نتائج Google', searchBody: 'لقطة حقيقية من بحث Google: صفحة Ahmed.Tech.eg على Facebook وحساب @ahmed.tech.eg على Instagram ظاهرين في أول النتائج، يعني البراند بقى له حضور بحثي حقيقي.', searchAlt: 'نتائج بحث Google تظهر Facebook وInstagram لبراند ahmed.tech.eg في أول النتائج',
       platformsTitle: 'المنصات الأربع',
       platformsBody: 'نفس البراند ونفس الهوية على كل منصة، والمحتوى متظبط على طبيعة كل واحدة.',
       platforms: [
@@ -79,6 +80,7 @@ const copy = locale === 'ar'
         { value: '71', label: 'posts on Instagram' },
         { value: '714 · 1,179', label: 'likes and saves on the top TikTok post: 8 Web & SEO tools' },
       ],
+      searchTitle: 'The brand shows up in the first Google results', searchBody: 'A real Google search screenshot: the Ahmed.Tech.eg Facebook page and the @ahmed.tech.eg Instagram account appear in the first results, proof the brand has real search visibility.', searchAlt: 'Google search results showing the ahmed.tech.eg Facebook page and Instagram account in the first results',
       platformsTitle: 'The four platforms',
       platformsBody: 'One brand, one identity on every platform, with the content shaped to fit each one.',
       platforms: [
@@ -114,6 +116,7 @@ const icons: Record<string, string> = {
 };
 
 const gallery = [
+  { src: '/images/brand/google-search.webp', w: 900, h: 327, href: site.social.facebook, external: true, tag: 'Google Search', title: locale === 'ar' ? 'في أول نتائج Google' : 'In the first Google results', caption: locale === 'ar' ? 'لقطة حقيقية: Facebook وInstagram البراند ظاهرين في أول نتائج البحث' : 'Real screenshot: the brand Facebook and Instagram in the first search results' },
   { src: '/images/brand/tiktok-profile.webp', w: 1000, h: 525, href: site.social.tiktok, external: true, tag: 'TikTok', title: '@ahmed.tech.eg', caption: locale === 'ar' ? 'لقطة حقيقية من بروفايل TikTok: 393 متابع و2,326 لايك وشبكة الفيديوهات' : 'Real screenshot of the TikTok profile: 393 followers, 2,326 likes, and the video grid' },
   { src: '/images/brand/tiktok-8tools.webp', w: 760, h: 1110, href: site.social.tiktok, external: true, tag: 'TikTok', title: locale === 'ar' ? '8 أدوات Web وSEO' : '8 Web & SEO tools', caption: locale === 'ar' ? 'بوست حقيقي: 714 لايك و1,179 حفظ على TikTok' : 'Real post: 714 likes and 1,179 saves on TikTok' },
   { src: '/images/brand/tiktok-design.webp', w: 760, h: 1135, href: site.social.tiktok, external: true, tag: 'TikTok', title: locale === 'ar' ? '8 مواقع إلهام تصميم' : '8 design-inspiration sites', caption: locale === 'ar' ? 'بوست حقيقي: 110 لايك و185 حفظ' : 'Real post: 110 likes and 185 saves' },
@@ -155,10 +158,39 @@ const schema = [
           <a href={`/${locale}/`}>{copy.home}</a><span aria-hidden="true"> / </span>
           <span aria-current="page">{copy.eyebrow}</span>
         </nav>
-        <div class="brand-hero-row">
-          <img class="brand-hero-logo" src="/brand/primary-logo.webp" width="320" height="320" alt="ahmed.tech.eg" />
-          <SectionIntro eyebrow={copy.eyebrow} title={copy.h1} body={copy.intro} titleId="brand-page-title" headingLevel={1} />
+        <div class="brand-hero-row" dir="ltr">
+          <div class="brand-hero-text" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+            <SectionIntro eyebrow={copy.eyebrow} title={copy.h1} body={copy.intro} titleId="brand-page-title" headingLevel={1} />
+          </div>
+          <div class="brand-hero-logo-wrap" aria-hidden="true">
+            <span class="brand-hero-glow"></span>
+            <img class="brand-hero-logo" src="/brand/primary-logo.webp" width="320" height="320" alt="" />
+            <span class="brand-hero-ring"></span>
+          </div>
         </div>
+        <script>
+          import gsap from 'gsap';
+          const wrap = document.querySelector('.brand-hero-logo-wrap');
+          const logo = document.querySelector('.brand-hero-logo');
+          const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (wrap && logo && !reduced) {
+            gsap.fromTo(logo, { scale: .72, rotate: -7, opacity: 0, filter: 'blur(10px)' }, { scale: 1, rotate: 0, opacity: 1, filter: 'blur(0px)', duration: 1.15, ease: 'back.out(1.6)', delay: .12 });
+            gsap.to(logo, { y: -12, rotate: 1.4, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.3 });
+            gsap.to('.brand-hero-ring', { rotate: 360, duration: 26, ease: 'none', repeat: -1 });
+            gsap.to('.brand-hero-glow', { scale: 1.18, opacity: .85, duration: 2.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+            if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+              const rx = gsap.quickTo(wrap, 'rotationX', { duration: .7, ease: 'power3.out' });
+              const ry = gsap.quickTo(wrap, 'rotationY', { duration: .7, ease: 'power3.out' });
+              const hero = wrap.closest('.specialty-hero');
+              hero?.addEventListener('pointermove', (e) => {
+                const r = hero.getBoundingClientRect();
+                ry(((e.clientX - r.left) / r.width - .5) * 16);
+                rx(-((e.clientY - r.top) / r.height - .5) * 12);
+              });
+              hero?.addEventListener('pointerleave', () => { rx(0); ry(0); });
+            }
+          }
+        </script>
         <ul class="brand-links brand-page-links">
           {copy.platforms.map((platform) => (
             <li><a href={platform.href} target="_blank" rel="noopener noreferrer" aria-label={`${platform.name} — ahmed.tech.eg`}>
@@ -185,6 +217,15 @@ const schema = [
             <li data-reveal><strong>{stat.value}</strong><span>{stat.label}</span></li>
           ))}
         </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="brand-search">
+      <div class="container">
+        <SectionIntro eyebrow={copy.eyebrow} title={copy.searchTitle} body={copy.searchBody} titleId="brand-search" />
+        <figure class="brand-search-shot" data-reveal>
+          <img src="/images/brand/google-search.webp" width="900" height="327" alt={copy.searchAlt} loading="lazy" decoding="async" />
+        </figure>
       </div>
     </section>
 
