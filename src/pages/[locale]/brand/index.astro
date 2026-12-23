@@ -1,0 +1,206 @@
+---
+import type { GetStaticPaths } from 'astro';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import SiteHeader from '../../../components/layout/SiteHeader.astro';
+import SiteFooter from '../../../components/layout/SiteFooter.astro';
+import SectionIntro from '../../../components/ui/SectionIntro.astro';
+import { site } from '../../../data/site';
+import type { Locale } from '../../../data/homepage';
+import '../../../styles/specialty.css';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  (['en', 'ar'] as Locale[]).map((locale) => ({ params: { locale } }));
+
+const locale = Astro.params.locale as Locale;
+
+// Verified publicly 23 Dec 2026: TikTok @ahmed.tech.eg bio
+// "WordPress • SEO • Smart Tools", 74 videos, 393 followers, 2,326 likes,
+// linking to this portfolio; LinkedIn ahmed-maher7 shows ~4K followers.
+// Instagram/Facebook public counts were not used: the crawl-visible numbers
+// looked like new-account figures, so no count is claimed for them here.
+const copy = locale === 'ar'
+  ? {
+      metaTitle: 'البراند الشخصي ahmed.tech.eg | أحمد ماهر',
+      metaDescription: 'ahmed.tech.eg هو البراند الشخصي لأحمد ماهر: نشر يومي من أكثر من سنة على TikTok وInstagram وFacebook وLinkedIn عن WordPress وDuda وSEO ومشاريع حقيقية.',
+      eyebrow: 'البراند الشخصي',
+      h1: 'ahmed.tech.eg — نشر يومي من أكثر من سنة.',
+      intro: 'براندي الشخصي الذي أشارك عليه شغلي أول بأول: مشاريع مواقع حقيقية، ونصايح عملية في WordPress وDuda وSEO، وأدوات ذكية تختصر الشغل. أنشر تقريبًا كل يوم من أكثر من سنة على أربع منصات، بسلايدز وكاروسيل وتسجيلات شاشة ومحتوى موشن من تصميمي.',
+      home: 'الرئيسية', skip: 'انتقل إلى المحتوى',
+      follow: 'تابع البراند', contact: 'كلمني لشغل',
+      statsTitle: 'البراند بالأرقام الحقيقية',
+      stats: [
+        { value: 'سنة+', label: 'نشر يومي تقريبًا بدون توقف' },
+        { value: '4', label: 'منصات: TikTok وInstagram وFacebook وLinkedIn' },
+        { value: '74', label: 'فيديو منشور على TikTok' },
+        { value: '4K+', label: 'متابع على LinkedIn' },
+      ],
+      platformsTitle: 'المنصات الأربع',
+      platformsBody: 'نفس البراند ونفس الهوية على كل منصة، والمحتوى متظبط على طبيعة كل واحدة.',
+      platforms: [
+        { name: 'TikTok', handle: '@ahmed.tech.eg', href: site.social.tiktok, body: 'فيديوهات قصيرة: WordPress وSEO وأدوات ذكية، وتسجيلات شاشة من مواقع حقيقية. البايو نفسه بيقولها: WordPress • SEO • Smart Tools، والرابط بيودي للبرتفوليو ده.' },
+        { name: 'Instagram', handle: '@ahmed.tech.eg', href: site.social.instagram, body: 'سلايدز وكاروسيل نصايح، وبوستات مشاريع بهوية بصرية موحدة من تصميمي.' },
+        { name: 'Facebook', handle: 'AhmedTecheg', href: site.social.facebook, body: 'بوستات مشاريع ونصايح عملية للجمهور العربي، بنفس هوية البراند.' },
+        { name: 'LinkedIn', handle: 'ahmed-maher7', href: site.social.linkedin, body: 'الجانب المهني: مشاريع ودراسات حالة وخبرة WordPress وDuda وSEO قدام أصحاب الشغل والعملاء.' },
+      ],
+      pillarsTitle: 'إيه اللي بينشره البراند',
+      pillars: [
+        { title: 'بوستات مشاريع', body: 'مواقع بنيتها أو طورتها، قبل وبعد، ونتائج حقيقية زي درجات PageSpeed.', href: site.social.tiktok },
+        { title: 'نصايح WordPress وDuda', body: 'حلول عملية لمشاكل يومية في البناء والصيانة والأداء، خطوة بخطوة.', href: site.social.instagram },
+        { title: 'SEO تقني', body: 'زحف وفهرسة وسكيما وCore Web Vitals، بشرح بسيط ينفع يتطبق فورًا.', href: site.social.linkedin },
+        { title: 'موشن وهوية', body: 'لوجو البراند وحركته وتصميمات البوستات، كلها شغلي من الصفر.', href: site.social.facebook },
+      ],
+      whyTitle: 'ليه ده يفرق لصاحب شغل أو عميل',
+      why: [
+        'انضباط يومي مثبت: النشر كل يوم لأكثر من سنة هو نفس الانضباط اللي بيخلي موقعك محدث ومتابع.',
+        'كتابة وتصميم محتوى: سلايدز وكاروسيل وفيديوهات قصيرة من إنتاجي، مش مجرد تنفيذ تقني.',
+        'فهم سوشيال ميديا عملي: براند اتبنى من الصفر على أربع منصات بهوية موحدة.',
+        'شفافية: الشغل معروض علنًا أول بأول، تقدر تشوف مستوايا قبل ما تكلمني.',
+      ],
+      ctaTitle: 'تابع الشغل، أو خلينا نشتغل مع بعض',
+      ctaBody: 'متاح لشغل ريموت بدوام كامل من القاهرة، بيغطي ساعات أمريكا وأوروبا والخليج، وأبدأ فورًا.',
+    }
+  : {
+      metaTitle: 'Personal Brand ahmed.tech.eg | Ahmed Maher',
+      metaDescription: 'ahmed.tech.eg is Ahmed Maher\'s personal brand: publishing daily for over a year on TikTok, Instagram, Facebook, and LinkedIn about WordPress, Duda, SEO, and real projects.',
+      eyebrow: 'Personal Brand',
+      h1: 'ahmed.tech.eg — publishing daily for over a year.',
+      intro: 'My personal brand, where I share the work as it happens: real website projects, practical WordPress, Duda, and SEO tips, and smart tools that save hours. I publish almost every day, for over a year now, across four platforms — slides, carousels, screen recordings, and motion content I design myself.',
+      home: 'Home', skip: 'Skip to content',
+      follow: 'Follow the brand', contact: 'Talk to me about work',
+      statsTitle: 'The brand in real numbers',
+      stats: [
+        { value: '1+ year', label: 'of almost-daily publishing without stopping' },
+        { value: '4', label: 'platforms: TikTok, Instagram, Facebook, LinkedIn' },
+        { value: '74', label: 'videos published on TikTok' },
+        { value: '4K+', label: 'followers on LinkedIn' },
+      ],
+      platformsTitle: 'The four platforms',
+      platformsBody: 'One brand, one identity on every platform, with the content shaped to fit each one.',
+      platforms: [
+        { name: 'TikTok', handle: '@ahmed.tech.eg', href: site.social.tiktok, body: 'Short videos on WordPress, SEO, and smart tools, plus screen recordings from real websites. The bio says it plainly: WordPress • SEO • Smart Tools, linking back to this portfolio.' },
+        { name: 'Instagram', handle: '@ahmed.tech.eg', href: site.social.instagram, body: 'Tip slides and carousels, and project posts in a consistent visual identity I design.' },
+        { name: 'Facebook', handle: 'AhmedTecheg', href: site.social.facebook, body: 'Project posts and practical tips for an Arabic-speaking audience, in the same brand identity.' },
+        { name: 'LinkedIn', handle: 'ahmed-maher7', href: site.social.linkedin, body: 'The professional side: projects, case studies, and WordPress, Duda, and SEO experience in front of employers and clients.' },
+      ],
+      pillarsTitle: 'What the brand publishes',
+      pillars: [
+        { title: 'Project posts', body: 'Websites I built or improved, before and after, with real results like PageSpeed scores.', href: site.social.tiktok },
+        { title: 'WordPress & Duda tips', body: 'Practical fixes for everyday build, maintenance, and performance problems, step by step.', href: site.social.instagram },
+        { title: 'Technical SEO', body: 'Crawling, indexing, schema, and Core Web Vitals, explained simply enough to apply at once.', href: site.social.linkedin },
+        { title: 'Motion & identity', body: 'The brand logo, its motion, and every post design — my own work from scratch.', href: site.social.facebook },
+      ],
+      whyTitle: 'Why this matters to an employer or client',
+      why: [
+        'Proven daily discipline: publishing every day for over a year is the same discipline that keeps your site updated and looked after.',
+        'Content writing and design: slides, carousels, and short videos I produce myself, not just technical execution.',
+        'Hands-on social media understanding: a brand built from zero across four platforms with one identity.',
+        'Transparency: the work is public as it happens, so you can judge the level before you ever message me.',
+      ],
+      ctaTitle: 'Follow the work, or let us work together',
+      ctaBody: 'Available for full-time remote work from Cairo, covering US, EU, and Gulf hours. Start immediately.',
+    };
+
+const icons: Record<string, string> = {
+  TikTok: '<path fill="currentColor" d="M16.6 2h-3.4v13.5a3 3 0 1 1-2.6-3V9a6.4 6.4 0 1 0 6 6.4V8.5a8.2 8.2 0 0 0 4.8 1.6V6.7A4.8 4.8 0 0 1 16.6 2Z"/>',
+  Instagram: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.6" r="1.2" fill="currentColor"/>',
+  Facebook: '<path fill="currentColor" d="M13.7 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5H17V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.8V13h2.7v8h3.2Z"/>',
+  LinkedIn: '<path fill="currentColor" d="M5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3.4v11.5H3.5V9Zm5.5 0h3.3v1.6h.1c.5-.9 1.6-2 3.5-2 3.7 0 4.4 2.4 4.4 5.5v6.4h-3.5v-5.7c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v5.8H9V9Z"/>',
+};
+
+const schema = [
+  {
+    '@type': 'Brand',
+    name: 'ahmed.tech.eg',
+    description: copy.metaDescription,
+    url: `https://ahmed-tech-eg-portfolio.pages.dev/${locale}/brand/`,
+    logo: 'https://ahmed-tech-eg-portfolio.pages.dev/brand/primary-logo.webp',
+    sameAs: [site.social.tiktok, site.social.instagram, site.social.facebook, site.social.linkedin],
+    founder: { '@type': 'Person', name: 'Ahmed Maher' },
+  },
+];
+---
+<SiteLayout title={copy.metaTitle} description={copy.metaDescription} locale={locale} path="/brand/" schema={schema}>
+  <a class="skip-link" href="#main-content">{copy.skip}</a>
+  <SiteHeader locale={locale} activePath="/brand/" />
+  <main id="main-content" class="specialty-page brand-page">
+    <section class="section specialty-hero" aria-labelledby="brand-page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={`/${locale}/`}>{copy.home}</a><span aria-hidden="true"> / </span>
+          <span aria-current="page">{copy.eyebrow}</span>
+        </nav>
+        <div class="brand-hero-row">
+          <img class="brand-hero-logo" src="/brand/primary-logo.webp" width="320" height="320" alt="ahmed.tech.eg" />
+          <SectionIntro eyebrow={copy.eyebrow} title={copy.h1} body={copy.intro} titleId="brand-page-title" headingLevel={1} />
+        </div>
+        <ul class="brand-links brand-page-links">
+          {copy.platforms.map((platform) => (
+            <li><a href={platform.href} target="_blank" rel="noopener noreferrer" aria-label={`${platform.name} — ahmed.tech.eg`}>
+              <span class="brand-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[platform.name]} /></span>
+              <span class="brand-link-text"><strong>{platform.name}</strong><small dir="ltr">{platform.handle}</small></span>
+              <span class="brand-link-arrow" aria-hidden="true">↗</span>
+            </a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="brand-stats">
+      <div class="container">
+        <SectionIntro eyebrow={copy.eyebrow} title={copy.statsTitle} titleId="brand-stats" />
+        <ul class="brand-stats">
+          {copy.stats.map((stat) => (
+            <li data-reveal><strong>{stat.value}</strong><span>{stat.label}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="brand-platforms">
+      <div class="container">
+        <SectionIntro eyebrow={copy.eyebrow} title={copy.platformsTitle} body={copy.platformsBody} titleId="brand-platforms" />
+        <div class="brand-platform-grid">
+          {copy.platforms.map((platform) => (
+            <article class="brand-platform-card" data-reveal>
+              <h3>
+                <span class="brand-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[platform.name]} /></span>
+                {platform.name} <small dir="ltr">{platform.handle}</small>
+              </h3>
+              <p>{platform.body}</p>
+              <a class="text-link" href={platform.href} target="_blank" rel="noopener noreferrer">{copy.follow}<span aria-hidden="true"> ↗</span></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="brand-pillars">
+      <div class="container">
+        <SectionIntro eyebrow={copy.eyebrow} title={copy.pillarsTitle} titleId="brand-pillars" />
+        <div class="brand-platform-grid">
+          {copy.pillars.map((pillar) => (
+            <article class="brand-platform-card" data-reveal>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.body}</p>
+              <a class="text-link" href={pillar.href} target="_blank" rel="noopener noreferrer">{copy.follow}<span aria-hidden="true"> ↗</span></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="brand-why">
+      <div class="container">
+        <SectionIntro eyebrow={copy.eyebrow} title={copy.whyTitle} titleId="brand-why" />
+        <ul class="specialty-deliverables">
+          {copy.why.map((item) => <li data-reveal>{item}</li>)}
+        </ul>
+        <div class="case-contact specialty-cta">
+          <div><h2>{copy.ctaTitle}</h2><p>{copy.ctaBody}</p></div>
+          <a class="button button-primary" href={`/${locale}/contact/`}>{copy.contact}<span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <SiteFooter locale={locale} />
+</SiteLayout>

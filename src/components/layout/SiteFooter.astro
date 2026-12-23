@@ -15,7 +15,7 @@ const privacyLabel = locale === 'ar' ? 'إشعار الخصوصية' : 'Privacy 
       <p>{site.slogan[locale]}</p>
     </div>
     <nav class="footer-nav" aria-label={locale === 'ar' ? 'روابط الموقع' : 'Site links'}>
-      <a href={`/${locale}/`}>{copy.home}</a><a href={`/${locale}/projects/`}>{copy.work}</a><a href={`/${locale}/services/`}>{copy.services}</a><a href={`/${locale}/about/`}>{copy.about}</a><a href={`/${locale}/contact/`}>{copy.contact}</a><a href={`/${locale}/privacy/`}>{privacyLabel}</a>
+      <a href={`/${locale}/`}>{copy.home}</a><a href={`/${locale}/projects/`}>{copy.work}</a><a href={`/${locale}/services/`}>{copy.services}</a><a href={`/${locale}/about/`}>{copy.about}</a><a href={`/${locale}/contact/`}>{copy.contact}</a><a href={`/${locale}/brand/`}>{locale === 'ar' ? 'البراند الشخصي' : 'Personal Brand'}</a><a href={`/${locale}/privacy/`}>{privacyLabel}</a>
     </nav>
     <nav class="footer-nav footer-specialties" aria-label={locale === 'ar' ? 'صفحات التخصص' : 'Specialty pages'}>
       <a href={`/${locale}/duda-developer/`}>{locale === 'ar' ? 'مطور Duda' : 'Duda Developer'}</a><a href={`/${locale}/wordpress-maintenance/`}>{locale === 'ar' ? 'صيانة WordPress' : 'WordPress Maintenance'}</a><a href={`/${locale}/bilingual-rtl-websites/`}>{locale === 'ar' ? 'مواقع عربي/إنجليزي RTL' : 'Bilingual RTL Websites'}</a><a href={`/${locale}/technical-seo/`}>{locale === 'ar' ? 'SEO تقني' : 'Technical SEO'}</a>

@@ -19,3 +19,19 @@
 .specialty-related a:hover { transform: translateY(-2px); border-color: rgb(251 146 60 / 70%); }
 .specialty-cta { margin-block-start: 1rem; }
 @media (prefers-reduced-motion: reduce) { .specialty-related a { transition: none; } .specialty-related a:hover { transform: none; } }
+
+/* Personal brand page */
+.brand-hero-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; }
+.brand-hero-logo { inline-size: clamp(6rem, 14vw, 9rem); block-size: auto; border-radius: 1.4rem; }
+.brand-page-links { margin-block-start: 1.6rem; }
+.brand-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.brand-stats li { display: grid; gap: .35rem; padding: 1.2rem; border: 1px solid rgb(96 165 250 / 18%); border-radius: var(--radius-panel, 1rem); background: rgb(37 99 235 / 6%); }
+.brand-stats strong { font-size: 1.9rem; line-height: 1; }
+.brand-stats span { color: var(--color-text-muted, #94a3b8); line-height: 1.55; }
+.brand-platform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+.brand-platform-card { padding: 1.2rem; border: 1px solid rgb(96 165 250 / 18%); border-radius: var(--radius-panel, 1rem); background: rgb(37 99 235 / 5%); transition: transform .3s ease, border-color .3s ease; }
+.brand-platform-card:hover { transform: translateY(-4px); border-color: rgb(251 146 60 / 45%); }
+.brand-platform-card h3 { display: flex; align-items: center; gap: .55rem; margin: 0 0 .6rem; }
+.brand-platform-card h3 small { color: var(--color-text-muted, #94a3b8); font-size: .78rem; font-weight: 600; }
+.brand-platform-card p { margin: 0 0 .9rem; color: var(--color-text-muted, #94a3b8); line-height: 1.65; }
+@media (prefers-reduced-motion: reduce) { .brand-platform-card { transition: none; } .brand-platform-card:hover { transform: none; } }

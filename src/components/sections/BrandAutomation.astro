@@ -30,7 +30,7 @@ const copy = locale === 'ar'
       autoBody: 'أربط الأدوات اليومية بمسارات n8n وZapier لتقليل الشغل اليدوي المتكرر: تنبيهات، تقارير مجدولة، وتسجيل بيانات النماذج. دي لقطات حقيقية من مسارات بنيتها.',
       autoCta: 'ناقش أتمتة لشغلك',
       brandEyebrow: 'البراند الشخصي', brandTitle: 'ahmed.tech.eg — نشر يومي من أكثر من سنة.',
-      brandChips: ['نشر يومي', '4 منصات', 'منشورات مشاريع', 'نصايح WordPress وDuda وSEO'],
+      brandChips: ['نشر يومي', '4 منصات', 'منشورات مشاريع', 'نصايح WordPress وDuda وSEO'], brandExplore: 'اكتشف البراند',
       brandBody: 'أنشر تقريبًا كل يوم من أكثر من سنة على TikTok وInstagram وFacebook وLinkedIn: مشاريع ونصايح عملية في WordPress وDuda وSEO. تابع الشغل أول بأول.',
     }
   : {
@@ -38,7 +38,7 @@ const copy = locale === 'ar'
       autoBody: 'I connect everyday tools with n8n and Zapier to cut repetitive manual work: notifications, scheduled reports, and form-data logging. These are real screenshots from workflows I built.',
       autoCta: 'Discuss an automation',
       brandEyebrow: 'Personal Brand', brandTitle: 'ahmed.tech.eg — publishing daily for over a year.',
-      brandChips: ['Daily publishing', '4 platforms', 'Project posts', 'WordPress, Duda & SEO tips'],
+      brandChips: ['Daily publishing', '4 platforms', 'Project posts', 'WordPress, Duda & SEO tips'], brandExplore: 'Explore the brand',
       brandBody: 'I publish almost every day, for over a year now, on TikTok, Instagram, Facebook, and LinkedIn: project posts and practical WordPress, Duda, and SEO tips. Follow the work as it happens.',
     };
 
@@ -78,6 +78,7 @@ const brandLinks = [
       <h2 id="brand-title">{copy.brandTitle}</h2>
       <p class="section-lede">{copy.brandBody}</p>
       <ul class="brand-chips">{copy.brandChips.map((chip) => <li>{chip}</li>)}</ul>
+      <p class="automation-cta"><a class="button button-secondary" href={`/${locale}/brand/`}>{copy.brandExplore}<span aria-hidden="true">↗</span></a></p>
     </div>
     <ul class="brand-links">
       {brandLinks.map((link) => (
