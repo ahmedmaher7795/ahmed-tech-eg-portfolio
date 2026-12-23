@@ -35,3 +35,27 @@
 .brand-platform-card h3 small { color: var(--color-text-muted, #94a3b8); font-size: .78rem; font-weight: 600; }
 .brand-platform-card p { margin: 0 0 .9rem; color: var(--color-text-muted, #94a3b8); line-height: 1.65; }
 @media (prefers-reduced-motion: reduce) { .brand-platform-card { transition: none; } .brand-platform-card:hover { transform: none; } }
+.brand-collage { display: grid; grid-template-columns: 1.1fr 1.6fr; grid-auto-rows: 1fr; gap: 1rem; margin-block-start: 2rem; }
+.brand-collage figure { margin: 0; overflow: hidden; border-radius: var(--radius-panel, 1rem); border: 1px solid rgb(96 165 250 / 20%); }
+.brand-collage img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.brand-collage figure:hover img { transform: scale(1.04); }
+.brand-collage-main { grid-row: span 3; }
+.brand-collage-main img { object-position: center top; }
+@media (max-width: 720px) { .brand-collage { grid-template-columns: 1fr 1fr; } .brand-collage-main { grid-row: span 2; } }
+.brand-platform-visual { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.brand-platform-visual h3, .brand-platform-visual p, .brand-platform-visual .text-link { margin-inline: 1.2rem; }
+.brand-platform-visual h3 { margin-block-start: 1.1rem; }
+.brand-platform-visual .text-link { margin-block-end: 1.2rem; }
+.brand-platform-media { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; }
+.brand-platform-media img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.brand-platform-card:hover .brand-platform-media img { transform: scale(1.06); }
+.brand-platform-stat { position: absolute; inset-block-end: .7rem; inset-inline-start: .7rem; padding: .32rem .65rem; border-radius: 999px; background: rgb(4 10 24 / 78%); color: #fff; font-size: .78rem; font-weight: 700; backdrop-filter: blur(6px); }
+.brand-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+.brand-shot { display: grid; gap: .35rem; padding: .8rem; border: 1px solid rgb(96 165 250 / 18%); border-radius: var(--radius-panel, 1rem); background: rgb(37 99 235 / 5%); text-decoration: none; color: inherit; transition: transform .3s ease, border-color .3s ease; }
+.brand-shot:hover { transform: translateY(-4px); border-color: rgb(251 146 60 / 45%); }
+.brand-shot-media { display: block; overflow: hidden; border-radius: .7rem; aspect-ratio: 16 / 10; background: rgb(4 10 24 / 40%); }
+.brand-shot-media img { inline-size: 100%; block-size: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.brand-shot:hover .brand-shot-media img { transform: scale(1.06); }
+.brand-shot-tag { font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--color-accent, #fb923c); margin-block-start: .4rem; }
+.brand-shot-caption { color: var(--color-text-muted, #94a3b8); font-size: .92rem; line-height: 1.55; }
+@media (prefers-reduced-motion: reduce) { .brand-collage img, .brand-platform-media img, .brand-shot-media img, .brand-shot { transition: none; } .brand-collage figure:hover img, .brand-platform-card:hover .brand-platform-media img, .brand-shot:hover .brand-shot-media img, .brand-shot:hover { transform: none; } }
