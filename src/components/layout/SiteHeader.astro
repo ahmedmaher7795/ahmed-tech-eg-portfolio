@@ -57,16 +57,18 @@ const musicLabel = locale === 'ar' ? 'الموسيقى الخلفية' : 'Backgr
   // slow fade-in. Browsers block this for first-time visitors, so if the
   // attempt is rejected playback starts on their first interaction instead;
   // returning/trusted visitors hear it as soon as the page opens.
-  // Turning it off is remembered and never auto-starts again.
+  // Turning it off stops it for the current page view only; the next
+  // visit attempts autoplay again. No preference is persisted.
   const music = document.querySelector<HTMLAudioElement>('#bg-music');
   const musicButtons = document.querySelectorAll<HTMLButtonElement>('.music-toggle');
   if (music && musicButtons.length) {
     const TARGET_VOLUME = 0.18;
-    const PREF_KEY = 'ahmed-music-pref';
+    // Clear the legacy persisted opt-out so visitors who turned the
+    // music off under the old behavior are not stuck silent forever.
+    try { localStorage.removeItem('ahmed-music-pref'); } catch { /* private mode */ }
     let fadeTimer: number | undefined;
     let resumeOnReturn = false;
-    const pref = () => { try { return localStorage.getItem(PREF_KEY); } catch { return null; } };
-    const setPref = (value: string) => { try { localStorage.setItem(PREF_KEY, value); } catch { /* private mode */ } };
+    let stoppedByUser = false;
     const syncButtons = () => {
       const playing = !music.paused;
       musicButtons.forEach((button) => {
@@ -93,22 +95,20 @@ const musicLabel = locale === 'ar' ? 'الموسيقى الخلفية' : 'Backgr
     const stopMusic = () => { fadeTo(0, 600, () => { music.pause(); syncButtons(); }); };
     musicButtons.forEach((button) => button.addEventListener('click', (event) => {
       event.stopPropagation();
-      if (music.paused) { setPref('on'); startMusic(); } else { setPref('off'); stopMusic(); }
+      if (music.paused) { stoppedByUser = false; startMusic(); } else { stoppedByUser = true; stopMusic(); }
     }));
-    if (pref() !== 'off') {
-      const autoStart = (event: Event) => {
-        if ((event.target as HTMLElement).closest('.music-toggle')) return;
-        document.removeEventListener('pointerdown', autoStart);
-        document.removeEventListener('keydown', autoStart);
-        if (music.paused && pref() !== 'off') startMusic();
-      };
-      document.addEventListener('pointerdown', autoStart);
-      document.addEventListener('keydown', autoStart);
-      // Autoplay attempt on open: succeeds where the browser allows it
-      // (returning/trusted visitors); if blocked, the first-interaction
-      // listeners above remain as the fallback.
-      startMusic();
-    }
+    const autoStart = (event: Event) => {
+      if ((event.target as HTMLElement).closest('.music-toggle')) return;
+      document.removeEventListener('pointerdown', autoStart);
+      document.removeEventListener('keydown', autoStart);
+      if (music.paused && !stoppedByUser) startMusic();
+    };
+    document.addEventListener('pointerdown', autoStart);
+    document.addEventListener('keydown', autoStart);
+    // Autoplay attempt on open, every visit: succeeds where the browser
+    // allows it (returning/trusted visitors); if blocked, the
+    // first-interaction listeners above remain as the fallback.
+    startMusic();
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         resumeOnReturn = !music.paused;
