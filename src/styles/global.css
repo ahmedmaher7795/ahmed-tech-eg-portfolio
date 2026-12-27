@@ -1488,6 +1488,10 @@ html[dir='rtl'] .footer-shell .footer-nav a:hover, html[dir='rtl'] .footer-shell
    playing, muted state is flat and dimmed. */
 .music-toggle { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; height: 2.75rem; flex: none; padding: 0 .8rem; border: var(--border-width) solid var(--color-border); border-radius: 999px; background: var(--color-surface-primary); color: #94a3b8; cursor: pointer; transition: color .2s ease, border-color .2s ease, background-color .2s ease; }
 .music-toggle:hover { color: #fff; border-color: rgb(251 146 60 / 55%); }
+/* Logical margins keep a visible gap between the desktop pill and the nav
+   links in both LTR and RTL (in RTL it otherwise sat flush against
+   "نبذة عني"). Mobile pill is separate and unaffected. */
+.header-actions .music-toggle { margin-inline: .35rem; }
 .music-toggle--mobile { display: none; }
 .music-state { font-size: .6875rem; font-weight: 700; letter-spacing: .08em; line-height: 1; min-width: 1.7em; text-align: center; direction: ltr; }
 .music-bars { display: flex; align-items: flex-end; gap: 2px; height: 14px; direction: ltr; }

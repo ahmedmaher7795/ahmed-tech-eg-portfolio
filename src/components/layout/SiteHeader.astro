@@ -53,8 +53,10 @@ const musicLabel = locale === 'ar' ? 'الموسيقى الخلفية' : 'Backgr
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { closeMenu(); menuButton.focus(); } });
     window.matchMedia('(min-width: 48rem)').addEventListener('change', closeMenu);
   }
-  // Background music: browsers block autoplay with sound, so playback starts
-  // on the visitor's first interaction at low volume with a slow fade-in.
+  // Background music: attempt autoplay on page load at low volume with a
+  // slow fade-in. Browsers block this for first-time visitors, so if the
+  // attempt is rejected playback starts on their first interaction instead;
+  // returning/trusted visitors hear it as soon as the page opens.
   // Turning it off is remembered and never auto-starts again.
   const music = document.querySelector<HTMLAudioElement>('#bg-music');
   const musicButtons = document.querySelectorAll<HTMLButtonElement>('.music-toggle');
@@ -102,6 +104,10 @@ const musicLabel = locale === 'ar' ? 'الموسيقى الخلفية' : 'Backgr
       };
       document.addEventListener('pointerdown', autoStart);
       document.addEventListener('keydown', autoStart);
+      // Autoplay attempt on open: succeeds where the browser allows it
+      // (returning/trusted visitors); if blocked, the first-interaction
+      // listeners above remain as the fallback.
+      startMusic();
     }
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
