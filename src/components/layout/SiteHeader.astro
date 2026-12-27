@@ -22,14 +22,14 @@ const musicLabel = locale === 'ar' ? 'الموسيقى الخلفية' : 'Backgr
       <img src="/brand/icon-only.png" width="160" height="160" alt="" />
       <span>{site.brand}</span>
     </a>
-    <button class="music-toggle music-toggle--mobile" type="button" aria-pressed="false" aria-label={musicLabel} title={musicLabel}><span class="music-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span></button>
+    <button class="music-toggle music-toggle--mobile" type="button" aria-pressed="false" aria-label={musicLabel} title={musicLabel}><span class="music-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="music-state" aria-hidden="true">OFF</span></button>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label={locale === 'ar' ? 'فتح القائمة' : 'Open navigation'} data-open-label={locale === 'ar' ? 'فتح القائمة' : 'Open navigation'} data-close-label={locale === 'ar' ? 'إغلاق القائمة' : 'Close navigation'}><span></span><span></span></button>
     <nav class="primary-nav" id="primary-nav" aria-label={locale === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}>
       <div class="nav-links">
         <a href={`/${locale}/`} aria-current={activePath === '/' ? 'page' : undefined}>{copy.home}</a><a href={`/${locale}/projects/`} aria-current={activePath.startsWith('/projects/') ? 'page' : undefined}>{copy.work}</a><span class="nav-dropdown"><a href={`/${locale}/services/`} aria-current={activePath.startsWith('/services/') || isSpecialty ? 'page' : undefined} aria-haspopup="true">{copy.services}<span class="nav-caret" aria-hidden="true">▾</span></a><span class="mega-menu" role="menu" aria-label={copy.services}>{specialtyLinks.map((item) => (<a role="menuitem" href={`/${locale}/${item.slug}/`} aria-current={activePath === `/${item.slug}/` ? 'page' : undefined}>{item.label}<span aria-hidden="true">↗</span></a>))}<a role="menuitem" class="mega-all" href={`/${locale}/services/`}>{locale === 'ar' ? 'كل الخدمات' : 'All services'}<span aria-hidden="true">↗</span></a></span></span><a href={`/${locale}/about/`} aria-current={activePath.startsWith('/about/') ? 'page' : undefined}>{copy.about}</a>
       </div>
       <div class="header-actions">
-        <button class="music-toggle" type="button" aria-pressed="false" aria-label={musicLabel} title={musicLabel}><span class="music-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span></button>
+        <button class="music-toggle" type="button" aria-pressed="false" aria-label={musicLabel} title={musicLabel}><span class="music-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="music-state" aria-hidden="true">OFF</span></button>
         <a class="language-switch" href={switchPath} lang={locale === 'ar' ? 'en' : 'ar'}>{copy.language}</a>
         <a data-track="cv_download" class="nav-cv" href="/cv/Ahmed_Maher_Web_Developer_SEO.pdf" download>{copy.cv}</a>
         <a class="nav-contact" href={`/${locale}/contact/`} aria-current={activePath === '/contact/' ? 'page' : undefined}>{copy.contact}</a>
@@ -70,6 +70,8 @@ const musicLabel = locale === 'ar' ? 'الموسيقى الخلفية' : 'Backgr
       musicButtons.forEach((button) => {
         button.classList.toggle('is-playing', playing);
         button.setAttribute('aria-pressed', String(playing));
+        const stateLabel = button.querySelector('.music-state');
+        if (stateLabel) stateLabel.textContent = playing ? 'ON' : 'OFF';
       });
     };
     const fadeTo = (target: number, duration: number, done?: () => void) => {
