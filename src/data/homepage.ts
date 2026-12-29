@@ -2,8 +2,8 @@ export type Locale = 'en' | 'ar';
 
 export const homeCopy = {
   en: {
-    metaTitle: 'Ahmed Maher | WordPress & Duda Developer + Technical SEO',
-    metaDescription: 'Ahmed Maher, WordPress & Duda developer and technical SEO specialist in Cairo. Bilingual Arabic/English websites, remote across US, EU & Gulf hours.',
+    metaTitle: 'Ahmed Maher | Web Developer - WordPress, Duda & Technical SEO',
+    metaDescription: 'Ahmed Maher is a Web Developer building WordPress, Duda and bilingual Arabic/English websites with technical SEO. 15+ websites built, PageSpeed up to +30%, full-time remote from Cairo.',
     nav: { home: 'Home', work: 'Projects', services: 'Services', about: 'About', contact: 'Contact', cv: 'Download CV', language: 'العربية' },
     hero: {
       availability: 'Available for full-time remote work from Cairo - start immediately - US, EU & Gulf hours',
@@ -68,8 +68,8 @@ export const homeCopy = {
     footer: { home: 'Home', work: 'Projects', services: 'Services', about: 'About', contact: 'Contact', linkedin: 'LinkedIn', github: 'GitHub', facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok', email: 'Email', rights: '© AHMED.TECH.EG' },
   },
   ar: {
-    metaTitle: 'أحمد ماهر | مطور WordPress وDuda ومتخصص SEO تقني',
-    metaDescription: 'أحمد ماهر مطور WordPress وDuda ومتخصص SEO تقني من القاهرة، يبني مواقع ثنائية اللغة عربي/إنجليزي ويعمل عن بُعد بتغطية توقيت أمريكا وأوروبا والخليج.',
+    metaTitle: 'أحمد ماهر | مطور ويب - WordPress وDuda وSEO تقني',
+    metaDescription: 'أحمد ماهر مطور ويب يبني مواقع WordPress وDuda ومواقع ثنائية اللغة عربي/إنجليزي مع SEO تقني. أكثر من 15 موقعًا، وتحسين PageSpeed حتى +30%، عمل كامل عن بُعد من القاهرة.',
     nav: { home: 'الرئيسية', work: 'المشاريع', services: 'الخدمات', about: 'نبذة عني', contact: 'التواصل', cv: 'تحميل السيرة الذاتية', language: 'English' },
     hero: {
       availability: 'متاح لعمل ريموت كامل من القاهرة - بداية فورية - تغطية توقيت أمريكا وأوروبا والخليج',

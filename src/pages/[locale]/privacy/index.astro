@@ -12,7 +12,7 @@ export const getStaticPaths: GetStaticPaths = () =>
 const locale = Astro.params.locale as Locale;
 const copy = locale === 'ar'
   ? {
-      title: 'إشعار الخصوصية | AHMED.TECH.EG',
+      title: 'إشعار الخصوصية | أحمد ماهر',
       description: 'معلومات حول البيانات التي يرسلها الزائر عبر نموذج التواصل وكيفية معالجتها والاحتفاظ بها.',
       skip: 'انتقل إلى المحتوى',
       eyebrow: 'معلومات الموقع',
@@ -34,7 +34,7 @@ const copy = locale === 'ar'
       closing: 'نراجع هذا الإشعار عند تغيّر طريقة عمل الموقع أو خدماته، بما في ذلك عند إضافة أدوات تحليلات.',
     }
   : {
-      title: 'Privacy Notice | AHMED.TECH.EG',
+      title: 'Privacy Notice | Ahmed Maher',
       description: 'Learn what information the portfolio contact form collects, how inquiries are processed, and how long records may be retained.',
       skip: 'Skip to content',
       eyebrow: 'Site information',

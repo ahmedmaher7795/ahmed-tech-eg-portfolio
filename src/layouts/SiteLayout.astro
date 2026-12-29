@@ -7,7 +7,7 @@ import type { Locale } from '../data/homepage';
 import { site } from '../data/site';
 
 interface Props { title: string; description: string; locale: Locale; path: string; ogImage?: string; logoLoader?: boolean; schema?: Record<string, unknown>[] }
-const { title, description, locale, path, ogImage = '/brand/og-image.png', logoLoader = false, schema = [] } = Astro.props;
+const { title, description, locale, path, ogImage = '/brand/og-image.png?v=20261229', logoLoader = false, schema = [] } = Astro.props;
 const absolute = (route: string) => site.url ? new URL(route, `${site.url}/`).href : undefined;
 const crumbNames: Record<string, Record<Locale, string>> = {
   services: { en: 'Services', ar: 'الخدمات' }, projects: { en: 'Projects', ar: 'المشاريع' },
@@ -44,7 +44,7 @@ const fontPreload = locale === 'ar' ? '/fonts/noto-arabic-subset.woff2' : '/font
     <meta name="description" content={description} />
     <meta name="robots" content={site.url ? 'index, follow, max-image-preview:large' : 'noindex, nofollow'} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:site_name" content="Ahmed Maher" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={locale === 'ar' ? 'ar_EG' : 'en_US'} />
@@ -58,6 +58,7 @@ const fontPreload = locale === 'ar' ? '/fonts/noto-arabic-subset.woff2' : '/font
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     {socialImage && <meta name="twitter:image" content={socialImage} />}
+    <meta name="twitter:image:alt" content="Ahmed Maher - Web Developer, WordPress, Duda and Technical SEO" />
     {canonical && <link rel="canonical" href={canonical} />}
     {englishAlternate && <link rel="alternate" hreflang="en" href={englishAlternate} />}
     {arabicAlternate && <link rel="alternate" hreflang="ar" href={arabicAlternate} />}
