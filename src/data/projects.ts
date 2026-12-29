@@ -54,7 +54,7 @@ export const portfolioProjects: PortfolioProject[] = [
     featured: true,
     copy: {
       en: {
-        title: 'Logisty — Logistics & Customs',
+        title: 'Logisty - Logistics & Customs',
         category: 'Client project',
         summary: 'A bilingual WordPress website for a logistics and customs company, with responsive service pages and structured Arabic and English content.',
         challenge: 'Create a coherent digital presence when the project record described no existing logo, visual identity, website, or organized service content.',
@@ -66,7 +66,7 @@ export const portfolioProjects: PortfolioProject[] = [
         results: ['Live bilingual website at logisty.net (12 pages, Arabic and English)', 'PageSpeed desktop: Performance 93, Accessibility 92, Best Practices 100, SEO 92', 'Built from logo to launch: identity, content structure, and service pages'],
       },
       ar: {
-        title: 'لوچيستي — الخدمات اللوجستية والتخليص الجمركي',
+        title: 'لوچيستي - الخدمات اللوجستية والتخليص الجمركي',
         category: 'مشروع لعميل',
         summary: 'موقع ووردبريس ثنائي اللغة لشركة لوجستية، يضم صفحات خدمات متجاوبة ومحتوى منظمًا بالعربية والإنجليزية.',
         challenge: 'إنشاء حضور رقمي متماسك في ظل عدم وجود شعار أو هوية بصرية أو موقع أو محتوى منظم للخدمات وفق سجل المشروع.',
@@ -172,7 +172,7 @@ export const portfolioProjects: PortfolioProject[] = [
     featured: false,
     copy: {
       en: {
-        title: 'Egypt Talent — Job Seeker Funnel',
+        title: 'Egypt Talent - Job Seeker Funnel',
         category: 'WordPress project',
         summary: 'A three-step WordPress experience that guides job seekers from discovering remote opportunities toward a focused next action.',
         challenge: 'Reduce the effort of choosing among job opportunities and give visitors a clearer path from discovery to action.',
@@ -182,7 +182,7 @@ export const portfolioProjects: PortfolioProject[] = [
         technologies: ['WordPress'],
       },
       ar: {
-        title: 'إيجيبت تالنت — مسار الباحثين عن عمل',
+        title: 'إيجيبت تالنت - مسار الباحثين عن عمل',
         category: 'مشروع ووردبريس',
         summary: 'تجربة من ثلاث خطوات على ووردبريس تنقل الباحثين عن عمل من اكتشاف الفرص إلى إجراء تالٍ واضح.',
         challenge: 'تقليل الجهد المطلوب للاختيار بين الفرص، وتوفير مسار أوضح من اكتشاف الوظائف إلى اتخاذ خطوة عملية.',
@@ -243,7 +243,7 @@ export const portfolioProjects: PortfolioProject[] = [
     featured: false,
     copy: {
       en: {
-        title: 'Yara Refaat — SEO Specialist Portfolio',
+        title: 'Yara Refaat - SEO Specialist Portfolio',
         category: 'WordPress portfolio website',
         summary: 'A custom WordPress portfolio for SEO specialist Yara Refaat, presenting her profile, services, selected projects, and contact options across five pages.',
         challenge: 'Bring the specialist’s identity, SEO services, selected work, and contact path together in a clear portfolio structure.',
@@ -254,7 +254,7 @@ export const portfolioProjects: PortfolioProject[] = [
         note: 'Independently delivered by Ahmed from initial setup through launch. No verified traffic, search-ranking, performance, or conversion results were provided.',
       },
       ar: {
-        title: 'يارا رفعت — موقع أخصائية SEO',
+        title: 'يارا رفعت - موقع أخصائية SEO',
         category: 'موقع تعريفي على ووردبريس',
         summary: 'موقع ووردبريس مخصص لأخصائية SEO يارا رفعت، يعرض نبذة عنها وخدماتها ومشاريعها ووسائل التواصل عبر خمس صفحات.',
         challenge: 'جمع هوية الأخصائية وخدمات SEO وأعمالها ومسار التواصل ضمن بنية واضحة وسهلة التصفح.',
@@ -502,7 +502,7 @@ export const portfolioProjects: PortfolioProject[] = [
     featured: false,
     copy: {
       en: {
-        title: 'Yummy Break — Restaurant Website & Identity',
+        title: 'Yummy Break - Restaurant Website & Identity',
         category: 'Student graduation project',
         summary: 'A restaurant graduation project combining a visual identity, responsive WordPress website, digital menu, and WhatsApp ordering flow.',
         challenge: 'Create the restaurant’s digital presence and brand from the beginning, with a menu and ordering experience suited to mobile visitors.',
@@ -512,7 +512,7 @@ export const portfolioProjects: PortfolioProject[] = [
         technologies: ['WordPress', 'WhatsApp links', 'QR ordering support'],
       },
       ar: {
-        title: 'يَمي بريك — موقع وهوية مطعم',
+        title: 'يَمي بريك - موقع وهوية مطعم',
         category: 'مشروع تخرج طلابي',
         summary: 'مشروع تخرج لمطعم يجمع هوية بصرية وموقع ووردبريس متجاوبًا وقائمة رقمية ومسار طلب عبر واتساب.',
         challenge: 'إنشاء الحضور الرقمي والهوية للمطعم من البداية، مع قائمة وتجربة طلب مناسبة لزوار الهاتف.',

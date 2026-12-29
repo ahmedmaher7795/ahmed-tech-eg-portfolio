@@ -6,7 +6,6 @@ export const homeCopy = {
     metaDescription: 'Ahmed Maher is a Web Developer building WordPress, Duda and bilingual Arabic/English websites with technical SEO. 15+ websites built, PageSpeed up to +30%, full-time remote from Cairo.',
     nav: { home: 'Home', work: 'Projects', services: 'Services', about: 'About', contact: 'Contact', cv: 'Download CV', language: 'العربية' },
     hero: {
-      availability: 'Available for full-time remote work from Cairo - start immediately - US, EU & Gulf hours',
       cv: 'Download CV',
       stats: [
         { value: '250+', label: 'live client sites maintained at THE-ICONCEPTS' },
@@ -14,7 +13,6 @@ export const homeCopy = {
         { value: '3+', label: 'years of web & SEO experience' },
         { value: '+30%', label: 'PageSpeed improvement, up to' },
       ],
-      roleLine: 'Ahmed Maher — WordPress & Duda Developer + Technical SEO',
       body: 'Websites That Drive Growth. I build bilingual Arabic/English WordPress and Duda websites from Cairo, remote across US, EU & Gulf hours, with performance and technical SEO built in.',
       primary: 'Discuss Your Project',
       secondary: 'Explore Selected Work',
@@ -25,7 +23,7 @@ export const homeCopy = {
       title: 'Selected projects, clearly presented.',
       intro: 'A selection of website projects, including independent demos and client work.',
       projects: [
-        { slug: 'logisty-logistics-customs-website', type: 'Client project', title: 'Logisty — Logistics & Customs', description: 'A 12-page Arabic-English WordPress website for a logistics and customs company, with responsive service pages and structured business content.', role: 'Independently completed by Ahmed, including hosting, brand identity, logo, design, development, content, SEO, service pages, and contact form.', image: '/images/optimized/projects/Logisty/hero-sec-card.webp', alt: 'Logisty bilingual logistics and customs website homepage', width: 1200, height: 707 },
+        { slug: 'logisty-logistics-customs-website', type: 'Client project', title: 'Logisty - Logistics & Customs', description: 'A 12-page Arabic-English WordPress website for a logistics and customs company, with responsive service pages and structured business content.', role: 'Independently completed by Ahmed, including hosting, brand identity, logo, design, development, content, SEO, service pages, and contact form.', image: '/images/optimized/projects/Logisty/hero-sec-card.webp', alt: 'Logisty bilingual logistics and customs website homepage', width: 1200, height: 707 },
         { slug: 'smilecare-dental-clinic', type: 'Fictional WordPress theme demo', title: 'SmileCare Dental Clinic', description: 'A fictional clinic website theme demo with a custom-coded WordPress experience, a sample appointment-request workflow, and a local rule-based assistant.', image: '/images/optimized/projects/SmileCare%20Dental%20Clinic/homepage-desktop-card.webp', alt: 'SmileCare fictional dental clinic website homepage demo', width: 1200, height: 652 },
         { slug: 'dubai-property-advisor', type: 'Independent demo', title: 'Dubai Property Advisor', description: 'A conversational property-discovery demo built around six fictional Dubai listings and a fixed sample catalog.', image: '/images/optimized/projects/Dubai%20Property%20Advisor/hero-sec-card.webp', alt: 'Dubai Property Advisor demo homepage with a property discovery interface', width: 1119, height: 603 },
       ],
@@ -72,7 +70,6 @@ export const homeCopy = {
     metaDescription: 'أحمد ماهر مطور ويب يبني مواقع WordPress وDuda ومواقع ثنائية اللغة عربي/إنجليزي مع SEO تقني. أكثر من 15 موقعًا، وتحسين PageSpeed حتى +30%، عمل كامل عن بُعد من القاهرة.',
     nav: { home: 'الرئيسية', work: 'المشاريع', services: 'الخدمات', about: 'نبذة عني', contact: 'التواصل', cv: 'تحميل السيرة الذاتية', language: 'English' },
     hero: {
-      availability: 'متاح لعمل ريموت كامل من القاهرة - بداية فورية - تغطية توقيت أمريكا وأوروبا والخليج',
       cv: 'تحميل السيرة الذاتية',
       stats: [
         { value: '250+', label: 'موقع عميل حي تمت صيانته في THE-ICONCEPTS' },
@@ -80,7 +77,6 @@ export const homeCopy = {
         { value: '3+', label: 'سنوات خبرة في المواقع وSEO' },
         { value: '+30%', label: 'تحسين PageSpeed حتى' },
       ],
-      roleLine: 'أحمد ماهر — مطور WordPress وDuda ومتخصص SEO تقني',
       body: 'مواقع تصنع نمو أعمالك. أبني مواقع WordPress وDuda ثنائية اللغة عربي/إنجليزي من القاهرة، عن بُعد بتغطية توقيت أمريكا وأوروبا والخليج، مع أداء وSEO تقني مدمجين.',
       primary: 'ناقش مشروعك',
       secondary: 'استعرض المشاريع المختارة',
@@ -90,7 +86,7 @@ export const homeCopy = {
       eyebrow: 'مشاريع مختارة', title: 'مشاريع مختارة، مع توضيح طبيعة كل مشروع.',
       intro: 'مجموعة مختارة من مشاريع المواقع، تشمل نماذج تجريبية وأعمالًا لعملاء.',
       projects: [
-        { slug: 'logisty-logistics-customs-website', type: 'مشروع لعميل', title: 'لوچيستي — الخدمات اللوجستية والتخليص الجمركي', description: 'موقع ووردبريس من ١٢ صفحة بالعربية والإنجليزية لشركة لوجستية، يضم صفحات خدمات متجاوبة ومحتوى منظمًا للأعمال.', role: 'أنجزه أحمد بشكل مستقل، من الاستضافة والهوية والشعار إلى التصميم والتطوير والمحتوى وSEO وصفحات الخدمات ونموذج التواصل.', image: '/images/optimized/projects/Logisty/hero-sec-card.webp', alt: 'الصفحة الرئيسية لموقع لوچيستي للخدمات اللوجستية والتخليص الجمركي باللغتين', width: 1200, height: 707 },
+        { slug: 'logisty-logistics-customs-website', type: 'مشروع لعميل', title: 'لوچيستي - الخدمات اللوجستية والتخليص الجمركي', description: 'موقع ووردبريس من ١٢ صفحة بالعربية والإنجليزية لشركة لوجستية، يضم صفحات خدمات متجاوبة ومحتوى منظمًا للأعمال.', role: 'أنجزه أحمد بشكل مستقل، من الاستضافة والهوية والشعار إلى التصميم والتطوير والمحتوى وSEO وصفحات الخدمات ونموذج التواصل.', image: '/images/optimized/projects/Logisty/hero-sec-card.webp', alt: 'الصفحة الرئيسية لموقع لوچيستي للخدمات اللوجستية والتخليص الجمركي باللغتين', width: 1200, height: 707 },
         { slug: 'smilecare-dental-clinic', type: 'نموذج تجريبي لقالب ووردبريس', title: 'عيادة سمايل كير لطب الأسنان', description: 'نموذج تجريبي لقالب موقع عيادة خيالية على ووردبريس، يتضمن تجربة مخصصة وبرنامجًا تجريبيًا لطلبات المواعيد ومساعدًا محليًا قائمًا على قواعد ثابتة.', image: '/images/optimized/projects/SmileCare%20Dental%20Clinic/homepage-desktop-card.webp', alt: 'الصفحة الرئيسية التجريبية لموقع عيادة سمايل كير الخيالية', width: 1200, height: 652 },
         { slug: 'dubai-property-advisor', type: 'تجربة مستقلة', title: 'مستشار عقارات دبي', description: 'تجربة تجريبية لاستكشاف العقارات من خلال مستشار محادثة وستة عقارات خيالية ضمن بيانات ثابتة.', image: '/images/optimized/projects/Dubai%20Property%20Advisor/hero-sec-card.webp', alt: 'الصفحة الرئيسية التجريبية لمستشار عقارات دبي وواجهة استكشاف العقارات', width: 1119, height: 603 },
       ],

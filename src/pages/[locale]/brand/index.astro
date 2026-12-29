@@ -23,7 +23,7 @@ const copy = locale === 'ar'
       metaTitle: 'البراند الشخصي ahmed.tech.eg | أحمد ماهر',
       metaDescription: 'ahmed.tech.eg هو البراند الشخصي لأحمد ماهر: نشر يومي من أكثر من سنة على TikTok وInstagram وFacebook وLinkedIn عن WordPress وDuda وSEO ومشاريع حقيقية.',
       eyebrow: 'البراند الشخصي',
-      h1: 'ahmed.tech.eg — نشر يومي من أكثر من سنة.',
+      h1: 'ahmed.tech.eg - نشر يومي من أكثر من سنة.',
       intro: 'براندي الشخصي الذي أشارك عليه شغلي أول بأول: مشاريع مواقع حقيقية، ونصايح عملية في WordPress وDuda وSEO، وأدوات ذكية تختصر الشغل. أنشر تقريبًا كل يوم من أكثر من سنة على أربع منصات، بسلايدز وكاروسيل وتسجيلات شاشة ومحتوى موشن من تصميمي.',
       home: 'الرئيسية', skip: 'انتقل إلى المحتوى',
       follow: 'تابع البراند', contact: 'كلمني لشغل',
@@ -67,8 +67,8 @@ const copy = locale === 'ar'
       metaTitle: 'Personal Brand ahmed.tech.eg | Ahmed Maher',
       metaDescription: 'ahmed.tech.eg is Ahmed Maher\'s personal brand: publishing daily for over a year on TikTok, Instagram, Facebook, and LinkedIn about WordPress, Duda, SEO, and real projects.',
       eyebrow: 'Personal Brand',
-      h1: 'ahmed.tech.eg — publishing daily for over a year.',
-      intro: 'My personal brand, where I share the work as it happens: real website projects, practical WordPress, Duda, and SEO tips, and smart tools that save hours. I publish almost every day, for over a year now, across four platforms — slides, carousels, screen recordings, and motion content I design myself.',
+      h1: 'ahmed.tech.eg - publishing daily for over a year.',
+      intro: 'My personal brand, where I share the work as it happens: real website projects, practical WordPress, Duda, and SEO tips, and smart tools that save hours. I publish almost every day, for over a year now, across four platforms - slides, carousels, screen recordings, and motion content I design myself.',
       home: 'Home', skip: 'Skip to content',
       follow: 'Follow the brand', contact: 'Talk to me about work',
       statsTitle: 'The brand in real numbers',
@@ -94,7 +94,7 @@ const copy = locale === 'ar'
         { title: 'Project posts', body: 'Websites I built or improved, before and after, with real results like PageSpeed scores.', image: '/images/brand/covers-grid-1.webp', href: site.social.tiktok },
         { title: 'WordPress & Duda tips', body: 'Practical fixes for everyday build, maintenance, and performance problems, step by step.', image: '/images/brand/carousel-grid.webp', href: site.social.instagram },
         { title: 'Technical SEO', body: 'Crawling, indexing, schema, and Core Web Vitals, explained simply enough to apply at once.', image: '/images/brand/tiktok-8tools.webp', href: site.social.linkedin },
-        { title: 'Motion & identity', body: 'The brand logo, its motion, and every post design — my own work from scratch.', image: '/images/brand/facebook-cover.webp', href: site.social.facebook },
+        { title: 'Motion & identity', body: 'The brand logo, its motion, and every post design - my own work from scratch.', image: '/images/brand/facebook-cover.webp', href: site.social.facebook },
       ],
       whyTitle: 'Why this matters to an employer or client',
       why: [
@@ -193,7 +193,7 @@ const schema = [
         </script>
         <ul class="brand-links brand-page-links">
           {copy.platforms.map((platform) => (
-            <li><a href={platform.href} target="_blank" rel="noopener noreferrer" aria-label={`${platform.name} — ahmed.tech.eg`}>
+            <li><a href={platform.href} target="_blank" rel="noopener noreferrer" aria-label={`${platform.name} - ahmed.tech.eg`}>
               <span class="brand-link-icon"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[platform.name]} /></span>
               <span class="brand-link-text"><strong>{platform.name}</strong><small dir="ltr">{platform.handle}</small></span>
               <span class="brand-link-arrow" aria-hidden="true">↗</span>
@@ -235,8 +235,8 @@ const schema = [
         <div class="brand-platform-grid">
           {copy.platforms.map((platform) => (
             <article class="brand-platform-card brand-platform-visual" data-reveal>
-              <a class="brand-platform-media" href={platform.href} target="_blank" rel="noopener noreferrer" aria-label={`${platform.name} — ahmed.tech.eg`}>
-                <img src={platform.image} width="1200" height="707" style={platform.name === 'TikTok' ? 'object-position: top' : undefined} alt={`${platform.name} — ahmed.tech.eg`} loading="lazy" decoding="async" />
+              <a class="brand-platform-media" href={platform.href} target="_blank" rel="noopener noreferrer" aria-label={`${platform.name} - ahmed.tech.eg`}>
+                <img src={platform.image} width="1200" height="707" style={platform.name === 'TikTok' ? 'object-position: top' : undefined} alt={`${platform.name} - ahmed.tech.eg`} loading="lazy" decoding="async" />
                 <span class="brand-platform-stat">{platform.stat}</span>
               </a>
               <h3>
@@ -258,7 +258,7 @@ const schema = [
         <div class="brand-gallery">
           {gallery.map((shot) => (
             <a class="brand-shot" href={shot.href} {...(shot.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} data-reveal>
-              <span class="brand-shot-media"><img src={shot.src} width={shot.w} height={shot.h} style={shot.tag === 'TikTok' ? 'object-position: top' : undefined} alt={`${shot.title} — ${shot.caption}`} loading="lazy" decoding="async" /></span>
+              <span class="brand-shot-media"><img src={shot.src} width={shot.w} height={shot.h} style={shot.tag === 'TikTok' ? 'object-position: top' : undefined} alt={`${shot.title} - ${shot.caption}`} loading="lazy" decoding="async" /></span>
               <span class="brand-shot-tag">{shot.tag}</span>
               <strong>{shot.title}</strong>
               <span class="brand-shot-caption">{shot.caption}</span>

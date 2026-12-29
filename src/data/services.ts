@@ -226,7 +226,7 @@ export const relatedProjectsFor = (service: ServiceDefinition, locale: Locale) =
     return [{
       href: `/${locale}/projects/${project.slug}/`,
       image: projectImageUrl(project, project.cardImage),
-      alt: `${copy.title} — ${locale === 'ar' ? 'صورة من المشروع' : 'project screenshot'}`,
+      alt: `${copy.title} - ${locale === 'ar' ? 'صورة من المشروع' : 'project screenshot'}`,
       type: copy.category,
       title: copy.title,
       description: copy.summary,

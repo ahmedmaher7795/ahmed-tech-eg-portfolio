@@ -13,22 +13,20 @@ const sloganSecondLine = sloganWords.slice(2).join(' ');
   <div class="hero-cursor-glow" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="hero-kicker" data-reveal data-hero-sequence="1"><span class="status-dot" aria-hidden="true"></span><span>{copy.availability}</span></p>
-      <p class="eyebrow hero-role-line" data-reveal data-hero-sequence="2">{copy.roleLine}</p>
-      <h1 id="hero-title" aria-label={slogan} data-reveal data-hero-sequence="3">
+      <h1 id="hero-title" aria-label={slogan} data-reveal data-hero-sequence="1">
         <span>{sloganFirstLine}</span>
         <span class="hero-title-accent">{sloganSecondLine}</span>
       </h1>
-      <p class="hero-description" data-reveal data-hero-sequence="4">{copy.body}</p>
-      <div class="hero-actions" data-reveal data-hero-sequence="5">
+      <p class="hero-description" data-reveal data-hero-sequence="2">{copy.body}</p>
+      <div class="hero-actions" data-reveal data-hero-sequence="3">
         <a class="button button-primary" data-magnetic href={site.whatsapp} target="_blank" rel="noopener noreferrer">{copy.primary}<span class="visually-hidden"> (opens WhatsApp in a new tab)</span><span aria-hidden="true">↗</span></a>
         <a class="button button-secondary" href={`/${locale}/#work`}>{copy.secondary}<span aria-hidden="true">↓</span></a>
       </div>
-      <ul class="hero-stats" data-reveal data-hero-sequence="6">
+      <ul class="hero-stats" data-reveal data-hero-sequence="4">
         {copy.stats.map((stat) => <li class="hero-stat-card"><strong data-counter>{stat.value}</strong><span>{stat.label}</span></li>)}
       </ul>
     </div>
-    <figure class="hero-portrait" data-tilt data-reveal data-hero-sequence="4">
+    <figure class="hero-portrait" data-tilt data-reveal data-hero-sequence="2">
       <span class="hero-portrait-backplate" aria-hidden="true"></span>
       <img src="/images/optimized/profile/Ahmed%20Tech%20Portfolio%20Portrait.webp" alt={copy.portraitAlt} width="1119" height="1285" loading="eager" fetchpriority="high" decoding="async" />
     </figure>

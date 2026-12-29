@@ -61,7 +61,7 @@ const copy = locale === 'ar'
       workEyebrow: 'أعمال مختارة',
       workTitle: 'نماذج من العمل الفعلي والتجريبي.',
       workIntro: 'ثلاثة مشاريع توضح اختلاف طبيعة العمل بين مشروع عميل مستقل، ونموذج تقني، وموقع تعريفي لعميلة.',
-      role: ['مشروع عميل — تنفيذ مستقل', 'نموذج تجريبي لقالب WordPress', 'موقع عميلة — تنفيذ مستقل'],
+      role: ['مشروع عميل - تنفيذ مستقل', 'نموذج تجريبي لقالب WordPress', 'موقع عميلة - تنفيذ مستقل'],
       caseStudy: 'اقرأ دراسة الحالة',
       closingEyebrow: 'الخطوة التالية',
       closingTitle: 'العمل الجيد يبدأ بفهم الهدف.',
@@ -139,7 +139,7 @@ const projects = projectOrder.map((slug, index) => {
   return {
     href: `/${locale}/projects/${project.slug}/`,
     image: projectImageUrl(project, project.cardImage),
-    alt: `${projectCopy.title} — ${copy.workEyebrow}`,
+    alt: `${projectCopy.title} - ${copy.workEyebrow}`,
     type: copy.role[index],
     title: projectCopy.title,
     description: projectCopy.summary,
