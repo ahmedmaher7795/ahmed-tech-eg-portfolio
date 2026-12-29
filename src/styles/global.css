@@ -100,6 +100,7 @@ p { color: var(--color-text-muted); }
 .supporting-item > span { color: #7187aa; font-size: .75rem; }
 .supporting-item h4 { font-size: 1rem; line-height: 1.35; }
 .supporting-item p { margin-block-start: .4rem; font-size: var(--font-size-body); }
+.services-section .specialty-related { margin-block-start: clamp(2.75rem, 5vw, 3.75rem); margin-block-end: 0; }
 .services-cta { margin-block-start: 2.5rem; }
 .platform-note { margin-block-start: 1.5rem; color: #8493a9; font-size: .74rem; }
 .text-link { display: inline-flex; align-items: center; gap: .35rem; color: #9fc0ff; font-size: .92rem; font-weight: 700; }
