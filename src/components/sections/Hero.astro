@@ -1,10 +1,8 @@
 ---
 import type { Locale } from '../../data/homepage';
 import { homeCopy } from '../../data/homepage';
-import { site } from '../../data/site';
 const { locale } = Astro.props as { locale: Locale };
 const copy = homeCopy[locale].hero;
-const whatsappLabel = locale === 'ar' ? 'راسل أحمد ماهر على واتساب (يفتح في تبويب جديد)' : 'Message Ahmed Maher on WhatsApp (opens in a new tab)';
 ---
 <section class="hero-section hero-section--creative" data-hero-motion aria-labelledby="hero-title">
   <div class="hero-cursor-glow" aria-hidden="true"></div>
@@ -20,11 +18,7 @@ const whatsappLabel = locale === 'ar' ? 'راسل أحمد ماهر على وا�
         <a class="button button-primary" data-magnetic href={`/${locale}/#work`}>{copy.primary}<span aria-hidden="true">↓</span></a>
         <a class="button button-secondary" href="/cv/Ahmed_Maher_Web_Developer_SEO.pdf" download>{copy.cv}<span aria-hidden="true">↓</span></a>
       </div>
-      <p class="hero-whatsapp" data-reveal data-hero-sequence="5">
-        <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={whatsappLabel}>{copy.whatsapp}<span aria-hidden="true"> ↗</span></a>
-      </p>
-      <p class="hero-availability" data-reveal data-hero-sequence="6"><bdi>{copy.availability}</bdi></p>
-      <ul class="hero-stats" data-reveal data-hero-sequence="7">
+      <ul class="hero-stats" data-reveal data-hero-sequence="5">
         {copy.stats.map((stat) => <li class="hero-stat-card"><strong data-counter><bdi dir="ltr">{stat.value}</bdi></strong><span><bdi>{stat.label}</bdi></span></li>)}
       </ul>
     </div>

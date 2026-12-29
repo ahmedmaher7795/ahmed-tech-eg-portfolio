@@ -12,8 +12,6 @@ export const homeCopy = {
       body: "I've maintained 250+ live client sites for a U.S. agency. I build WordPress, Duda and bilingual Arabic/English websites, with performance and technical SEO built in.",
       primary: 'View My Work',
       cv: 'Download CV',
-      whatsapp: 'Have a project? Message me on WhatsApp',
-      availability: 'Available for full-time remote \u00b7 Cairo \u00b7 US, EU & Gulf hours',
       stats: [
         { value: '250+', label: 'client sites maintained at a U.S. agency' },
         { value: '15+', label: 'websites & landing pages launched' },
@@ -80,8 +78,6 @@ export const homeCopy = {
       body: 'توليت صيانة أكثر من 250 موقعًا لعملاء وكالة أمريكية، وأبني مواقع WordPress وDuda بالعربية والإنجليزية، مع الاهتمام بالأداء والـ SEO التقني من البداية.',
       primary: 'شاهد أعمالي',
       cv: 'حمّل السيرة الذاتية',
-      whatsapp: 'عندك مشروع؟ راسلني على واتساب',
-      availability: 'متاح للعمل عن بُعد بدوام كامل \u00b7 القاهرة \u00b7 بتوقيت أمريكا وأوروبا والخليج',
       stats: [
         { value: '250+', label: 'موقع عميل توليت صيانته في وكالة أمريكية' },
         { value: '15+', label: 'موقعًا وصفحة هبوط أطلقتها' },
