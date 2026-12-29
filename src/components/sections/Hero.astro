@@ -4,26 +4,28 @@ import { homeCopy } from '../../data/homepage';
 import { site } from '../../data/site';
 const { locale } = Astro.props as { locale: Locale };
 const copy = homeCopy[locale].hero;
-const slogan = site.slogan[locale];
-const sloganWords = slogan.split(' ');
-const sloganFirstLine = sloganWords.slice(0, 2).join(' ');
-const sloganSecondLine = sloganWords.slice(2).join(' ');
+const whatsappLabel = locale === 'ar' ? 'راسل أحمد ماهر على واتساب (يفتح في تبويب جديد)' : 'Message Ahmed Maher on WhatsApp (opens in a new tab)';
 ---
 <section class="hero-section hero-section--creative" data-hero-motion aria-labelledby="hero-title">
   <div class="hero-cursor-glow" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
-      <h1 id="hero-title" aria-label={slogan} data-reveal data-hero-sequence="1">
-        <span>{sloganFirstLine}</span>
-        <span class="hero-title-accent">{sloganSecondLine}</span>
+      <p class="eyebrow hero-eyebrow" data-reveal data-hero-sequence="1"><bdi>{copy.eyebrow}</bdi></p>
+      <h1 id="hero-title" data-reveal data-hero-sequence="2">
+        <span>{copy.title}</span>
+        <span class="hero-title-accent">{copy.titleAccent}</span>
       </h1>
-      <p class="hero-description" data-reveal data-hero-sequence="2">{copy.body}</p>
-      <div class="hero-actions" data-reveal data-hero-sequence="3">
-        <a class="button button-primary" data-magnetic href={site.whatsapp} target="_blank" rel="noopener noreferrer">{copy.primary}<span class="visually-hidden"> (opens WhatsApp in a new tab)</span><span aria-hidden="true">↗</span></a>
-        <a class="button button-secondary" href={`/${locale}/#work`}>{copy.secondary}<span aria-hidden="true">↓</span></a>
+      <p class="hero-description" data-reveal data-hero-sequence="3"><bdi>{copy.body}</bdi></p>
+      <div class="hero-actions" data-reveal data-hero-sequence="4">
+        <a class="button button-primary" data-magnetic href={`/${locale}/#work`}>{copy.primary}<span aria-hidden="true">↓</span></a>
+        <a class="button button-secondary" href="/cv/Ahmed_Maher_Web_Developer_SEO.pdf" download>{copy.cv}<span aria-hidden="true">↓</span></a>
       </div>
-      <ul class="hero-stats" data-reveal data-hero-sequence="4">
-        {copy.stats.map((stat) => <li class="hero-stat-card"><strong data-counter>{stat.value}</strong><span>{stat.label}</span></li>)}
+      <p class="hero-whatsapp" data-reveal data-hero-sequence="5">
+        <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" aria-label={whatsappLabel}>{copy.whatsapp}<span aria-hidden="true"> ↗</span></a>
+      </p>
+      <p class="hero-availability" data-reveal data-hero-sequence="6"><bdi>{copy.availability}</bdi></p>
+      <ul class="hero-stats" data-reveal data-hero-sequence="7">
+        {copy.stats.map((stat) => <li class="hero-stat-card"><strong data-counter><bdi dir="ltr">{stat.value}</bdi></strong><span><bdi>{stat.label}</bdi></span></li>)}
       </ul>
     </div>
     <figure class="hero-portrait" data-tilt data-reveal data-hero-sequence="2">
