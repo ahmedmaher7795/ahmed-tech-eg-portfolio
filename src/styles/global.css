@@ -445,11 +445,11 @@ p { color: var(--color-text-muted); }
 /* Phase 3: asymmetric, responsive Hero composition. */
 .hero-section--creative {
   min-height: min(52rem, calc(100svh - 5.5rem));
-  padding-block: clamp(4rem, 6.5vw, 5.75rem);
+  padding-block: clamp(3.5rem, 5.5vw, 5rem);
 }
 .hero-section--creative .hero-grid {
-  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
-  gap: clamp(2.5rem, 6vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
   direction: ltr;
 }
 .hero-section--creative .hero-copy {
@@ -486,8 +486,8 @@ html[dir='rtl'] .hero-section--creative .hero-kicker { letter-spacing: 0; }
   display: grid;
   gap: .035em;
   max-width: none;
-  font-size: clamp(3.375rem, 5vw, 4.5rem);
-  letter-spacing: -.075em;
+  font-size: clamp(2.875rem, 4.2vw, 3.75rem);
+  letter-spacing: -.05em;
   line-height: .99;
 }
 .hero-section--creative .hero-copy h1 > span { display: block; }
@@ -544,7 +544,7 @@ html[dir='rtl'] .hero-section--creative .hero-kicker { letter-spacing: 0; }
 }
 
 html[dir='rtl'] .hero-section--creative .hero-grid {
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 html[dir='rtl'] .hero-section--creative .hero-copy {
   grid-column: 2;
@@ -553,7 +553,7 @@ html[dir='rtl'] .hero-section--creative .hero-copy {
 }
 html[dir='rtl'] .hero-section--creative .hero-portrait { grid-column: 1; justify-self: start; }
 html[dir='rtl'] .hero-section--creative .hero-copy h1 {
-  font-size: clamp(3rem, 4.8vw, 4.5rem);
+  font-size: clamp(2.75rem, 4vw, 3.625rem);
   letter-spacing: 0;
   line-height: var(--line-height-arabic-hero);
 }
@@ -567,8 +567,8 @@ html[dir='rtl'] .hero-section--creative .hero-copy h1 {
   html[dir='rtl'] .hero-section--creative .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-section--creative .hero-copy,
   html[dir='rtl'] .hero-section--creative .hero-copy { grid-column: 1; max-width: 42rem; }
-  .hero-section--creative .hero-copy h1 { font-size: clamp(3rem, 8vw, 4rem); }
-  html[dir='rtl'] .hero-section--creative .hero-copy h1 { font-size: clamp(2.875rem, 7.8vw, 4rem); }
+  .hero-section--creative .hero-copy h1 { font-size: clamp(2.625rem, 7vw, 3.375rem); }
+  html[dir='rtl'] .hero-section--creative .hero-copy h1 { font-size: clamp(2.5rem, 6.8vw, 3.25rem); }
   .hero-section--creative .hero-portrait,
   html[dir='rtl'] .hero-section--creative .hero-portrait {
     grid-column: 1;
@@ -580,8 +580,8 @@ html[dir='rtl'] .hero-section--creative .hero-copy h1 {
 }
 @media (max-width: 25rem) {
   .hero-section--creative { padding-block: 3.25rem 3.75rem; }
-  .hero-section--creative .hero-copy h1 { font-size: clamp(2.4rem, 10.5vw, 2.75rem); }
-  html[dir='rtl'] .hero-section--creative .hero-copy h1 { font-size: clamp(2.4rem, 10.2vw, 2.75rem); }
+  .hero-section--creative .hero-copy h1 { font-size: clamp(2.25rem, 10vw, 2.625rem); }
+  html[dir='rtl'] .hero-section--creative .hero-copy h1 { font-size: clamp(2.25rem, 9.8vw, 2.625rem); }
   .hero-section--creative .hero-actions { align-items: stretch; flex-direction: column; }
   .hero-section--creative .hero-actions .button { width: 100%; }
   .hero-section--creative .hero-portrait,
@@ -1076,11 +1076,11 @@ html[dir='rtl'] .footer-shell .footer-nav a:hover, html[dir='rtl'] .footer-shell
 /* Phase 3: asymmetric, responsive Hero composition. */
 .hero-section--creative {
   min-height: min(52rem, calc(100svh - 5.5rem));
-  padding-block: clamp(4rem, 6.5vw, 5.75rem);
+  padding-block: clamp(3.5rem, 5.5vw, 5rem);
 }
 .hero-section--creative .hero-grid {
-  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
-  gap: clamp(2.5rem, 6vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
   direction: ltr;
 }
 .hero-section--creative .hero-copy {
@@ -1117,8 +1117,8 @@ html[dir='rtl'] .hero-section--creative .hero-kicker { letter-spacing: 0; }
   display: grid;
   gap: .035em;
   max-width: none;
-  font-size: clamp(3.375rem, 5vw, 4.5rem);
-  letter-spacing: -.075em;
+  font-size: clamp(2.875rem, 4.2vw, 3.75rem);
+  letter-spacing: -.05em;
   line-height: .99;
 }
 .hero-section--creative .hero-copy h1 > span { display: block; }
@@ -1175,7 +1175,7 @@ html[dir='rtl'] .hero-section--creative .hero-kicker { letter-spacing: 0; }
 }
 
 html[dir='rtl'] .hero-section--creative .hero-grid {
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 html[dir='rtl'] .hero-section--creative .hero-copy {
   grid-column: 2;
@@ -1184,7 +1184,7 @@ html[dir='rtl'] .hero-section--creative .hero-copy {
 }
 html[dir='rtl'] .hero-section--creative .hero-portrait { grid-column: 1; justify-self: start; }
 html[dir='rtl'] .hero-section--creative .hero-copy h1 {
-  font-size: clamp(3rem, 4.8vw, 4.5rem);
+  font-size: clamp(2.75rem, 4vw, 3.625rem);
   letter-spacing: 0;
   line-height: var(--line-height-arabic-hero);
 }
@@ -1198,8 +1198,8 @@ html[dir='rtl'] .hero-section--creative .hero-copy h1 {
   html[dir='rtl'] .hero-section--creative .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-section--creative .hero-copy,
   html[dir='rtl'] .hero-section--creative .hero-copy { grid-column: 1; max-width: 42rem; }
-  .hero-section--creative .hero-copy h1 { font-size: clamp(3rem, 8vw, 4rem); }
-  html[dir='rtl'] .hero-section--creative .hero-copy h1 { font-size: clamp(2.875rem, 7.8vw, 4rem); }
+  .hero-section--creative .hero-copy h1 { font-size: clamp(2.625rem, 7vw, 3.375rem); }
+  html[dir='rtl'] .hero-section--creative .hero-copy h1 { font-size: clamp(2.5rem, 6.8vw, 3.25rem); }
   .hero-section--creative .hero-portrait,
   html[dir='rtl'] .hero-section--creative .hero-portrait {
     grid-column: 1;
@@ -1211,8 +1211,8 @@ html[dir='rtl'] .hero-section--creative .hero-copy h1 {
 }
 @media (max-width: 25rem) {
   .hero-section--creative { padding-block: 3.25rem 3.75rem; }
-  .hero-section--creative .hero-copy h1 { font-size: clamp(2.4rem, 10.5vw, 2.75rem); }
-  html[dir='rtl'] .hero-section--creative .hero-copy h1 { font-size: clamp(2.4rem, 10.2vw, 2.75rem); }
+  .hero-section--creative .hero-copy h1 { font-size: clamp(2.25rem, 10vw, 2.625rem); }
+  html[dir='rtl'] .hero-section--creative .hero-copy h1 { font-size: clamp(2.25rem, 9.8vw, 2.625rem); }
   .hero-section--creative .hero-actions { align-items: stretch; flex-direction: column; }
   .hero-section--creative .hero-actions .button { width: 100%; }
   .hero-section--creative .hero-portrait,
