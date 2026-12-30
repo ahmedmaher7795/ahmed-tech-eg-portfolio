@@ -1540,3 +1540,23 @@ html[dir='rtl'] .hero-section--creative .hero-stats span { font-size: .78rem; li
   .hero-section--creative .hero-stats span { font-size: .7rem; }
   html[dir='rtl'] .hero-section--creative .hero-stats span { font-size: .74rem; }
 }
+
+/* Compact hero preview 2026-12-30: content-height hero, capped portrait */
+.hero-section--creative { min-height: auto; padding-block: clamp(2.75rem, 4.5vw, 4rem); }
+.hero-section--creative .container { width: min(75rem, calc(100% - var(--page-gutter) * 2)); }
+.hero-section--creative .hero-grid { align-items: center; gap: clamp(2.5rem, 4.5vw, 4rem); }
+.hero-section--creative .hero-portrait,
+html[dir='rtl'] .hero-section--creative .hero-portrait { width: min(100%, 28rem); justify-self: center; }
+.hero-section--creative .hero-portrait img { max-height: 35rem; margin-inline: auto; }
+@media (max-width: 56rem) {
+  .hero-section--creative { padding-block: 3rem 3.5rem; }
+  .hero-section--creative .hero-portrait,
+  html[dir='rtl'] .hero-section--creative .hero-portrait { width: min(100%, 25rem); }
+  .hero-section--creative .hero-portrait img { max-height: 30rem; }
+}
+@media (max-width: 25rem) {
+  .hero-section--creative { padding-block: 2.5rem 3rem; }
+  .hero-section--creative .hero-portrait,
+  html[dir='rtl'] .hero-section--creative .hero-portrait { width: min(100%, 22rem); margin-inline: auto; }
+  .hero-section--creative .hero-portrait img { max-height: 26rem; }
+}
